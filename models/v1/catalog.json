@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": 1795890320229,
+  "generatedAt": 1795976735986,
   "minVersion": "2026.4.11",
-  "sourceCommit": "cbe86b81ee0dc9e89775928e12b52e624e91eee7",
+  "sourceCommit": "c3cd7fed3dcd766f07e2de6206c2ca33616e0f36",
   "providers": {
     "abliteration": {
       "api": "openai-completions",
@@ -3614,6 +3614,48 @@
           }
         },
         {
+          "id": "Qwen/Qwen2.5-72B-Instruct",
+          "name": "Qwen2.5 72B Instruct",
+          "input": [
+            "text"
+          ],
+          "reasoning": false,
+          "contextWindow": 32768,
+          "maxTokens": 8192,
+          "cost": {
+            "input": 0.36,
+            "output": 0.4,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "Qwen/Qwen3-14B",
+          "name": "Qwen3 14B",
+          "input": [
+            "text"
+          ],
+          "reasoning": true,
+          "contextWindow": 40960,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0.12000000000000001,
+            "output": 0.24000000000000002,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "minimal",
+              "low",
+              "medium",
+              "high"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
           "id": "Qwen/Qwen3-235B-A22B-Instruct-2507",
           "name": "Qwen3 235B-A22B Instruct 2507",
           "input": [
@@ -6352,9 +6394,9 @@
           "contextWindow": 1048575,
           "maxTokens": 384000,
           "cost": {
-            "input": 0.112,
-            "output": 0.224,
-            "cacheRead": 0.022,
+            "input": 0.091,
+            "output": 0.182,
+            "cacheRead": 0.0182,
             "cacheWrite": 0
           },
           "compat": {
@@ -11583,7 +11625,7 @@
           ],
           "reasoning": false,
           "contextWindow": 131072,
-          "maxTokens": 98304,
+          "maxTokens": 131072,
           "cost": {
             "input": 0.57,
             "output": 2.3,
@@ -11973,7 +12015,7 @@
           ],
           "reasoning": true,
           "contextWindow": 262144,
-          "maxTokens": 16384,
+          "maxTokens": 235929,
           "cost": {
             "input": 0.25,
             "output": 2,
@@ -14161,7 +14203,7 @@
           ],
           "reasoning": true,
           "contextWindow": 131072,
-          "maxTokens": 117964,
+          "maxTokens": 65536,
           "cost": {
             "input": 0.017,
             "output": 0.085,
@@ -18076,7 +18118,7 @@
           "maxTokens": 32000,
           "cost": {
             "input": 0.1,
-            "output": 0.4,
+            "output": 0.3,
             "cacheRead": 0,
             "cacheWrite": 0
           }
@@ -18093,7 +18135,7 @@
           "maxTokens": 32000,
           "cost": {
             "input": 0.1,
-            "output": 0.4,
+            "output": 0.3,
             "cacheRead": 0,
             "cacheWrite": 0
           }
@@ -20577,6 +20619,25 @@
           }
         },
         {
+          "id": "mistralai/mistral-large-4-1t-a52b",
+          "name": "Mistral Large 4",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 262144,
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
           "id": "moonshotai/kimi-k2.6",
           "name": "Kimi K2.6",
           "input": [
@@ -20603,6 +20664,25 @@
             "thinkingLevelLabels": {
               "low": "on"
             }
+          }
+        },
+        {
+          "id": "moonshotai/kimi-k3.1-pro",
+          "name": "Kimi K3.1 Pro",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 65536,
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
           }
         },
         {
@@ -47667,20 +47747,6 @@
           }
         },
         {
-          "id": "moonshotai/kimi-k2",
-          "name": "MoonshotAI: Kimi K2 0711",
-          "input": [
-            "text"
-          ],
-          "reasoning": false,
-          "contextWindow": 131072,
-          "maxTokens": 98304,
-          "cost": {
-            "input": 0.57,
-            "output": 2.3
-          }
-        },
-        {
           "id": "moonshotai/kimi-k2-0905",
           "name": "MoonshotAI: Kimi K2 0905",
           "input": [
@@ -47829,9 +47895,9 @@
           "contextWindow": 1048576,
           "maxTokens": 943718,
           "cost": {
-            "input": 0.2403,
-            "output": 8.4023,
-            "cacheRead": 0.2
+            "input": 0.253,
+            "output": 8.8,
+            "cacheRead": 0.18
           },
           "compat": {
             "thinkingLevels": [
@@ -48123,10 +48189,10 @@
           ],
           "reasoning": true,
           "contextWindow": 262144,
-          "maxTokens": 16384,
+          "maxTokens": 235929,
           "cost": {
             "input": 0.5,
-            "output": 2.2,
+            "output": 2.15,
             "cacheRead": 0.1
           },
           "compat": {
@@ -50640,11 +50706,11 @@
           ],
           "reasoning": true,
           "contextWindow": 131072,
-          "maxTokens": 117964,
+          "maxTokens": 65536,
           "cost": {
-            "input": 0.03,
-            "output": 0.13,
-            "cacheRead": 0.03
+            "input": 0.075,
+            "output": 0.3,
+            "cacheRead": 0.0375
           },
           "compat": {
             "thinkingLevels": [
@@ -51548,9 +51614,9 @@
           "contextWindow": 262144,
           "maxTokens": 40960,
           "cost": {
-            "input": 0.085,
-            "output": 0.125,
-            "cacheRead": 0.0765
+            "input": 0.078,
+            "output": 0.114,
+            "cacheRead": 0.07
           },
           "compat": {
             "thinkingLevels": [
@@ -61073,6 +61139,6 @@
     }
   },
   "sourceMinVersion": "2026.7.0",
-  "sourceGeneratedAt": 1795890295005,
+  "sourceGeneratedAt": 1795976716890,
   "supplementDigest": "517ac220289b5f703ef76e5f17207b8d99030ece3f09809a003b834eed7e841f"
 }
