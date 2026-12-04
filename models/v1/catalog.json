@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": 1796322897313,
+  "generatedAt": 1796408868679,
   "minVersion": "2026.4.11",
-  "sourceCommit": "ae8b3e85bed8bef4d05fe808791f407bad2e1e20",
+  "sourceCommit": "310d4ae2c65333ecd29747b6be3e7268a53ea4c4",
   "providers": {
     "abliteration": {
       "api": "openai-completions",
@@ -1439,7 +1439,7 @@
           "cost": {
             "input": 1.4,
             "output": 4.4,
-            "cacheRead": 0.14,
+            "cacheRead": 0.18,
             "cacheWrite": 0
           },
           "compat": {
@@ -1897,7 +1897,7 @@
         },
         {
           "id": "deepseek-ai/DeepSeek-V3.2-TEE",
-          "name": "deepseek-ai/DeepSeek-V3.2-TEE",
+          "name": "DeepSeek V3.2 TEE",
           "input": [
             "text"
           ],
@@ -2052,7 +2052,7 @@
         },
         {
           "id": "moonshotai/Kimi-K2.6-TEE",
-          "name": "moonshotai/Kimi-K2.6-TEE",
+          "name": "Kimi K2.6 TEE",
           "input": [
             "text",
             "image"
@@ -2211,7 +2211,7 @@
         },
         {
           "id": "Qwen/Qwen3.5-397B-A17B-TEE",
-          "name": "Qwen/Qwen3.5-397B-A17B-TEE",
+          "name": "Qwen3.5 397B A17B TEE",
           "input": [
             "text",
             "image"
@@ -2240,7 +2240,7 @@
         },
         {
           "id": "Qwen/Qwen3.6-27B-TEE",
-          "name": "Qwen/Qwen3.6-27B-TEE",
+          "name": "Qwen3.6 27B TEE",
           "input": [
             "text",
             "image"
@@ -2419,7 +2419,7 @@
         },
         {
           "id": "zai-org/GLM-5.2-TEE",
-          "name": "zai-org/GLM-5.2-TEE",
+          "name": "GLM-5.2 TEE",
           "input": [
             "text"
           ],
@@ -3512,7 +3512,7 @@
           ],
           "reasoning": true,
           "contextWindow": 524288,
-          "maxTokens": 512000,
+          "maxTokens": 524288,
           "cost": {
             "input": 0.27999999999999997,
             "output": 1.1,
@@ -5080,7 +5080,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 512000,
+          "maxTokens": 524288,
           "cost": {
             "input": 0.15,
             "output": 0.6,
@@ -5428,6 +5428,31 @@
             "input": 0.075,
             "output": 0.25,
             "cacheRead": 0.015,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
+          "id": "accounts/fireworks/routers/glm-5p3-flash-us",
+          "name": "GLM 5.3 Flash (US)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048573,
+          "maxTokens": 131072,
+          "cost": {
+            "input": 0.225,
+            "output": 0.75,
+            "cacheRead": 0.045,
             "cacheWrite": 0
           },
           "compat": {
@@ -6721,7 +6746,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 512000,
+          "maxTokens": 524288,
           "cost": {
             "input": 0.6,
             "output": 2.4,
@@ -7904,7 +7929,7 @@
           "cost": {
             "input": 0.03,
             "output": 0.15,
-            "cacheRead": 0.03,
+            "cacheRead": 0.015,
             "cacheWrite": 0
           },
           "compat": {
@@ -8096,9 +8121,9 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.2863,
+            "input": 0.2837,
             "output": 4.4,
-            "cacheRead": 0.29,
+            "cacheRead": 0.28,
             "cacheWrite": 0
           },
           "compat": {
@@ -8121,7 +8146,7 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.0456,
+            "input": 0.0458,
             "output": 0.27,
             "cacheRead": 0.035,
             "cacheWrite": 0
@@ -8549,7 +8574,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 943718,
+          "maxTokens": 131072,
           "cost": {
             "input": 1.4,
             "output": 4.4,
@@ -9686,9 +9711,9 @@
           "contextWindow": 163840,
           "maxTokens": 147456,
           "cost": {
-            "input": 0.26,
-            "output": 0.38,
-            "cacheRead": 0.13,
+            "input": 0.259,
+            "output": 0.8,
+            "cacheRead": 0.14,
             "cacheWrite": 0
           },
           "compat": {
@@ -9787,7 +9812,7 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.0456,
+            "input": 0.0458,
             "output": 0.27,
             "cacheRead": 0.035,
             "cacheWrite": 0
@@ -9838,8 +9863,8 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.888188,
-            "output": 1.5082,
+            "input": 0.89,
+            "output": 1.5069,
             "cacheRead": 0.2,
             "cacheWrite": 0
           },
@@ -9862,9 +9887,9 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.2863,
+            "input": 0.2837,
             "output": 4.4,
-            "cacheRead": 0.29,
+            "cacheRead": 0.28,
             "cacheWrite": 0
           },
           "compat": {
@@ -9888,7 +9913,7 @@
           "contextWindow": 1048576,
           "maxTokens": 943718,
           "cost": {
-            "input": 0.051,
+            "input": 0.0505,
             "output": 0.48,
             "cacheRead": 0.018,
             "cacheWrite": 0
@@ -11261,11 +11286,11 @@
           ],
           "reasoning": true,
           "contextWindow": 131072,
-          "maxTokens": 117964,
+          "maxTokens": 16384,
           "cost": {
-            "input": 0.25,
-            "output": 1.1,
-            "cacheRead": 0.03,
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.04,
             "cacheWrite": 0
           },
           "compat": {
@@ -11588,6 +11613,33 @@
             "input": 0.135,
             "output": 0.54,
             "cacheRead": 0.0135,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
+          "id": "minimax/minimax-m4",
+          "name": "MiniMax: MiniMax M4",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 524288,
+          "cost": {
+            "input": 0.8,
+            "output": 3.1,
+            "cacheRead": 0.05,
             "cacheWrite": 0
           },
           "compat": {
@@ -12392,8 +12444,8 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 1048576,
-          "maxTokens": 943718,
+          "contextWindow": 262144,
+          "maxTokens": 32768,
           "cost": {
             "input": 0.02,
             "output": 0.096,
@@ -15879,6 +15931,32 @@
           }
         },
         {
+          "id": "qwen/qwen4-35b-a3b",
+          "name": "Qwen: Qwen 4 35B A3B",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 262144,
+          "cost": {
+            "input": 0.06,
+            "output": 0.36,
+            "cacheRead": 0.003,
+            "cacheWrite": 0.075
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "xhigh"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
           "id": "qwen/qwen4-max",
           "name": "Qwen: Qwen4 Max",
           "input": [
@@ -15967,7 +16045,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 943718,
+          "maxTokens": 131072,
           "cost": {
             "input": 0.25,
             "output": 1,
@@ -16026,32 +16104,6 @@
             "output": 3,
             "cacheRead": 0,
             "cacheWrite": 0
-          }
-        },
-        {
-          "id": "ricursiveai/ripple-65b-preview",
-          "name": "Ricursive: Ripple 65B Preview",
-          "input": [
-            "text"
-          ],
-          "reasoning": true,
-          "contextWindow": 1048576,
-          "maxTokens": 131072,
-          "cost": {
-            "input": 0.1,
-            "output": 0.3,
-            "cacheRead": 0.025,
-            "cacheWrite": 0
-          },
-          "compat": {
-            "thinkingLevels": [
-              "off",
-              "low"
-            ],
-            "defaultThinkingLevel": "off",
-            "thinkingLevelLabels": {
-              "low": "on"
-            }
           }
         },
         {
@@ -16222,8 +16274,8 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
-          "maxTokens": 64000,
+          "contextWindow": 1048576,
+          "maxTokens": 943718,
           "cost": {
             "input": 1,
             "output": 2.7,
@@ -16837,9 +16889,9 @@
           "contextWindow": 1048576,
           "maxTokens": 131072,
           "cost": {
-            "input": 0.25,
-            "output": 0.8,
-            "cacheRead": 0.05,
+            "input": 0.1,
+            "output": 0.28,
+            "cacheRead": 0.0028,
             "cacheWrite": 0
           },
           "compat": {
@@ -18551,7 +18603,8 @@
           "id": "zai-glm-5-4",
           "name": "GLM-5.4",
           "input": [
-            "text"
+            "text",
+            "image"
           ],
           "reasoning": true,
           "contextWindow": 1048576,
@@ -20795,6 +20848,27 @@
           }
         },
         {
+          "id": "thinkingmachines/inkling-2-small",
+          "name": "Inkling 2 Small",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 131072,
+          "compat": {
+            "thinkingLevels": [
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
           "id": "z-ai/glm-5.3-flash",
           "name": "GLM-5.3-Flash",
           "input": [
@@ -20932,7 +21006,7 @@
         },
         {
           "id": "deepseek-v4-pro",
-          "name": "deepseek-v4-pro",
+          "name": "DeepSeek V4 Pro",
           "input": [
             "text"
           ],
@@ -21014,7 +21088,26 @@
           }
         },
         {
+          "id": "ergo",
+          "name": "Ergo 1.0",
+          "input": [
+            "text"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 131072,
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "max"
+            ]
+          }
+        },
+        {
           "id": "gemma4",
+          "name": "Gemma 4",
           "input": [
             "text",
             "image"
@@ -21033,12 +21126,11 @@
             "thinkingLevelLabels": {
               "low": "on"
             }
-          },
-          "name": "Gemma 4"
+          }
         },
         {
           "id": "gemma4:31b",
-          "name": "gemma4:31b",
+          "name": "Gemma 4 31B",
           "input": [
             "text",
             "image"
@@ -21118,8 +21210,27 @@
           }
         },
         {
+          "id": "glm-5.4",
+          "name": "GLM-5.4",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 131072,
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
           "id": "gpt-oss:120b",
-          "name": "gpt-oss:120b",
+          "name": "gpt-oss-120b",
           "input": [
             "text"
           ],
@@ -21139,7 +21250,7 @@
         },
         {
           "id": "gpt-oss:20b",
-          "name": "gpt-oss:20b",
+          "name": "gpt-oss-20b",
           "input": [
             "text"
           ],
@@ -21198,7 +21309,7 @@
         },
         {
           "id": "kimi-k2.6",
-          "name": "kimi-k2.6",
+          "name": "Kimi K2.6",
           "input": [
             "text",
             "image"
@@ -21221,7 +21332,7 @@
         },
         {
           "id": "kimi-k2.7-code",
-          "name": "kimi-k2.7-code",
+          "name": "Kimi K2.7 Code",
           "input": [
             "text",
             "image"
@@ -21243,7 +21354,7 @@
         },
         {
           "id": "kimi-k3",
-          "name": "kimi-k3",
+          "name": "Kimi K3",
           "input": [
             "text",
             "image"
@@ -21331,7 +21442,7 @@
         },
         {
           "id": "minimax-m2.7",
-          "name": "minimax-m2.7",
+          "name": "MiniMax M2.7",
           "input": [
             "text"
           ],
@@ -21352,7 +21463,7 @@
         },
         {
           "id": "minimax-m3",
-          "name": "minimax-m3",
+          "name": "MiniMax M3",
           "input": [
             "text",
             "image"
@@ -21379,7 +21490,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 512000,
+          "maxTokens": 524288,
           "compat": {
             "thinkingLevels": [
               "low",
@@ -21393,7 +21504,7 @@
         },
         {
           "id": "mistral-large-3:675b",
-          "name": "mistral-large-3:675b",
+          "name": "Mistral Large 3 675B",
           "input": [
             "text",
             "image"
@@ -21447,7 +21558,7 @@
         },
         {
           "id": "nemotron-3-nano:30b",
-          "name": "nemotron-3-nano:30b",
+          "name": "Nemotron 3 Nano 30B",
           "input": [
             "text"
           ],
@@ -21469,7 +21580,7 @@
         },
         {
           "id": "nemotron-3-super",
-          "name": "nemotron-3-super",
+          "name": "Nemotron 3 Super",
           "input": [
             "text"
           ],
@@ -21489,7 +21600,7 @@
         },
         {
           "id": "nemotron-3-ultra",
-          "name": "nemotron-3-ultra",
+          "name": "Nemotron 3 Ultra",
           "input": [
             "text"
           ],
@@ -21793,7 +21904,7 @@
         },
         {
           "id": "gpt-5.5-pro",
-          "name": "gpt-5.5-pro",
+          "name": "GPT-5.5 Pro",
           "input": [
             "text",
             "image"
@@ -26617,13 +26728,13 @@
       "models": [
         {
           "id": "glm-4.7",
+          "name": "GLM-4.7",
           "input": [
             "text"
           ],
           "reasoning": false,
           "contextWindow": 202752,
           "maxTokens": 16384,
-          "name": "GLM-4.7",
           "status": "deprecated"
         },
         {
@@ -26649,7 +26760,7 @@
         },
         {
           "id": "MiniMax-M2.5",
-          "name": "MiniMax-M2.5",
+          "name": "MiniMax M2.5",
           "input": [
             "text"
           ],
@@ -26668,39 +26779,40 @@
         },
         {
           "id": "qwen3-coder-next",
+          "name": "Qwen3 Coder Next",
           "input": [
             "text"
           ],
           "reasoning": false,
           "contextWindow": 262144,
           "maxTokens": 65536,
-          "name": "Qwen3 Coder Next",
           "status": "deprecated"
         },
         {
           "id": "qwen3-coder-plus",
+          "name": "Qwen3 Coder Plus",
           "input": [
             "text"
           ],
           "reasoning": false,
           "contextWindow": 1000000,
           "maxTokens": 65536,
-          "name": "Qwen3 Coder Plus",
           "status": "deprecated"
         },
         {
           "id": "qwen3-max-2026-01-23",
+          "name": "Qwen3 Max (2026-01-23)",
           "input": [
             "text"
           ],
           "reasoning": false,
           "contextWindow": 262144,
           "maxTokens": 65536,
-          "name": "Qwen3 Max (2026-01-23)",
           "status": "deprecated"
         },
         {
           "id": "qwen3.5-plus",
+          "name": "Qwen3.5 Plus",
           "input": [
             "text",
             "image"
@@ -26738,6 +26850,7 @@
         },
         {
           "id": "qwen3.6-flash",
+          "name": "Qwen3.6 Flash",
           "input": [
             "text",
             "image"
@@ -26772,7 +26885,6 @@
               }
             ]
           },
-          "name": "Qwen3.6 Flash",
           "compat": {
             "thinkingLevels": [
               "off",
@@ -26834,6 +26946,7 @@
         },
         {
           "id": "qwen3.7-max",
+          "name": "Qwen3.7 Max",
           "input": [
             "text"
           ],
@@ -26846,7 +26959,6 @@
             "cacheRead": 0.5,
             "cacheWrite": 3.125
           },
-          "name": "Qwen3.7 Max",
           "compat": {
             "thinkingLevels": [
               "off",
@@ -26908,6 +27020,7 @@
         },
         {
           "id": "qwen3.8-flash",
+          "name": "Qwen3.8 Flash",
           "input": [
             "text",
             "image"
@@ -26945,11 +27058,11 @@
             "high": "xhigh",
             "max": "xhigh",
             "minimal": "low"
-          },
-          "name": "Qwen3.8 Flash"
+          }
         },
         {
           "id": "qwen3.8-max",
+          "name": "Qwen3.8 Max",
           "input": [
             "text",
             "image"
@@ -26988,8 +27101,7 @@
             "high": "xhigh",
             "max": "xhigh",
             "minimal": "low"
-          },
-          "name": "Qwen3.8 Max"
+          }
         }
       ]
     },
@@ -27101,7 +27213,7 @@
         },
         {
           "id": "glm-5",
-          "name": "glm-5",
+          "name": "GLM-5",
           "input": [
             "text"
           ],
@@ -27183,7 +27295,7 @@
         },
         {
           "id": "kimi-k2.5",
-          "name": "kimi-k2.5",
+          "name": "Kimi K2.5",
           "input": [
             "text",
             "image"
@@ -27245,7 +27357,7 @@
         },
         {
           "id": "MiniMax-M2.5",
-          "name": "MiniMax-M2.5",
+          "name": "MiniMax M2.5",
           "input": [
             "text"
           ],
@@ -27312,7 +27424,7 @@
         },
         {
           "id": "qwen3.6-plus",
-          "name": "qwen3.6-plus",
+          "name": "Qwen3.6 Plus",
           "input": [
             "text",
             "image"
@@ -27386,7 +27498,7 @@
         },
         {
           "id": "qwen3.7-plus",
-          "name": "qwen3.7-plus",
+          "name": "Qwen3.7 Plus",
           "input": [
             "text",
             "image"
@@ -27434,7 +27546,7 @@
         },
         {
           "id": "qwen3.8-flash",
-          "name": "qwen3.8-flash",
+          "name": "Qwen3.8 Flash",
           "input": [
             "text",
             "image"
@@ -27476,7 +27588,7 @@
         },
         {
           "id": "qwen3.8-max",
-          "name": "qwen3.8-max",
+          "name": "Qwen3.8 Max",
           "input": [
             "text",
             "image"
@@ -27551,7 +27663,7 @@
       "models": [
         {
           "id": "claude-sonnet-5-5",
-          "name": "claude-sonnet-5-5",
+          "name": "Claude Sonnet 5.5",
           "input": [
             "text",
             "image"
@@ -27581,7 +27693,7 @@
         },
         {
           "id": "gemini-3.8-flash",
-          "name": "gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
           "input": [
             "text",
             "image"
@@ -27608,7 +27720,7 @@
         },
         {
           "id": "gpt-6-luna",
-          "name": "gpt-6-luna",
+          "name": "GPT-6 Luna",
           "input": [
             "text",
             "image"
@@ -28181,6 +28293,56 @@
           }
         },
         {
+          "id": "glm-5.3-flashx",
+          "name": "GLM-5.3-FlashX",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 131072,
+          "cost": {
+            "input": 0.37,
+            "output": 1.25,
+            "cacheRead": 0.075,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
+          "id": "glm-5.4",
+          "name": "GLM-5.4",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 131072,
+          "cost": {
+            "input": 1.4,
+            "output": 4.4,
+            "cacheRead": 0.26,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
           "id": "hy3",
           "name": "Hy3 (TokenHub)",
           "input": [
@@ -28617,7 +28779,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 512000,
+          "maxTokens": 524288,
           "cost": {
             "input": 0.3,
             "output": 1.2,
@@ -28662,7 +28824,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 512000,
+          "maxTokens": 524288,
           "cost": {
             "input": 0.15,
             "output": 0.6,
@@ -28678,6 +28840,58 @@
               "max"
             ],
             "defaultThinkingLevel": "max"
+          }
+        },
+        {
+          "id": "minimax-m4",
+          "name": "MiniMax-M4",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 262144,
+          "cost": {
+            "input": 0.8,
+            "output": 3.1,
+            "cacheRead": 0.05,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
+          "id": "step-5",
+          "name": "Step 5",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 1,
+            "output": 2.7,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "defaultThinkingLevel": "medium"
           }
         },
         {
@@ -28902,7 +29116,8 @@
           "id": "glm-5.4",
           "name": "GLM-5.4",
           "input": [
-            "text"
+            "text",
+            "image"
           ],
           "reasoning": true,
           "contextWindow": 1000000,
@@ -29030,32 +29245,6 @@
           }
         },
         {
-          "id": "kimi-k2.7-code",
-          "name": "Kimi K2.7 Code",
-          "input": [
-            "text",
-            "image"
-          ],
-          "reasoning": true,
-          "contextWindow": 262144,
-          "maxTokens": 262144,
-          "cost": {
-            "input": 0.97585055,
-            "output": 4.05353306,
-            "cacheRead": 0.19517011,
-            "cacheWrite": 0
-          },
-          "compat": {
-            "thinkingLevels": [
-              "low"
-            ],
-            "defaultThinkingLevel": "low",
-            "thinkingLevelLabels": {
-              "low": "on"
-            }
-          }
-        },
-        {
           "id": "kimi-k3",
           "name": "Kimi K3",
           "input": [
@@ -29141,7 +29330,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 512000,
+          "maxTokens": 524288,
           "cost": {
             "input": 0.31527479,
             "output": 1.26109917,
@@ -29186,7 +29375,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 512000,
+          "maxTokens": 524288,
           "cost": {
             "input": 0.31527479,
             "output": 1.26109917,
@@ -29231,7 +29420,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 512000,
+          "maxTokens": 524288,
           "cost": {
             "input": 0.149716,
             "output": 0.598865,
@@ -29247,6 +29436,58 @@
               "max"
             ],
             "defaultThinkingLevel": "max"
+          }
+        },
+        {
+          "id": "minimax-m4",
+          "name": "MiniMax-M4",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 262144,
+          "cost": {
+            "input": 0.749235,
+            "output": 2.996938,
+            "cacheRead": 0.044954,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
+          "id": "step-5",
+          "name": "Step 5",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 1.048928,
+            "output": 2.996938,
+            "cacheRead": 0.104893,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "defaultThinkingLevel": "medium"
           }
         }
       ],
@@ -29427,7 +29668,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 512000,
+          "maxTokens": 524288,
           "cost": {
             "input": 0.15,
             "output": 0.6,
@@ -29730,6 +29971,31 @@
             "thinkingLevelLabels": {
               "low": "on"
             }
+          }
+        },
+        {
+          "id": "stepfun-ai/Step-5",
+          "name": "Step 5",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 1,
+            "output": 2.7,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "defaultThinkingLevel": "medium"
           }
         },
         {
@@ -31570,6 +31836,33 @@
               "adaptive"
             ],
             "defaultThinkingLevel": "adaptive"
+          }
+        },
+        {
+          "id": "minimax-m4",
+          "name": "MiniMax M4",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 131072,
+          "cost": {
+            "input": 1,
+            "output": 3.875,
+            "cacheRead": 0.0625,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
           }
         },
         {
@@ -34178,6 +34471,32 @@
           }
         },
         {
+          "id": "alibaba/qwen4-35b-a3b",
+          "name": "Qwen 4 35B A3B",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 262144,
+          "cost": {
+            "input": 0.06,
+            "output": 0.36,
+            "cacheRead": 0.003,
+            "cacheWrite": 0.075
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "xhigh"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
           "id": "alibaba/qwen4-max",
           "name": "Qwen 4 Max",
           "input": [
@@ -36511,7 +36830,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 512000,
+          "maxTokens": 524288,
           "cost": {
             "input": 0.3,
             "output": 1.2,
@@ -36561,6 +36880,33 @@
             "input": 0.15,
             "output": 0.6,
             "cacheRead": 0.015,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
+          "id": "minimax/minimax-m4",
+          "name": "MiniMax M4",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 262144,
+          "cost": {
+            "input": 0.8,
+            "output": 3.1,
+            "cacheRead": 0.05,
             "cacheWrite": 0
           },
           "compat": {
@@ -41005,7 +41351,8 @@
           "name": "DeepSeek V4.1 Flash",
           "input": [
             "text",
-            "image"
+            "image",
+            "document"
           ],
           "reasoning": true,
           "contextWindow": 1000000,
@@ -41033,7 +41380,8 @@
           "name": "DeepSeek V4.1 Flash 1017",
           "input": [
             "text",
-            "image"
+            "image",
+            "document"
           ],
           "reasoning": true,
           "contextWindow": 1000000,
@@ -41059,7 +41407,8 @@
           "name": "DeepSeek V4.1 Flash 1017 Economy",
           "input": [
             "text",
-            "image"
+            "image",
+            "document"
           ],
           "reasoning": true,
           "contextWindow": 1000000,
@@ -41183,7 +41532,8 @@
           "name": "Seed 2.0 Lite",
           "input": [
             "text",
-            "image"
+            "image",
+            "document"
           ],
           "reasoning": true,
           "contextWindow": 256000,
@@ -41240,7 +41590,8 @@
           "name": "Seed 2.0 Mini",
           "input": [
             "text",
-            "image"
+            "image",
+            "document"
           ],
           "reasoning": true,
           "contextWindow": 256000,
@@ -41297,7 +41648,8 @@
           "name": "Seed 2.1 Lite",
           "input": [
             "text",
-            "image"
+            "image",
+            "document"
           ],
           "reasoning": true,
           "contextWindow": 1024000,
@@ -41351,7 +41703,8 @@
           "name": "Seed 2.1 Pro",
           "input": [
             "text",
-            "image"
+            "image",
+            "document"
           ],
           "reasoning": true,
           "contextWindow": 1024000,
@@ -41405,7 +41758,8 @@
           "name": "Seed Character",
           "input": [
             "text",
-            "image"
+            "image",
+            "document"
           ],
           "reasoning": true,
           "contextWindow": 128000,
@@ -41541,6 +41895,31 @@
           }
         },
         {
+          "id": "glm-5-4-261123",
+          "name": "GLM-5.4",
+          "input": [
+            "text",
+            "image",
+            "document"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 131072,
+          "cost": {
+            "input": 1.19808,
+            "output": 4.19328,
+            "cacheRead": 0.29952,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ]
+          }
+        },
+        {
           "id": "kimi-k2-5-260127",
           "name": "Kimi K2.5",
           "input": [
@@ -41574,7 +41953,8 @@
           "name": "Kimi K3.1 Pro",
           "input": [
             "text",
-            "image"
+            "image",
+            "document"
           ],
           "reasoning": true,
           "contextWindow": 1048576,
@@ -43316,9 +43696,9 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.1188,
+            "input": 0.1307,
             "output": 4.4,
-            "cacheRead": 0.12
+            "cacheRead": 0.13
           },
           "compat": {
             "thinkingLevels": [
@@ -43340,9 +43720,9 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.04488,
-            "output": 0.13464,
-            "cacheRead": 0.001428
+            "input": 0.0458,
+            "output": 0.27,
+            "cacheRead": 0.035
           },
           "compat": {
             "thinkingLevels": [
@@ -43789,7 +44169,7 @@
           "cost": {
             "input": 1.2,
             "output": 4,
-            "cacheRead": 0.1
+            "cacheRead": 0.22
           },
           "compat": {
             "thinkingLevels": [
@@ -45342,9 +45722,9 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.13,
-            "output": 0.23,
-            "cacheRead": 0.125
+            "input": 0.0458,
+            "output": 0.27,
+            "cacheRead": 0.035
           },
           "compat": {
             "thinkingLevels": [
@@ -45415,8 +45795,8 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.73529,
-            "output": 1.5087,
+            "input": 0.75726,
+            "output": 1.5005,
             "cacheRead": 0.21
           },
           "compat": {
@@ -45438,9 +45818,9 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.1188,
+            "input": 0.1307,
             "output": 4.4,
-            "cacheRead": 0.12
+            "cacheRead": 0.13
           },
           "compat": {
             "thinkingLevels": [
@@ -45463,7 +45843,7 @@
           "contextWindow": 1048576,
           "maxTokens": 943718,
           "cost": {
-            "input": 0.0505,
+            "input": 0.0503,
             "output": 0.48,
             "cacheRead": 0.018
           },
@@ -46832,9 +47212,9 @@
           "contextWindow": 1048576,
           "maxTokens": 262144,
           "cost": {
-            "input": 0.075,
-            "output": 0.225,
-            "cacheRead": 0.015
+            "input": 0.3,
+            "output": 0.9,
+            "cacheRead": 0.06
           },
           "compat": {
             "thinkingLevels": [
@@ -47181,11 +47561,11 @@
           ],
           "reasoning": true,
           "contextWindow": 131072,
-          "maxTokens": 117964,
+          "maxTokens": 16384,
           "cost": {
-            "input": 0.25,
-            "output": 1.1,
-            "cacheRead": 0.03
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.04
           },
           "compat": {
             "thinkingLevels": [
@@ -51623,9 +52003,9 @@
           "contextWindow": 262144,
           "maxTokens": 40960,
           "cost": {
-            "input": 0.083,
-            "output": 0.122,
-            "cacheRead": 0.075
+            "input": 0.085,
+            "output": 0.125,
+            "cacheRead": 0.0765
           },
           "compat": {
             "thinkingLevels": [
@@ -51751,9 +52131,9 @@
           "contextWindow": 262144,
           "maxTokens": 65536,
           "cost": {
-            "input": 0.12,
-            "output": 0.9,
-            "cacheRead": 0.108
+            "input": 0.117,
+            "output": 0.875,
+            "cacheRead": 0.105
           },
           "compat": {
             "thinkingLevels": [
@@ -52122,6 +52502,31 @@
           }
         },
         {
+          "id": "qwen/qwen4-35b-a3b",
+          "name": "Qwen: Qwen4 35B A3B",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 0.06,
+            "output": 0.36,
+            "cacheRead": 0.003
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "xhigh"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
           "id": "qwen/qwen4-max",
           "name": "Qwen: Qwen4 Max",
           "input": [
@@ -52293,12 +52698,12 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 1048576,
-          "maxTokens": 131072,
+          "contextWindow": 131072,
+          "maxTokens": 117964,
           "cost": {
-            "input": 0.1,
-            "output": 0.3,
-            "cacheRead": 0.025
+            "input": 0.2,
+            "output": 0.6,
+            "cacheRead": 0.02
           },
           "compat": {
             "thinkingLevels": [
@@ -52496,8 +52901,8 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
-          "maxTokens": 64000,
+          "contextWindow": 1048576,
+          "maxTokens": 943718,
           "cost": {
             "input": 1,
             "output": 2.7,
@@ -52821,6 +53226,30 @@
               "max"
             ],
             "defaultThinkingLevel": "high"
+          }
+        },
+        {
+          "id": "tngtech/deepseek-r1t2-chimera",
+          "name": "TNG: DeepSeek R1T2 Chimera",
+          "input": [
+            "text"
+          ],
+          "reasoning": true,
+          "contextWindow": 131072,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 1,
+            "output": 2.625,
+            "cacheRead": 0.02
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low"
+            ],
+            "defaultThinkingLevel": "low",
+            "thinkingLevelLabels": {
+              "low": "on"
+            }
           }
         },
         {
@@ -61124,6 +61553,6 @@
     }
   },
   "sourceMinVersion": "2026.7.0",
-  "sourceGeneratedAt": 1796322878597,
+  "sourceGeneratedAt": 1796408851117,
   "supplementDigest": "517ac220289b5f703ef76e5f17207b8d99030ece3f09809a003b834eed7e841f"
 }
