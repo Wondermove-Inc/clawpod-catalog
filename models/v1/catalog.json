@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": 1796408868679,
+  "generatedAt": 1796495132336,
   "minVersion": "2026.4.11",
-  "sourceCommit": "310d4ae2c65333ecd29747b6be3e7268a53ea4c4",
+  "sourceCommit": "73d596a6509089fc61a634eb73149b31e789045d",
   "providers": {
     "abliteration": {
       "api": "openai-completions",
@@ -1814,7 +1814,7 @@
           "cost": {
             "input": 0.85,
             "output": 2.65,
-            "cacheRead": 0.08499999999999998,
+            "cacheRead": 0.030004999999999997,
             "cacheWrite": 0
           }
         },
@@ -2116,7 +2116,7 @@
           "cost": {
             "input": 1.85,
             "output": 9.5,
-            "cacheRead": 0.18499999999999997,
+            "cacheRead": 0.14004499999999998,
             "cacheWrite": 0
           },
           "compat": {
@@ -2439,6 +2439,31 @@
               "max"
             ],
             "defaultThinkingLevel": "max"
+          }
+        },
+        {
+          "id": "zai-org/GLM-5.2-W4AFP8-TEE",
+          "name": "GLM 5.2 W4AFP8 TEE",
+          "input": [
+            "text"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 65535,
+          "cost": {
+            "input": 1.05,
+            "output": 3.35,
+            "cacheRead": 0.10499999999999998,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low"
+            ],
+            "thinkingLevelLabels": {
+              "low": "on"
+            }
           }
         },
         {
@@ -7948,7 +7973,7 @@
       "models": [
         {
           "id": "~anthropic/claude-fable-latest",
-          "name": "Anthropic: Claude Fable Latest",
+          "name": "Anthropic: Claude Fable Latest ($$$$)",
           "input": [
             "text",
             "image",
@@ -8121,9 +8146,9 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.2837,
+            "input": 0.1307,
             "output": 4.4,
-            "cacheRead": 0.28,
+            "cacheRead": 0.13,
             "cacheWrite": 0
           },
           "compat": {
@@ -8723,9 +8748,9 @@
           "contextWindow": 1048568,
           "maxTokens": 131072,
           "cost": {
-            "input": 0.85,
-            "output": 2.65,
-            "cacheRead": 0.085,
+            "input": 0.8,
+            "output": 2.5,
+            "cacheRead": 0.03,
             "cacheWrite": 0
           },
           "compat": {
@@ -8750,8 +8775,8 @@
           "contextWindow": 1000000,
           "maxTokens": 65535,
           "cost": {
-            "input": 0.3,
-            "output": 2.5,
+            "input": 0.33,
+            "output": 2.75,
             "cacheRead": 0,
             "cacheWrite": 0
           },
@@ -8927,7 +8952,7 @@
         },
         {
           "id": "anthropic/claude-fable-5.2",
-          "name": "Anthropic: Claude Fable 5.2",
+          "name": "Anthropic: Claude Fable 5.2 ($$$$)",
           "input": [
             "text",
             "image",
@@ -9010,6 +9035,93 @@
               "max"
             ],
             "defaultThinkingLevel": "medium"
+          }
+        },
+        {
+          "id": "anthropic/claude-mythos-5",
+          "name": "Anthropic: Claude Mythos 5",
+          "input": [
+            "text",
+            "image",
+            "document"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 10,
+            "output": 50,
+            "cacheRead": 1,
+            "cacheWrite": 12.5
+          },
+          "compat": {
+            "forceAdaptiveThinking": true,
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
+          "id": "anthropic/claude-mythos-5.1",
+          "name": "Anthropic: Claude Mythos 5.1",
+          "input": [
+            "text",
+            "image",
+            "document"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 10,
+            "output": 50,
+            "cacheRead": 0.25,
+            "cacheWrite": 12.5
+          },
+          "compat": {
+            "forceAdaptiveThinking": true,
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
+          "id": "anthropic/claude-mythos-5.2",
+          "name": "Anthropic: Claude Mythos 5.2",
+          "input": [
+            "text",
+            "image",
+            "document"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.2,
+            "cacheWrite": 10
+          },
+          "compat": {
+            "forceAdaptiveThinking": true,
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -9863,9 +9975,9 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.89,
-            "output": 1.5069,
-            "cacheRead": 0.2,
+            "input": 0.28068,
+            "output": 1.5638,
+            "cacheRead": 0.24,
             "cacheWrite": 0
           },
           "compat": {
@@ -9887,9 +9999,9 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.2837,
+            "input": 0.1307,
             "output": 4.4,
-            "cacheRead": 0.28,
+            "cacheRead": 0.13,
             "cacheWrite": 0
           },
           "compat": {
@@ -9913,7 +10025,7 @@
           "contextWindow": 1048576,
           "maxTokens": 943718,
           "cost": {
-            "input": 0.0505,
+            "input": 0.0503,
             "output": 0.48,
             "cacheRead": 0.018,
             "cacheWrite": 0
@@ -12120,9 +12232,9 @@
           "contextWindow": 262144,
           "maxTokens": 235929,
           "cost": {
-            "input": 0.65,
-            "output": 3.41,
-            "cacheRead": 0.15,
+            "input": 0.95,
+            "output": 4,
+            "cacheRead": 0.16,
             "cacheWrite": 0
           },
           "compat": {
@@ -13925,7 +14037,7 @@
         },
         {
           "id": "openai/gpt-6-astra-fast",
-          "name": "OpenAI: GPT-6 Astra (Fast)",
+          "name": "OpenAI: GPT-6 Astra (Fast) ($$$$)",
           "input": [
             "text",
             "image",
@@ -13953,7 +14065,7 @@
         },
         {
           "id": "openai/gpt-6-astra-pro",
-          "name": "OpenAI: GPT-6 Astra Pro",
+          "name": "OpenAI: GPT-6 Astra Pro ($$$$)",
           "input": [
             "text",
             "image",
@@ -14359,7 +14471,7 @@
         },
         {
           "id": "openai/gpt-6.2-astra-fast",
-          "name": "OpenAI: GPT-6.2 Astra (Fast)",
+          "name": "OpenAI: GPT-6.2 Astra (Fast) ($$$$)",
           "input": [
             "text",
             "image",
@@ -14388,7 +14500,7 @@
         },
         {
           "id": "openai/gpt-6.2-astra-pro",
-          "name": "OpenAI: GPT-6.2 Astra Pro",
+          "name": "OpenAI: GPT-6.2 Astra Pro ($$$$)",
           "input": [
             "text",
             "image",
@@ -15932,19 +16044,19 @@
         },
         {
           "id": "qwen/qwen4-35b-a3b",
-          "name": "Qwen: Qwen 4 35B A3B",
+          "name": "Qwen: Qwen4 35B A3B",
           "input": [
             "text",
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
-          "maxTokens": 262144,
+          "contextWindow": 1048576,
+          "maxTokens": 65536,
           "cost": {
-            "input": 0.06,
-            "output": 0.36,
-            "cacheRead": 0.003,
-            "cacheWrite": 0.075
+            "input": 0.03,
+            "output": 0.18,
+            "cacheRead": 0.0015,
+            "cacheWrite": 0
           },
           "compat": {
             "thinkingLevels": [
@@ -16045,7 +16157,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 131072,
+          "maxTokens": 943718,
           "cost": {
             "input": 0.25,
             "output": 1,
@@ -16242,6 +16354,24 @@
           }
         },
         {
+          "id": "stealth/tinsel-alpha",
+          "name": "Tinsel Alpha",
+          "input": [
+            "text",
+            "image",
+            "document"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 943718,
+          "compat": {
+            "thinkingLevels": [
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
           "id": "stepfun/step-3.7-flash",
           "name": "Step 3.7 Flash",
           "input": [
@@ -16367,7 +16497,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 65536,
+          "maxTokens": 943718,
           "cost": {
             "input": 0.834,
             "output": 2.501,
@@ -16892,33 +17022,6 @@
             "input": 0.1,
             "output": 0.28,
             "cacheRead": 0.0028,
-            "cacheWrite": 0
-          },
-          "compat": {
-            "thinkingLevels": [
-              "off",
-              "low"
-            ],
-            "defaultThinkingLevel": "low",
-            "thinkingLevelLabels": {
-              "low": "on"
-            }
-          }
-        },
-        {
-          "id": "xiaomi/mimo-v2.6-flash-mopd",
-          "name": "MiMo-V2.6-Flash-MOPD",
-          "input": [
-            "text",
-            "image"
-          ],
-          "reasoning": true,
-          "contextWindow": 1048576,
-          "maxTokens": 32768,
-          "cost": {
-            "input": 0.5,
-            "output": 1,
-            "cacheRead": 0.05,
             "cacheWrite": 0
           },
           "compat": {
@@ -27294,6 +27397,31 @@
           }
         },
         {
+          "id": "glm-5.4",
+          "name": "GLM-5.4",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 131072,
+          "cost": {
+            "input": 1.4,
+            "output": 4.4,
+            "cacheRead": 0.28,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
           "id": "kimi-k2.5",
           "name": "Kimi K2.5",
           "input": [
@@ -29919,32 +30047,6 @@
               "xhigh"
             ],
             "defaultThinkingLevel": "high"
-          }
-        },
-        {
-          "id": "reflection/Beam-1.0-501B-A23B",
-          "name": "Beam 1.0 501B A23B",
-          "input": [
-            "text"
-          ],
-          "reasoning": true,
-          "contextWindow": 1048576,
-          "maxTokens": 131072,
-          "cost": {
-            "input": 0.4,
-            "output": 1.2,
-            "cacheRead": 0.04,
-            "cacheWrite": 0
-          },
-          "compat": {
-            "thinkingLevels": [
-              "low",
-              "medium",
-              "high",
-              "xhigh",
-              "max"
-            ],
-            "defaultThinkingLevel": "max"
           }
         },
         {
@@ -33329,6 +33431,23 @@
               "xhigh"
             ],
             "defaultThinkingLevel": "xhigh"
+          }
+        },
+        {
+          "id": "qwen-4-35b-a3b",
+          "name": "Qwen 4 35B A3B",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 500000,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 0.04,
+            "output": 0.3,
+            "cacheRead": 0,
+            "cacheWrite": 0
           }
         },
         {
@@ -40399,6 +40518,24 @@
           }
         },
         {
+          "id": "stealth/tinsel-alpha",
+          "name": "Tinsel Alpha",
+          "input": [
+            "text",
+            "image",
+            "document"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 1048576,
+          "compat": {
+            "thinkingLevels": [
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
           "id": "stepfun/step-3.7-flash",
           "name": "Step 3.7 Flash",
           "input": [
@@ -41225,7 +41362,7 @@
           "cost": {
             "input": 1.4,
             "output": 4.4,
-            "cacheRead": 0.14,
+            "cacheRead": 0.18,
             "cacheWrite": 0
           },
           "compat": {
@@ -44347,8 +44484,8 @@
           "contextWindow": 1000000,
           "maxTokens": 65535,
           "cost": {
-            "input": 0.3,
-            "output": 2.5
+            "input": 0.33,
+            "output": 2.75
           },
           "compat": {
             "thinkingLevels": [
@@ -44418,21 +44555,6 @@
           "cost": {
             "input": 0.8,
             "output": 3.2
-          }
-        },
-        {
-          "id": "anthracite-org/magnum-v4-72b",
-          "name": "Magnum v4 72B",
-          "input": [
-            "text"
-          ],
-          "reasoning": false,
-          "contextWindow": 32768,
-          "maxTokens": 4096,
-          "cost": {
-            "input": 2.5,
-            "output": 5,
-            "cacheRead": 2.5
           }
         },
         {
@@ -44713,6 +44835,90 @@
               "max"
             ],
             "defaultThinkingLevel": "medium"
+          }
+        },
+        {
+          "id": "anthropic/claude-mythos-5",
+          "name": "Anthropic: Claude Mythos 5",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 10,
+            "output": 50,
+            "cacheRead": 1,
+            "cacheWrite": 12.5
+          },
+          "compat": {
+            "forceAdaptiveThinking": true,
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
+          "id": "anthropic/claude-mythos-5.1",
+          "name": "Anthropic: Claude Mythos 5.1",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 10,
+            "output": 50,
+            "cacheRead": 0.25,
+            "cacheWrite": 12.5
+          },
+          "compat": {
+            "forceAdaptiveThinking": true,
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
+          "id": "anthropic/claude-mythos-5.2",
+          "name": "Anthropic: Claude Mythos 5.2",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.2,
+            "cacheWrite": 10
+          },
+          "compat": {
+            "forceAdaptiveThinking": true,
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -45647,12 +45853,12 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 163840,
-          "maxTokens": 147456,
+          "contextWindow": 131072,
+          "maxTokens": 65536,
           "cost": {
-            "input": 0.26,
-            "output": 0.38,
-            "cacheRead": 0.13
+            "input": 0.28,
+            "output": 0.42,
+            "cacheRead": 0.028
           },
           "compat": {
             "thinkingLevels": [
@@ -45795,9 +46001,9 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.75726,
-            "output": 1.5005,
-            "cacheRead": 0.21
+            "input": 0.89,
+            "output": 1.5069,
+            "cacheRead": 0.2
           },
           "compat": {
             "thinkingLevels": [
@@ -46993,9 +47199,9 @@
           "contextWindow": 262144,
           "maxTokens": 235929,
           "cost": {
-            "input": 0.09,
-            "output": 0.3,
-            "cacheRead": 0.05
+            "input": 0.0675,
+            "output": 0.225,
+            "cacheRead": 0.0375
           },
           "compat": {
             "thinkingLevels": [
@@ -47120,12 +47326,11 @@
             "text"
           ],
           "reasoning": false,
-          "contextWindow": 8192,
-          "maxTokens": 7372,
+          "contextWindow": 4096,
+          "maxTokens": 3686,
           "cost": {
-            "input": 0.3,
-            "output": 0.5,
-            "cacheRead": 0.2
+            "input": 0.08,
+            "output": 0.11
           }
         },
         {
@@ -47404,21 +47609,6 @@
             "thinkingLevelLabels": {
               "low": "on"
             }
-          }
-        },
-        {
-          "id": "mancer/weaver",
-          "name": "Mancer: Weaver (alpha)",
-          "input": [
-            "text"
-          ],
-          "reasoning": false,
-          "contextWindow": 8000,
-          "maxTokens": 6000,
-          "cost": {
-            "input": 0.3,
-            "output": 0.5,
-            "cacheRead": 0.3
           }
         },
         {
@@ -48384,9 +48574,9 @@
           "contextWindow": 262144,
           "maxTokens": 235929,
           "cost": {
-            "input": 0.65,
-            "output": 3.41,
-            "cacheRead": 0.15
+            "input": 0.95,
+            "output": 4,
+            "cacheRead": 0.16
           },
           "compat": {
             "thinkingLevels": [
@@ -48436,7 +48626,7 @@
           "maxTokens": 943718,
           "cost": {
             "input": 0.192,
-            "output": 16,
+            "output": 15.9,
             "cacheRead": 0.182
           },
           "compat": {
@@ -49930,6 +50120,34 @@
           }
         },
         {
+          "id": "openai/gpt-5.6-cyber",
+          "name": "OpenAI: GPT-5.6 Cyber",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 400000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 12.5,
+            "output": 75,
+            "cacheRead": 1.25,
+            "cacheWrite": 15.625
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "medium"
+          }
+        },
+        {
           "id": "openai/gpt-5.6-luna",
           "name": "OpenAI: GPT-5.6 Luna",
           "input": [
@@ -51099,9 +51317,8 @@
           "contextWindow": 131072,
           "maxTokens": 117964,
           "cost": {
-            "input": 0.03,
-            "output": 0.187,
-            "cacheRead": 0.03
+            "input": 0.09,
+            "output": 0.36
           },
           "compat": {
             "thinkingLevels": [
@@ -51142,11 +51359,11 @@
           ],
           "reasoning": true,
           "contextWindow": 131072,
-          "maxTokens": 65536,
+          "maxTokens": 117964,
           "cost": {
-            "input": 0.17,
-            "output": 0.36,
-            "cacheRead": 0.09
+            "input": 0.03,
+            "output": 0.13,
+            "cacheRead": 0.03
           },
           "compat": {
             "thinkingLevels": [
@@ -52131,9 +52348,9 @@
           "contextWindow": 262144,
           "maxTokens": 65536,
           "cost": {
-            "input": 0.117,
-            "output": 0.875,
-            "cacheRead": 0.105
+            "input": 0.106,
+            "output": 0.794,
+            "cacheRead": 0.095
           },
           "compat": {
             "thinkingLevels": [
@@ -52870,6 +53087,27 @@
           }
         },
         {
+          "id": "stealth/tinsel-alpha",
+          "name": "Tinsel Alpha",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 943718,
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
           "id": "stepfun/step-3.7-flash",
           "name": "StepFun: Step 3.7 Flash",
           "input": [
@@ -52991,11 +53229,11 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 65536,
+          "maxTokens": 943718,
           "cost": {
-            "input": 0.417,
-            "output": 1.2505,
-            "cacheRead": 0.021
+            "input": 0.834,
+            "output": 2.501,
+            "cacheRead": 0.042
           },
           "compat": {
             "thinkingLevels": [
@@ -53262,21 +53500,6 @@
           "reasoning": true,
           "contextWindow": 1000000,
           "maxTokens": 128000
-        },
-        {
-          "id": "undi95/remm-slerp-l2-13b",
-          "name": "ReMM SLERP 13B",
-          "input": [
-            "text"
-          ],
-          "reasoning": false,
-          "contextWindow": 6144,
-          "maxTokens": 5529,
-          "cost": {
-            "input": 0.3,
-            "output": 0.5,
-            "cacheRead": 0.2
-          }
         },
         {
           "id": "upstage/solar-mini-4-5",
@@ -61553,6 +61776,6 @@
     }
   },
   "sourceMinVersion": "2026.7.0",
-  "sourceGeneratedAt": 1796408851117,
+  "sourceGeneratedAt": 1796495105316,
   "supplementDigest": "517ac220289b5f703ef76e5f17207b8d99030ece3f09809a003b834eed7e841f"
 }
