@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": 1796754497881,
+  "generatedAt": 1796840940454,
   "minVersion": "2026.4.11",
-  "sourceCommit": "48dca5eec9bdaa29710f14b845fcbe9776861d41",
+  "sourceCommit": "39ae9b6447856b7a7ded7a120c946f14e8a283e6",
   "providers": {
     "abliteration": {
       "api": "openai-completions",
@@ -1829,9 +1829,9 @@
           "contextWindow": 131072,
           "maxTokens": 65536,
           "cost": {
-            "input": 0.12,
-            "output": 0.37,
-            "cacheRead": 0.011999999999999997,
+            "input": 0.4,
+            "output": 1.2,
+            "cacheRead": 0.2,
             "cacheWrite": 0
           },
           "compat": {
@@ -2010,7 +2010,7 @@
           "cost": {
             "input": 0.0433,
             "output": 0.159,
-            "cacheRead": 0.004329999999999999,
+            "cacheRead": 0.011691,
             "cacheWrite": 0
           },
           "compat": {
@@ -2037,7 +2037,7 @@
           "cost": {
             "input": 0.12,
             "output": 0.37,
-            "cacheRead": 0.011999999999999997,
+            "cacheRead": 0.0708,
             "cacheWrite": 0
           },
           "compat": {
@@ -2224,7 +2224,7 @@
           "cost": {
             "input": 0.249,
             "output": 2.43,
-            "cacheRead": 0.024899999999999995,
+            "cacheRead": 0.09462,
             "cacheWrite": 0
           },
           "compat": {
@@ -2275,7 +2275,7 @@
           "cost": {
             "input": 0.034,
             "output": 1.25,
-            "cacheRead": 0.0033999999999999994,
+            "cacheRead": 0.01632,
             "cacheWrite": 0
           },
           "compat": {
@@ -2378,7 +2378,7 @@
           "cost": {
             "input": 0.0241,
             "output": 0.0965,
-            "cacheRead": 0.0024099999999999994,
+            "cacheRead": 0.006989,
             "cacheWrite": 0
           },
           "compat": {
@@ -2402,9 +2402,9 @@
           "contextWindow": 202752,
           "maxTokens": 65535,
           "cost": {
-            "input": 0.85,
-            "output": 2.75,
-            "cacheRead": 0.08499999999999998,
+            "input": 0.94,
+            "output": 2.95,
+            "cacheRead": 0.14100000000000001,
             "cacheWrite": 0
           },
           "compat": {
@@ -2908,7 +2908,7 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 262144,
+          "contextWindow": 256000,
           "maxTokens": 131072,
           "cost": {
             "input": 0.5,
@@ -5270,9 +5270,9 @@
           "contextWindow": 1000000,
           "maxTokens": 384000,
           "cost": {
-            "input": 0.15,
-            "output": 0.6,
-            "cacheRead": 0.003,
+            "input": 0.075,
+            "output": 0.3,
+            "cacheRead": 0.0015,
             "cacheWrite": 0
           },
           "compat": {
@@ -5488,6 +5488,30 @@
           }
         },
         {
+          "id": "accounts/fireworks/routers/glm-5p3-flex-spot",
+          "name": "GLM 5.3 Flex Spot",
+          "input": [
+            "text"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048573,
+          "maxTokens": 262144,
+          "cost": {
+            "input": 0.35,
+            "output": 1.1,
+            "cacheRead": 0.065,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
           "id": "accounts/fireworks/routers/glm-5p3-spot",
           "name": "GLM 5.3 Spot",
           "input": [
@@ -5497,9 +5521,9 @@
           "contextWindow": 1048573,
           "maxTokens": 262144,
           "cost": {
-            "input": 0.7,
-            "output": 2.2,
-            "cacheRead": 0.13,
+            "input": 0.35,
+            "output": 1.1,
+            "cacheRead": 0.065,
             "cacheWrite": 0
           },
           "compat": {
@@ -8120,9 +8144,9 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.3,
+            "input": 0.2007,
             "output": 4.4,
-            "cacheRead": 0.3,
+            "cacheRead": 0.2,
             "cacheWrite": 0
           },
           "compat": {
@@ -8724,7 +8748,7 @@
           "cost": {
             "input": 0.85,
             "output": 2.65,
-            "cacheRead": 0.042857,
+            "cacheRead": 0.028475,
             "cacheWrite": 0
           },
           "compat": {
@@ -10094,8 +10118,8 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.89,
-            "output": 1.5069,
+            "input": 0.8688,
+            "output": 1.5217,
             "cacheRead": 0.2,
             "cacheWrite": 0
           },
@@ -10118,9 +10142,9 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.3,
+            "input": 0.2007,
             "output": 4.4,
-            "cacheRead": 0.3,
+            "cacheRead": 0.2,
             "cacheWrite": 0
           },
           "compat": {
@@ -10142,11 +10166,11 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 384000,
+          "maxTokens": 393216,
           "cost": {
-            "input": 0.0503,
+            "input": 0.12,
             "output": 0.48,
-            "cacheRead": 0.018,
+            "cacheRead": 0.0024,
             "cacheWrite": 0
           },
           "compat": {
@@ -10840,6 +10864,32 @@
           }
         },
         {
+          "id": "google/gemini-nano-banana-3",
+          "name": "Google: Nano Banana 3",
+          "input": [
+            "image",
+            "text",
+            "document"
+          ],
+          "reasoning": true,
+          "contextWindow": 131072,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 1.5,
+            "output": 7.5,
+            "cacheRead": 0.15,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "minimal",
+              "high"
+            ],
+            "defaultThinkingLevel": "minimal"
+          }
+        },
+        {
           "id": "google/gemma-3-12b-it",
           "name": "Gemma 3 12B IT",
           "input": [
@@ -10884,9 +10934,9 @@
           "contextWindow": 262144,
           "maxTokens": 32768,
           "cost": {
-            "input": 0.04455,
-            "output": 0.16335,
-            "cacheRead": 0.0125,
+            "input": 0.0433,
+            "output": 0.159,
+            "cacheRead": 0.011691,
             "cacheWrite": 0
           },
           "compat": {
@@ -10911,9 +10961,9 @@
           "contextWindow": 262144,
           "maxTokens": 65536,
           "cost": {
-            "input": 0.045,
-            "output": 0.165,
-            "cacheRead": 0.0045,
+            "input": 0.0433,
+            "output": 0.159,
+            "cacheRead": 0.011691,
             "cacheWrite": 0
           },
           "compat": {
@@ -10940,7 +10990,7 @@
           "cost": {
             "input": 0.12,
             "output": 0.37,
-            "cacheRead": 0.012,
+            "cacheRead": 0.0708,
             "cacheWrite": 0
           },
           "compat": {
@@ -10988,7 +11038,7 @@
           "cost": {
             "input": 0.12,
             "output": 0.37,
-            "cacheRead": 0.012,
+            "cacheRead": 0.0708,
             "cacheWrite": 0
           },
           "compat": {
@@ -11597,6 +11647,52 @@
             "cacheRead": 0.004,
             "cacheWrite": 0
           },
+          "compat": {
+            "thinkingLevels": [
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
+          "id": "meta/muse-ember-1.1",
+          "name": "Meta: Muse Ember 1.1",
+          "input": [
+            "text",
+            "image",
+            "document"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 1048576,
+          "compat": {
+            "thinkingLevels": [
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
+          "id": "meta/muse-ember-1.1:free",
+          "name": "Meta: Muse Ember 1.1 (free)",
+          "input": [
+            "text",
+            "image",
+            "document"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 524288,
           "compat": {
             "thinkingLevels": [
               "minimal",
@@ -12496,8 +12592,8 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1048576,
-          "maxTokens": 1048576,
+          "contextWindow": 770000,
+          "maxTokens": 770000,
           "cost": {
             "input": 4,
             "output": 20,
@@ -15305,7 +15401,7 @@
             "text"
           ],
           "reasoning": false,
-          "contextWindow": 131072,
+          "contextWindow": 262144,
           "maxTokens": 16384,
           "cost": {
             "input": 0.072,
@@ -15568,6 +15664,33 @@
           }
         },
         {
+          "id": "qwen/qwen3.5-27b:tee",
+          "name": "Qwen: Qwen3.5-27B (TEE)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 0.18,
+            "output": 1.5,
+            "cacheRead": 0.018,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "minimal",
+              "low",
+              "medium",
+              "high"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
           "id": "qwen/qwen3.5-35b-a3b",
           "name": "Qwen3.5 35B-A3B",
           "input": [
@@ -15769,9 +15892,36 @@
           "contextWindow": 262144,
           "maxTokens": 65536,
           "cost": {
-            "input": 0.25,
+            "input": 0.249,
             "output": 2.43,
-            "cacheRead": 0.025,
+            "cacheRead": 0.09462,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "minimal",
+              "low",
+              "medium",
+              "high"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
+          "id": "qwen/qwen3.6-27b:tee",
+          "name": "Qwen: Qwen3.6 27B (TEE)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 0.249,
+            "output": 2.43,
+            "cacheRead": 0.09462,
             "cacheWrite": 0
           },
           "compat": {
@@ -15983,7 +16133,33 @@
           "cost": {
             "input": 0.034,
             "output": 1.25,
-            "cacheRead": 0.0034,
+            "cacheRead": 0.01632,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low",
+              "medium",
+              "xhigh"
+            ],
+            "defaultThinkingLevel": "xhigh"
+          }
+        },
+        {
+          "id": "qwen/qwen3.8-27b:tee",
+          "name": "Qwen: Qwen3.8 27B (TEE)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 0.034,
+            "output": 1.25,
+            "cacheRead": 0.01632,
             "cacheWrite": 0
           },
           "compat": {
@@ -16138,9 +16314,9 @@
           "contextWindow": 1048576,
           "maxTokens": 65536,
           "cost": {
-            "input": 0.03,
-            "output": 0.18,
-            "cacheRead": 0.0015,
+            "input": 0.024,
+            "output": 0.144,
+            "cacheRead": 0.0012,
             "cacheWrite": 0
           },
           "compat": {
@@ -16465,20 +16641,6 @@
           }
         },
         {
-          "id": "stealth/tinsel-alpha",
-          "name": "Tinsel Alpha",
-          "input": [
-            "text",
-            "image",
-            "document"
-          ],
-          "reasoning": true,
-          "contextWindow": 1048576,
-          "maxTokens": 943718,
-          "status": "deprecated",
-          "statusReason": "kilocode no longer lists this model in its public model inventory."
-        },
-        {
           "id": "stepfun/step-3.7-flash",
           "name": "Step 3.7 Flash",
           "input": [
@@ -16644,8 +16806,8 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 1048576,
-          "maxTokens": 262144,
+          "contextWindow": 1024000,
+          "maxTokens": 64000,
           "cost": {
             "input": 0.834,
             "output": 2.501,
@@ -16699,9 +16861,9 @@
           "contextWindow": 1048576,
           "maxTokens": 65536,
           "cost": {
-            "input": 0.02475,
-            "output": 0.099,
-            "cacheRead": 0.01176,
+            "input": 0.0241,
+            "output": 0.0965,
+            "cacheRead": 0.006989,
             "cacheWrite": 0
           },
           "compat": {
@@ -16727,9 +16889,9 @@
           "contextWindow": 262144,
           "maxTokens": 65536,
           "cost": {
-            "input": 0.025,
-            "output": 0.1,
-            "cacheRead": 0.0025,
+            "input": 0.0241,
+            "output": 0.0965,
+            "cacheRead": 0.006989,
             "cacheWrite": 0
           },
           "compat": {
@@ -17517,9 +17679,9 @@
           "contextWindow": 202752,
           "maxTokens": 131072,
           "cost": {
-            "input": 1.4,
-            "output": 4.4,
-            "cacheRead": 0.26,
+            "input": 0.9394,
+            "output": 2.9524,
+            "cacheRead": 0.17446,
             "cacheWrite": 0
           },
           "compat": {
@@ -17543,9 +17705,9 @@
           "contextWindow": 202752,
           "maxTokens": 65535,
           "cost": {
-            "input": 0.85,
-            "output": 2.75,
-            "cacheRead": 0.085,
+            "input": 0.94,
+            "output": 2.95,
+            "cacheRead": 0.141,
             "cacheWrite": 0
           },
           "compat": {
@@ -18168,6 +18330,35 @@
                 ]
               }
             ]
+          },
+          "compat": {
+            "thinkingLevels": [
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
+          "id": "muse-ember-1.1",
+          "name": "Muse Ember 1.1",
+          "input": [
+            "text",
+            "image",
+            "document"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 524288,
+          "cost": {
+            "input": 0.07,
+            "output": 0.35,
+            "cacheRead": 0.002,
+            "cacheWrite": 0
           },
           "compat": {
             "thinkingLevels": [
@@ -27725,6 +27916,31 @@
           }
         },
         {
+          "id": "kimi-k3.1-pro",
+          "name": "Kimi K3.1 Pro",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 1048576,
+          "cost": {
+            "input": 1.837,
+            "output": 9.611,
+            "cacheRead": 0.184,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
           "id": "MiniMax-M2.5",
           "name": "MiniMax M2.5",
           "input": [
@@ -29251,31 +29467,6 @@
             "input": 1,
             "output": 2.7,
             "cacheRead": 0.1,
-            "cacheWrite": 0
-          },
-          "compat": {
-            "thinkingLevels": [
-              "low",
-              "medium",
-              "high"
-            ],
-            "defaultThinkingLevel": "medium"
-          }
-        },
-        {
-          "id": "step-5-preview",
-          "name": "Step 5 Preview",
-          "input": [
-            "text",
-            "image"
-          ],
-          "reasoning": true,
-          "contextWindow": 1000000,
-          "maxTokens": 65536,
-          "cost": {
-            "input": 1,
-            "output": 2.7,
-            "cacheRead": 0.05,
             "cacheWrite": 0
           },
           "compat": {
@@ -33917,7 +34108,7 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 262144,
+          "contextWindow": 256000,
           "maxTokens": 65536,
           "cost": {
             "input": 0.625,
@@ -36869,6 +37060,29 @@
             "cacheRead": 0.004,
             "cacheWrite": 0
           },
+          "compat": {
+            "thinkingLevels": [
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
+          "id": "meta/muse-ember-1.1",
+          "name": "Muse Ember 1.1",
+          "input": [
+            "text",
+            "image",
+            "document"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 524288,
           "compat": {
             "thinkingLevels": [
               "minimal",
@@ -40757,20 +40971,6 @@
           }
         },
         {
-          "id": "stealth/tinsel-alpha",
-          "name": "Tinsel Alpha",
-          "input": [
-            "text",
-            "image",
-            "document"
-          ],
-          "reasoning": true,
-          "contextWindow": 1048576,
-          "maxTokens": 1048576,
-          "status": "deprecated",
-          "statusReason": "vercel-ai-gateway no longer lists this model in its public model inventory."
-        },
-        {
           "id": "stepfun/step-3.7-flash",
           "name": "Step 3.7 Flash",
           "input": [
@@ -42402,8 +42602,8 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
-          "maxTokens": 384000,
+          "contextWindow": 1048576,
+          "maxTokens": 393216,
           "compat": {
             "thinkingLevels": [
               "off",
@@ -42422,8 +42622,8 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
-          "maxTokens": 384000,
+          "contextWindow": 1048576,
+          "maxTokens": 393216,
           "compat": {
             "thinkingLevels": [
               "off",
@@ -42579,7 +42779,7 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
+          "contextWindow": 1048576,
           "maxTokens": 131072,
           "compat": {
             "thinkingLevels": [
@@ -42598,7 +42798,7 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
+          "contextWindow": 1048576,
           "maxTokens": 131072,
           "compat": {
             "thinkingLevels": [
@@ -44081,7 +44281,7 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.1259,
+            "input": 0.1294,
             "output": 4.4,
             "cacheRead": 0.13
           },
@@ -46185,9 +46385,9 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.0458,
-            "output": 0.27,
-            "cacheRead": 0.035
+            "input": 0.06,
+            "output": 0.18,
+            "cacheRead": 0.015
           },
           "compat": {
             "thinkingLevels": [
@@ -46258,8 +46458,8 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.73698,
-            "output": 1.5087,
+            "input": 0.74712,
+            "output": 1.5075,
             "cacheRead": 0.21
           },
           "compat": {
@@ -46281,7 +46481,7 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.1259,
+            "input": 0.1294,
             "output": 4.4,
             "cacheRead": 0.13
           },
@@ -46304,11 +46504,11 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 943718,
+          "maxTokens": 393216,
           "cost": {
-            "input": 0.05,
+            "input": 0.12,
             "output": 0.48,
-            "cacheRead": 0.018
+            "cacheRead": 0.0024
           },
           "compat": {
             "thinkingLevels": [
@@ -47510,11 +47710,10 @@
           ],
           "reasoning": false,
           "contextWindow": 131072,
-          "maxTokens": 117964,
+          "maxTokens": 16384,
           "cost": {
-            "input": 0.04,
-            "output": 0.05,
-            "cacheRead": 0.02
+            "input": 0.05,
+            "output": 0.1
           }
         },
         {
@@ -47581,7 +47780,7 @@
           "cost": {
             "input": 0.0433,
             "output": 0.159,
-            "cacheRead": 0.00433
+            "cacheRead": 0.011691
           },
           "compat": {
             "thinkingLevels": [
@@ -47657,7 +47856,7 @@
           "cost": {
             "input": 0.096,
             "output": 0.296,
-            "cacheRead": 0.0096
+            "cacheRead": 0.05664
           },
           "compat": {
             "thinkingLevels": [
@@ -48159,7 +48358,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 943718,
+          "maxTokens": 524288,
           "cost": {
             "input": 0,
             "output": 0
@@ -49029,8 +49228,8 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1048576,
-          "maxTokens": 943718,
+          "contextWindow": 770000,
+          "maxTokens": 693000,
           "cost": {
             "input": 0.253,
             "output": 8.1,
@@ -49257,9 +49456,9 @@
           "contextWindow": 262144,
           "maxTokens": 235929,
           "cost": {
-            "input": 0.25,
-            "output": 2,
-            "cacheRead": 0.1
+            "input": 0.6,
+            "output": 2.4,
+            "cacheRead": 0.12
           },
           "compat": {
             "thinkingLevels": [
@@ -52231,12 +52430,11 @@
             "text"
           ],
           "reasoning": false,
-          "contextWindow": 131072,
-          "maxTokens": 117964,
+          "contextWindow": 262144,
+          "maxTokens": 16384,
           "cost": {
-            "input": 0.14,
-            "output": 0.8,
-            "cacheRead": 0.05
+            "input": 0.09,
+            "output": 0.55
           }
         },
         {
@@ -52327,8 +52525,8 @@
           "contextWindow": 262144,
           "maxTokens": 235929,
           "cost": {
-            "input": 0.07,
-            "output": 0.28
+            "input": 0.15,
+            "output": 0.6
           }
         },
         {
@@ -52667,7 +52865,7 @@
           "cost": {
             "input": 0.249,
             "output": 2.43,
-            "cacheRead": 0.0249
+            "cacheRead": 0.09462
           },
           "compat": {
             "thinkingLevels": [
@@ -52693,7 +52891,7 @@
           "cost": {
             "input": 0.249,
             "output": 2.43,
-            "cacheRead": 0.0249
+            "cacheRead": 0.09462
           },
           "compat": {
             "thinkingLevels": [
@@ -52717,9 +52915,9 @@
           "contextWindow": 262144,
           "maxTokens": 65536,
           "cost": {
-            "input": 0.115,
-            "output": 0.864,
-            "cacheRead": 0.104
+            "input": 0.12,
+            "output": 0.9,
+            "cacheRead": 0.108
           },
           "compat": {
             "thinkingLevels": [
@@ -52975,7 +53173,7 @@
           "cost": {
             "input": 0.034,
             "output": 1.25,
-            "cacheRead": 0.0034
+            "cacheRead": 0.01632
           },
           "compat": {
             "thinkingLevels": [
@@ -53124,9 +53322,9 @@
           "contextWindow": 1048576,
           "maxTokens": 65536,
           "cost": {
-            "input": 0.06,
-            "output": 0.36,
-            "cacheRead": 0.003
+            "input": 0.024,
+            "output": 0.144,
+            "cacheRead": 0.0012
           },
           "compat": {
             "thinkingLevels": [
@@ -53666,28 +53864,6 @@
           }
         },
         {
-          "id": "tencent/hy4-preview",
-          "name": "Tencent: Hy4 preview",
-          "input": [
-            "text"
-          ],
-          "reasoning": true,
-          "contextWindow": 1048576,
-          "maxTokens": 262144,
-          "cost": {
-            "input": 0.834,
-            "output": 2.501,
-            "cacheRead": 0.042
-          },
-          "compat": {
-            "thinkingLevels": [
-              "off",
-              "high"
-            ],
-            "defaultThinkingLevel": "high"
-          }
-        },
-        {
           "id": "thedrummer/cydonia-24b-v4.1",
           "name": "TheDrummer: Cydonia 24B V4.1",
           "input": [
@@ -53798,7 +53974,7 @@
           "cost": {
             "input": 0.0241,
             "output": 0.0965,
-            "cacheRead": 0.00241
+            "cacheRead": 0.006989
           },
           "compat": {
             "thinkingLevels": [
@@ -54587,9 +54763,9 @@
           "contextWindow": 202752,
           "maxTokens": 131072,
           "cost": {
-            "input": 0.7644,
-            "output": 2.4024,
-            "cacheRead": 0.14196
+            "input": 0.9394,
+            "output": 2.9524,
+            "cacheRead": 0.17446
           },
           "compat": {
             "thinkingLevels": [
@@ -54612,9 +54788,9 @@
           "contextWindow": 202752,
           "maxTokens": 65535,
           "cost": {
-            "input": 0.765,
-            "output": 2.475,
-            "cacheRead": 0.0765
+            "input": 0.94,
+            "output": 2.95,
+            "cacheRead": 0.141
           },
           "compat": {
             "thinkingLevels": [
@@ -54684,9 +54860,9 @@
           "contextWindow": 1048576,
           "maxTokens": 131072,
           "cost": {
-            "input": 0.0399,
-            "output": 0.0784,
-            "cacheRead": 0.03
+            "input": 0.042,
+            "output": 0.184,
+            "cacheRead": 0.041
           },
           "compat": {
             "thinkingLevels": [
@@ -62227,6 +62403,6 @@
     }
   },
   "sourceMinVersion": "2026.7.0",
-  "sourceGeneratedAt": 1796754475707,
+  "sourceGeneratedAt": 1796840921885,
   "supplementDigest": "517ac220289b5f703ef76e5f17207b8d99030ece3f09809a003b834eed7e841f"
 }
