@@ -16514,10 +16514,11 @@
       "model": "openrouter/auto",
       "set": {
         "reasoning": false,
-        "contextWindow": 200000
+        "contextWindow": 200000,
+        "maxTokens": 8192
       },
       "source": "https://openrouter.ai/openrouter/auto",
-      "note": "Router alias: the routed model varies (MAINTAINING: router aliases get no levels). Targets that must reason reject effort none, and the OpenRouter request format does not read supportsReasoningEffort, so the row takes no reasoning controls. The page states no context window; 200000 is the conservative window the manual auto row and the former Agent row use, since a routed model can be smaller. The Agent reads this id for openrouter/auto, so it matches the manual auto row."
+      "note": "Router alias: the routed model varies (MAINTAINING: router aliases get no levels). Targets that must reason reject effort none, and the OpenRouter request format does not read supportsReasoningEffort, so the row takes no reasoning controls. The page states no context window; 200000 is the conservative window the manual auto row and the former Agent row use, since a routed model can be smaller. The Agent reads this id for openrouter/auto, so it matches the manual auto row. Since 2026-12-11 the OpenRouter API also states max_completion_tokens 128000 for the router; maxTokens stays at the manual auto row's conservative 8192 for the same reason (a routed model can have a smaller output cap)."
     },
     {
       "provider": "amazon-bedrock",
