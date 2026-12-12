@@ -1218,3 +1218,8 @@ ClawPoD Agent TimelyGPT 설계(3.5절)의 카탈로그 몫이다. Upstage 직접
 
 - 가격: 모델 페이지에 "A promotional discount is currently applied" 와 프로모션가(Pro 4 $0.15 / $0.60 / $0.03, Mini 4 $0.05 / $0.20 / $0.005)가 보인다. 정가를 넣었다(사용자 결정). 프로모션이 끝나거나 정가가 바뀌면 다시 본다(MAINTAINING 9장).
 - 생성 결과(main `dc5faf1` 게시본 대비): `upstage` provider 의 2행만 추가된다. `kilocode`·`openrouter` 의 Solar 4행씩을 포함한 다른 행은 바이트까지 같다.
+
+# 2026-12-12 OpenRouter `openrouter/auto` 최대 출력
+
+2026-12-11부터 OpenRouter API가 `openrouter/auto`의 `max_completion_tokens`를 128000으로 공개했다. 그래서 수동 `auto` 행(8192)과 값이 달라져 "rows the ClawPoD Agent reads under another id" 테스트가 실패했고, 게시가 멈췄다(Agent는 `auto`를 `openrouter/auto`로 읽는다).
+기존 `openrouter/auto` 덮어쓰기 규칙에 `maxTokens: 8192`를 추가했다. 컨텍스트를 200000으로 고정한 것과 같은 이유다: 라우터가 보내는 실제 모델의 출력 한도가 더 작을 수 있어 보수적인 값을 쓴다.
