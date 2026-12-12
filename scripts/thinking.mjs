@@ -22,6 +22,8 @@ export const THINKING_LEVELS = [
   "adaptive",
   "max",
   "ultra",
+  // GPT-6.3 Astra's Persistent reasoning mode (OpenClaw 2026.12.10); not an effort value.
+  "persistent",
 ];
 const RANK = new Map(THINKING_LEVELS.map((level, index) => [level, index]));
 // OpenRouter documents a null effort list as "every gateway effort".

@@ -137,7 +137,8 @@ npm run audit                                          # 전수 검사: open 항
 - 자동 값이 틀린 사례가 있었습니다: `qwen3-coder`는 true로 들어왔지만 실제로는 non-thinking이고, Bedrock gpt-oss는 false로 들어왔지만 실제로는 reasoning 모델입니다. 의심되면 모델 카드로 확인합니다.
 
 ### Thinking Effort (`compat.thinkingLevels`, `compat.defaultThinkingLevel`)
-- **단계 이름과 순서**는 `off, minimal, low, medium, high, xhigh, adaptive, max, ultra`입니다(낮은 것부터, 중복 없이).
+- **단계 이름과 순서**는 `off, minimal, low, medium, high, xhigh, adaptive, max, ultra, persistent`입니다(낮은 것부터, 중복 없이).
+  - `persistent`는 effort 값이 아니라 GPT-6.3 Astra의 Persistent reasoning 모드입니다(OpenClaw 2026.12.10). 직접 OpenAI(`openai`)와 Codex(`openai-codex`, `codex`) 행에만 넣고, 중계 provider에는 넣지 않습니다.
 - **기본 단계**는 reasoning 관련 파라미터를 아무것도 보내지 않았을 때 제조사 API가 동작하는 단계입니다.
 - **변환 규칙:**
   - 이름 있는 effort(OpenAI `reasoning.effort`, Anthropic `effort`, Gemini 3+ `thinking_level`, xAI `reasoning_effort` 등)는 이름 그대로 씁니다. `none`은 `off`입니다.
@@ -283,7 +284,7 @@ npm run audit
 | 2026-12-11·2027-01-14·2027-01-22·2027-04-01 (복원한 폐기 행) | 2026-11-24 복원한 수동 행은 공식 폐기(Deprecated)지만 마지막 게시 행대로 상태를 비워 두었습니다. 종료일: `openai` `gpt-5`·`gpt-5-mini`·`gpt-5-nano`·`gpt-5-pro`·`o3`·`o3-pro` 2026-12-11, `gpt-4o-2024-08-06`·`gpt-4o-2024-11-20`·`gpt-4.1-mini`(날짜 스냅샷) 2027-01-14, `anthropic` `claude-opus-4-5`·`-20251101` 2027-01-22, `openai` `gpt-5.1`·`gpt-5.3-codex` 2027-04-01(https://developers.openai.com/api/docs/deprecations, https://platform.claude.com/docs/en/about-claude/model-deprecations). `gpt-4o`·`gpt-4o-mini`·`gpt-4.1-mini` 별칭은 종료일이 없습니다. `deprecated` 표시와 날짜 `corrections`(`effectiveAt`, `disabled`)를 넣을지 결정이 필요합니다. 상류가 같은 id 를 다시 내면 수동 행은 쓰이지 않습니다 |
 | 수시 (Grok Build 중계 행, 2026-11-24) | `openrouter/x-ai/grok-build-0.1`·`vercel-ai-gateway/spacexai/grok-build-0.1`·`opencode/grok-build-0.1` 은 `disabled` 수동 행입니다(xAI 가 2026-11-19 종료, https://docs.x.ai/docs/release-notes, OpenRouter·Vercel 모델 API 에서도 빠짐, OpenCode Zen 은 아직 나열하지만 사용자 결정으로 정리). 상류(OpenRouter·Vercel 자동 목록)가 같은 id 를 다시 나열하면 병합에서 상류 행이 이겨 수동 행과 상태가 사라집니다. 그때는 `xai` 행처럼 `overrides` 의 `set.status: "disabled"` 로 옮깁니다 |
 | 수시 (Upstage Solar 가격, 2026-11-26) | `upstage` 수동 행 `solar-pro4`·`solar-mini4` 의 가격은 정가(https://www.upstage.ai/pricing, Solar Pro 4 $0.30 / $1.20 / cached $0.06, Solar Mini 4 $0.10 / $0.40 / $0.01, VAT 별도)입니다(사용자 결정). 모델 페이지에는 프로모션가(Pro 4 $0.15 / $0.60 / $0.03, Mini 4 $0.05 / $0.20 / $0.005)가 함께 보입니다. 프로모션이 끝나거나 정가가 바뀌면 행을 고칩니다 |
-| Agent SOT 전환 시 | Sonnet 5.5의 `off`(`between_tools`로만 가능), Codex 모델 기본 Effort가 API 기본값과 같은지, Agent의 `max` 단계 지원 |
+| Agent SOT 전환 시 | Sonnet 5.5의 `off`(`between_tools`로만 가능), Codex 모델 기본 Effort가 API 기본값과 같은지, Agent의 `max`·`persistent` 단계 지원 |
 
 `corrections`의 날짜 규칙(Sonnet 4.5 EOL 2027-04-08, Gemini 4 Vertex 가격 2026-12-01 등)은 자동으로 적용되므로 여기에 넣지 않습니다.
 

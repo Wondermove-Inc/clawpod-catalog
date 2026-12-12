@@ -134,7 +134,7 @@ Publisher ingress schema와 consumer acceptance schema는 동일하지 않습니
 | `contextWindow`, `maxTokens` | 컨텍스트와 최대 출력 토큰. Codex는 Agent 운영 예산(272000) |
 | `cost` | USD/백만 토큰: `input`, `output`, `cacheRead`, `cacheWrite`(5분), 선택적 `tieredPricing[{…, range}]`. 모르면 생략, 0은 공식 무료만 |
 | `status`, `replacedBy` | `deprecated`·`disabled`, 같은 provider의 활성 대체 모델 |
-| `compat.thinkingLevels` | 지원 Thinking Effort 단계, 낮은 것부터(`off`, `minimal`, `low`, `medium`, `high`, `xhigh`, `adaptive`, `max`, `ultra`) |
+| `compat.thinkingLevels` | 지원 Thinking Effort 단계, 낮은 것부터(`off`, `minimal`, `low`, `medium`, `high`, `xhigh`, `adaptive`, `max`, `ultra`, `persistent`) |
 | `compat.defaultThinkingLevel` | 새 세션의 기본 단계(지원 단계 중 하나) |
 | `compat.thinkingLevelLabels` | 표시 라벨. 켜기/끄기만 되는 모델은 `{"low":"on"}` |
 | 그 밖의 `compat.*`, `thinkingLevelMap`, `mediaInput`, `contextWindows` 등 | upstream(OpenClaw)이 준 값을 그대로 둡니다 |
@@ -165,7 +165,7 @@ Publisher ingress schema와 consumer acceptance schema는 동일하지 않습니
 
 ### 1-2. Thinking Effort (`compat.thinkingLevels`, `compat.defaultThinkingLevel`)
 
-`reasoning: true`인 모든 모델에 **지원 단계**(낮은 단계부터 순서대로)와 **새 세션의 기본 단계**를 넣는 것이 목표입니다. 필드 이름과 단계 이름(`off`, `minimal`, `low`, `medium`, `high`, `xhigh`, `adaptive`, `max`, `ultra`)은 OpenClaw 형식 그대로라 Agent가 변환 없이 읽을 수 있습니다. 로직은 [`scripts/thinking.mjs`](scripts/thinking.mjs)에 있습니다.
+`reasoning: true`인 모든 모델에 **지원 단계**(낮은 단계부터 순서대로)와 **새 세션의 기본 단계**를 넣는 것이 목표입니다. 필드 이름과 단계 이름(`off`, `minimal`, `low`, `medium`, `high`, `xhigh`, `adaptive`, `max`, `ultra`, `persistent`)은 OpenClaw 형식 그대로라 Agent가 변환 없이 읽을 수 있습니다. 로직은 [`scripts/thinking.mjs`](scripts/thinking.mjs)에 있습니다.
 
 값마다 아래 순서에서 처음 나오는 출처를 씁니다.
 

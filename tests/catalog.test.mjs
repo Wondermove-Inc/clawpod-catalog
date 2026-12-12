@@ -1736,6 +1736,7 @@ test("I3h rules reach exactly their target rows", () => {
     "codex/gpt-6.1-sol",
     "codex/gpt-6.2-astra",
     "codex/gpt-6.2-sol",
+    "codex/gpt-6.3-astra",
     "moonshot/kimi-k3",
     "moonshot/kimi-k3.1-pro",
     "moonshot/kimi-k3.1-pro-highspeed",
@@ -1743,6 +1744,7 @@ test("I3h rules reach exactly their target rows", () => {
     "openai-codex/gpt-6.1-sol",
     "openai-codex/gpt-6.2-astra",
     "openai-codex/gpt-6.2-sol",
+    "openai-codex/gpt-6.3-astra",
     "openai/gpt-6-astra",
     // Upstream healthcare variants match the GPT-6 prefix rules (PR #40) and publish off "low".
     "openai/gpt-6-astra-healthcare",
@@ -1752,6 +1754,7 @@ test("I3h rules reach exactly their target rows", () => {
     "openai/gpt-6.2-astra-healthcare",
     "openai/gpt-6.2-sol",
     "openai/gpt-6.2-sol-healthcare",
+    "openai/gpt-6.3-astra",
     "openai/gpt-daybreak-blue-latest",
     "opencode-go/gemini-4-argon",
     "opencode/gemini-3.7-flash",
@@ -1902,12 +1905,14 @@ test("rows the ClawPoD Agent reads under another id agree on the values it uses"
 test("provider rules that only add a map keep the levels and default of the * rule they shadow", () => {
   const s = read(path.join(root, "sources/clawpod-providers.json"));
   const gpt6 = s.thinking.filter((r) => r.map?.off === "low" && ["openai", "openai-codex", "codex"].includes(r.provider));
-  assert.equal(gpt6.length, 12);
+  assert.equal(gpt6.length, 15);
   for (const rule of gpt6) {
     // The rule's own model pattern names original ids; the * rules name model keys.
     const star = s.thinking.find((r) => r.provider === "*" && ruleMatches(r, rule.provider, rule.model.replace(/\*$/, "")));
     assert.ok(star, `${rule.provider}/${rule.model}`);
-    assert.deepEqual([rule.levels, rule.default], [star.levels, star.default], `${rule.provider}/${rule.model} vs * ${star.model}`);
+    // Persistent reasoning exists only on the direct Responses API and Codex, not on the gateways the * rule covers.
+    const levels = rule.levels.filter((l) => l !== "persistent");
+    assert.deepEqual([levels, rule.default], [star.levels, star.default], `${rule.provider}/${rule.model} vs * ${star.model}`);
   }
 });
 
