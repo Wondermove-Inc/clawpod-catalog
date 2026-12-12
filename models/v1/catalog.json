@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": 1797080961788,
+  "generatedAt": 1797081255140,
   "minVersion": "2026.4.11",
-  "sourceCommit": "0e97a59cf3741d4c3e1fa8085d34b8af4531d56b",
+  "sourceCommit": "3c59ed05517c9c1dc392aed052541cb49236dfa0",
   "providers": {
     "abliteration": {
       "api": "openai-completions",
@@ -52700,9 +52700,9 @@
           "contextWindow": 262144,
           "maxTokens": 40960,
           "cost": {
-            "input": 0.085,
-            "output": 0.125,
-            "cacheRead": 0.0765
+            "input": 0.083,
+            "output": 0.122,
+            "cacheRead": 0.075
           },
           "compat": {
             "thinkingLevels": [
@@ -52854,9 +52854,9 @@
           "contextWindow": 262144,
           "maxTokens": 65536,
           "cost": {
-            "input": 0.116,
-            "output": 0.869,
-            "cacheRead": 0.104
+            "input": 0.12,
+            "output": 0.9,
+            "cacheRead": 0.108
           },
           "compat": {
             "thinkingLevels": [
@@ -62372,6 +62372,6 @@
     }
   },
   "sourceMinVersion": "2026.7.0",
-  "sourceGeneratedAt": 1797080653561,
+  "sourceGeneratedAt": 1797081235955,
   "supplementDigest": "58f420b56b82de9c9549b1f2a0388a137ee64f0c5d48b4a4389570484daeb64f"
 }
