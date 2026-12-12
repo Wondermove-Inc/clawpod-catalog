@@ -97,7 +97,7 @@
         "extensions/openai/openai-codex-provider.ts",
         "extensions/openai/openai-codex-catalog.ts"
       ],
-      "notes": "Reviewed 2026-09-08: ChatGPT sign-in GPT-5.4/mini retired 2026-08-31; replacements follow official Codex documentation. Subscription USD/token costs omitted, including legacy SDK API prices. Preserve Agent 272K operating budget and existing lifecycle labels. Reviewed 2026-10-02: added gpt-6-sol, gpt-6.1-sol, gpt-6-luna; gpt-5.3-codex-spark retired 2026-09-14; gpt-5.5 retires 2026-10-14. Reviewed 2026-10-27 against the Codex models page: added gpt-6.1-terra; gpt-5.5 disabled (replaced by gpt-6.1-sol); gpt-5.4/mini replacements now gpt-6-sol/gpt-6-luna; models the page no longer mentions marked deprecated. Reviewed 2026-11-18: added gpt-6.2-astra and gpt-6.2-sol (page default Codex context 272K / 500K; Agent budget stays 272K). sources/REVIEW.md. Reviewed 2026-11-21: added gpt-5.6 (Agent alias row; OpenAI API docs: the gpt-5.6 alias routes to GPT-5.6 Sol, https://developers.openai.com/api/docs/models/gpt-5.6), same values and status as gpt-5.6-sol."
+      "notes": "Reviewed 2026-09-08: ChatGPT sign-in GPT-5.4/mini retired 2026-08-31; replacements follow official Codex documentation. Subscription USD/token costs omitted, including legacy SDK API prices. Preserve Agent 272K operating budget and existing lifecycle labels. Reviewed 2026-10-02: added gpt-6-sol, gpt-6.1-sol, gpt-6-luna; gpt-5.3-codex-spark retired 2026-09-14; gpt-5.5 retires 2026-10-14. Reviewed 2026-10-27 against the Codex models page: added gpt-6.1-terra; gpt-5.5 disabled (replaced by gpt-6.1-sol); gpt-5.4/mini replacements now gpt-6-sol/gpt-6-luna; models the page no longer mentions marked deprecated. Reviewed 2026-11-18: added gpt-6.2-astra and gpt-6.2-sol (page default Codex context 272K / 500K; Agent budget stays 272K). sources/REVIEW.md. Reviewed 2026-11-21: added gpt-5.6 (Agent alias row; OpenAI API docs: the gpt-5.6 alias routes to GPT-5.6 Sol, https://developers.openai.com/api/docs/models/gpt-5.6), same values and status as gpt-5.6-sol. Reviewed 2026-12-12: added gpt-6.3-astra (Codex models page: available when listed, default context in Codex 272,000; Persistent mode offered with GPT-6.3 Astra)."
     },
     "zai": {
       "source": "Wondermove-Inc/clawpod-agent",
@@ -113,7 +113,7 @@
       "files": [
         "extensions/codex/provider.ts"
       ],
-      "notes": "Rows mirror openai-codex (same ChatGPT Codex backend, https://chatgpt.com/backend-api; Codex models page https://learn.chatgpt.com/docs/models). Keep both providers equal when either changes (tests/catalog.test.mjs). Subscription: USD/token costs omitted. Reviewed 2026-11-21: added the 21 openai-codex rows. sources/REVIEW.md."
+      "notes": "Rows mirror openai-codex (same ChatGPT Codex backend, https://chatgpt.com/backend-api; Codex models page https://learn.chatgpt.com/docs/models). Keep both providers equal when either changes (tests/catalog.test.mjs). Subscription: USD/token costs omitted. Reviewed 2026-11-21: added the 21 openai-codex rows. sources/REVIEW.md. Reviewed 2026-12-12: added gpt-6.3-astra (Codex models page: available when listed, default context in Codex 272,000; Persistent mode offered with GPT-6.3 Astra)."
     },
     "openai": {
       "source": "Wondermove-Inc/clawpod-agent",
@@ -4997,6 +4997,18 @@
           "contextWindow": 272000,
           "maxTokens": 128000,
           "status": "deprecated"
+        },
+        {
+          "id": "gpt-6.3-astra",
+          "name": "gpt-6.3-astra",
+          "api": "openai-codex-responses",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 272000,
+          "maxTokens": 128000
         }
       ]
     },
@@ -5355,6 +5367,18 @@
         {
           "id": "gpt-6.2-sol",
           "name": "gpt-6.2-sol",
+          "api": "openai-codex-responses",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 272000,
+          "maxTokens": 128000
+        },
+        {
+          "id": "gpt-6.3-astra",
+          "name": "gpt-6.3-astra",
           "api": "openai-codex-responses",
           "input": [
             "text",
@@ -10645,6 +10669,60 @@
       "note": "\"Reasoning.effort supports: minimal, low, medium, and high.\" Default medium as the last published row (catalog dd9b1f2) and the * gpt-5-mini* / gpt-5-nano* rules. Restored manual row, upstream dropped it (Deprecated, shutdown Dec 11, 2026, https://developers.openai.com/api/docs/deprecations). Provider rule so other gateways' gpt-5 rows are untouched. Reviewed 2026-11-24."
     },
     {
+      "provider": "openai",
+      "model": "gpt-6.3-astra*",
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "persistent"
+      ],
+      "default": "medium",
+      "map": {
+        "off": "low"
+      },
+      "source": "https://developers.openai.com/api/docs/guides/persistent-reasoning",
+      "note": "GPT-6.3 Astra: reasoning.effort low, medium, high, xhigh or max (no none), so a call with no level sends low, like GPT-6.2 Astra. The direct Responses API (beta) also offers Persistent reasoning, a separate mode (reasoning.experimental.persistent.deadline \"24h\", effort left unset) that OpenClaw 2026.12.10 exposes as the thinking level persistent. Default medium: API reference reasoning.effort default, same as GPT-6.2 Astra."
+    },
+    {
+      "provider": "openai-codex",
+      "model": "gpt-6.3-astra*",
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "persistent"
+      ],
+      "default": "medium",
+      "map": {
+        "off": "low"
+      },
+      "source": "https://learn.chatgpt.com/docs/models",
+      "note": "GPT-6.3 Astra: reasoning.effort low, medium, high, xhigh or max (no none), so a call with no level sends low, like GPT-6.2 Astra. Codex also offers Persistent reasoning, a separate mode (reasoning.experimental.persistent.deadline \"24h\", effort left unset) that OpenClaw 2026.12.10 exposes as the thinking level persistent. Default medium: API reference reasoning.effort default, same as GPT-6.2 Astra."
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.3-astra*",
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "persistent"
+      ],
+      "default": "medium",
+      "map": {
+        "off": "low"
+      },
+      "source": "https://learn.chatgpt.com/docs/models",
+      "note": "GPT-6.3 Astra: reasoning.effort low, medium, high, xhigh or max (no none), so a call with no level sends low, like GPT-6.2 Astra. Codex also offers Persistent reasoning, a separate mode (reasoning.experimental.persistent.deadline \"24h\", effort left unset) that OpenClaw 2026.12.10 exposes as the thinking level persistent. Default medium: API reference reasoning.effort default, same as GPT-6.2 Astra."
+    },
+    {
       "provider": "*",
       "model": "claude-opus-5-5*",
       "levels": [
@@ -14176,6 +14254,34 @@
       "default": "high",
       "source": "https://ai.google.dev/gemini-api/docs/thinking",
       "note": "thinking_level minimal..high, default high (table 'On (high)')."
+    },
+    {
+      "provider": "*",
+      "model": "gpt-6-3-astra*",
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default": "medium",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "note": "GPT-6.3 Astra model page: choose low, medium, high, xhigh, or max (none not listed). API reference reasoning.effort default medium. Persistent reasoning is a Responses API beta mode, so gateways (OpenRouter, Kilo, Vercel, Venice) get the effort ladder only. -fast ids are the same model on a fast tier."
+    },
+    {
+      "provider": "*",
+      "model": "openai-gpt-63-astra*",
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default": "medium",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "note": "GPT-6.3 Astra (Venice id spelling): same as the gpt-6-3-astra* rule. Model page: low, medium, high, xhigh, or max (none not listed); API reference reasoning.effort default medium. No Persistent mode on a gateway."
     }
   ],
   "overrides": [

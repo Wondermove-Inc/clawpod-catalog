@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": 1797080673397,
+  "generatedAt": 1797080961788,
   "minVersion": "2026.4.11",
   "sourceCommit": "0e97a59cf3741d4c3e1fa8085d34b8af4531d56b",
   "providers": {
@@ -14991,6 +14991,16 @@
             "output": 80,
             "cacheRead": 0.8,
             "cacheWrite": 20
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "medium"
           }
         },
         {
@@ -23577,7 +23587,7 @@
           "thinkingLevelMap": {
             "max": "max",
             "minimal": null,
-            "off": null,
+            "off": "low",
             "xhigh": "xhigh"
           }
         },
@@ -33790,7 +33800,8 @@
               "high",
               "xhigh",
               "max"
-            ]
+            ],
+            "defaultThinkingLevel": "medium"
           }
         },
         {
@@ -40230,6 +40241,16 @@
                 ]
               }
             ]
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "medium"
           }
         },
         {
@@ -61434,6 +61455,32 @@
             ],
             "defaultThinkingLevel": "medium"
           }
+        },
+        {
+          "id": "gpt-6.3-astra",
+          "name": "gpt-6.3-astra",
+          "api": "openai-codex-responses",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 272000,
+          "maxTokens": 128000,
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max",
+              "persistent"
+            ],
+            "defaultThinkingLevel": "medium"
+          },
+          "thinkingLevelMap": {
+            "off": "low"
+          }
         }
       ]
     },
@@ -61911,6 +61958,32 @@
           "thinkingLevelMap": {
             "off": "low"
           }
+        },
+        {
+          "id": "gpt-6.3-astra",
+          "name": "gpt-6.3-astra",
+          "api": "openai-codex-responses",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 272000,
+          "maxTokens": 128000,
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max",
+              "persistent"
+            ],
+            "defaultThinkingLevel": "medium"
+          },
+          "thinkingLevelMap": {
+            "off": "low"
+          }
         }
       ]
     },
@@ -62300,5 +62373,5 @@
   },
   "sourceMinVersion": "2026.7.0",
   "sourceGeneratedAt": 1797080653561,
-  "supplementDigest": "383781cba2ca0943cb2aae5385ccbf8405ed816b13c8757a10e98e9c36ca49b4"
+  "supplementDigest": "58f420b56b82de9c9549b1f2a0388a137ee64f0c5d48b4a4389570484daeb64f"
 }

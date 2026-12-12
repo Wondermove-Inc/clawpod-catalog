@@ -1223,3 +1223,21 @@ ClawPoD Agent TimelyGPT 설계(3.5절)의 카탈로그 몫이다. Upstage 직접
 
 2026-12-11부터 OpenRouter API가 `openrouter/auto`의 `max_completion_tokens`를 128000으로 공개했다. 그래서 수동 `auto` 행(8192)과 값이 달라져 "rows the ClawPoD Agent reads under another id" 테스트가 실패했고, 게시가 멈췄다(Agent는 `auto`를 `openrouter/auto`로 읽는다).
 기존 `openrouter/auto` 덮어쓰기 규칙에 `maxTokens: 8192`를 추가했다. 컨텍스트를 200000으로 고정한 것과 같은 이유다: 라우터가 보내는 실제 모델의 출력 한도가 더 작을 수 있어 보수적인 값을 쓴다.
+
+# 2026-12-12 GPT-6.3 Astra와 `persistent` 단계
+
+OpenClaw 2026.12.10이 GPT-6.3 Astra의 Persistent reasoning을 Thinking 단계 `persistent`로 추가했다. 그래서 원본 `openai/gpt-6.3-astra` 행에 우리 단계 목록에 없는 이름이 들어와 audit에 "invalid levels"로 잡혔다. 중계 provider 행 4개는 Effort가 비어 있었다.
+
+| 대상 | 처리 | 공식 근거 |
+| --- | --- | --- |
+| 단계 목록 | `persistent`를 `ultra` 뒤에 추가(OpenClaw `ALL_THINKING_LEVELS` 순서) | OpenClaw `src/auto-reply/thinking.shared.ts`, `docs/tools/thinking.md` |
+| `openai`, `openai-codex`, `codex`의 `gpt-6.3-astra*` | `low~max` + `persistent`, 기본 `medium`, `map.off: "low"` | https://developers.openai.com/api/docs/guides/persistent-reasoning (Responses API 베타), https://learn.chatgpt.com/docs/models ("With GPT-6.3 Astra, use Persistent mode") |
+| 중계 provider(`gpt-6-3-astra*`, Venice `openai-gpt-63-astra*`) | `low~max`, 기본 `medium` | https://developers.openai.com/api/docs/models/gpt-6.3-astra ("choose low, medium, high, xhigh, or max") |
+| Codex 새 모델 | `openai-codex`, `codex`에 `gpt-6.3-astra` 행 추가(272,000 운영 예산, 128,000 출력, GPT-6.2 Astra와 같은 형식) | https://learn.chatgpt.com/docs/models (Default context in Codex 272,000) |
+
+## 판단과 한계
+
+- Persistent는 effort 값이 아닌 별도 모드다(`reasoning.experimental.persistent.deadline: "24h"`, effort는 비움). OpenClaw가 단계로 표현하므로 catalog도 따른다. 지원 경로가 직접 Responses API와 Codex뿐이라 중계 provider에는 넣지 않았다.
+- 공식 모델 페이지는 기본 effort를 밝히지 않는다. GPT-6.2 Astra와 같이 API 레퍼런스 기본값 `medium`을 썼다.
+- Agent는 아직 `persistent`를 모른다(Agent SOT 전환 때 지원 필요, `MAINTAINING.md` 9장).
+- "provider rules that only add a map" 테스트는 provider 규칙의 단계가 `*` 규칙과 같아야 한다는 검사다. `persistent`를 뺀 단계를 비교하도록 고쳤고, 대상 수는 12개에서 15개가 됐다. "I3h" 테스트의 map 대상 행 목록에 GPT-6.3 3행을 추가했다.
