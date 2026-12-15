@@ -1241,3 +1241,19 @@ OpenClaw 2026.12.10이 GPT-6.3 Astra의 Persistent reasoning을 Thinking 단계 
 - 공식 모델 페이지는 기본 effort를 밝히지 않는다. GPT-6.2 Astra와 같이 API 레퍼런스 기본값 `medium`을 썼다.
 - Agent는 아직 `persistent`를 모른다(Agent SOT 전환 때 지원 필요, `MAINTAINING.md` 9장).
 - "provider rules that only add a map" 테스트는 provider 규칙의 단계가 `*` 규칙과 같아야 한다는 검사다. `persistent`를 뺀 단계를 비교하도록 고쳤고, 대상 수는 12개에서 15개가 됐다. "I3h" 테스트의 map 대상 행 목록에 GPT-6.3 3행을 추가했다.
+
+# 2026-12-15 MiniMax-M4 최대 출력(OpenRouter·Kilo Gateway)
+
+RND 에이전트(`openrouter/minimax/minimax-m4`)가 매 턴 "Minimax midstream error: invalid params, model[MiniMax-M4] does not support max tokens > 262144"로 실패했다. Agent는 요청 최대 출력을 catalog `maxTokens`로 보낸다. 그런데 OpenRouter API가 `max_completion_tokens: 524288`을 공개하고(엔드포인트는 Minimax 하나), catalog가 그 값을 그대로 실었다. Kilo Gateway 행도 같은 524,288이었다.
+
+| 대상 | 전 | 후 | 공식 근거 |
+| --- | --- | --- | --- |
+| `openrouter` `minimax/minimax-m4` `maxTokens` | 524,288 | 262,144 | https://platform.minimax.io/docs/guides/text-models-matrix ("MiniMax-M4 … Output: Default 128K / Max 256K") |
+| `kilocode` `minimax/minimax-m4` `maxTokens` | 524,288 | 262,144 | 같음 |
+
+## 판단과 한계
+
+- 256K를 262,144(256×1024)로 읽었다. MiniMax 오류 문구의 한도(262,144)와 같다.
+- 다른 중계 행은 이미 262,144 이하라 그대로 두었다: vercel-ai-gateway·tencent-tokenhub·tencent-tokenplan 262,144, venice 131,072.
+- 생성 결과(main `4577c2b` 게시본 대비): 두 행의 `maxTokens`만 바뀐다. `generatedAt`·`supplementDigest`를 뺀 다른 값은 같다. audit의 open 항목 수도 같다.
+- `npm test`의 "I3h rules reach exactly their target rows" 실패는 main에서도 똑같이 나며, 이번 변경과 무관하다.

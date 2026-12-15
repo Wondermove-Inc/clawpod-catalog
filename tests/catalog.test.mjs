@@ -1755,6 +1755,7 @@ test("I3h rules reach exactly their target rows", () => {
     "openai/gpt-6.2-sol",
     "openai/gpt-6.2-sol-healthcare",
     "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare",
     "openai/gpt-daybreak-blue-latest",
     "opencode-go/gemini-4-argon",
     "opencode/gemini-3.7-flash",
