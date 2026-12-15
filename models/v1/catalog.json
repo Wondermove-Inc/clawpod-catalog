@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": 1797100179765,
+  "generatedAt": 1797311243980,
   "minVersion": "2026.4.11",
   "sourceCommit": "85bba4fbf2669d874d08e3724b5c72376fbf2328",
   "providers": {
@@ -12293,7 +12293,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 524288,
+          "maxTokens": 262144,
           "cost": {
             "input": 0.8,
             "output": 3.1,
@@ -49029,7 +49029,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 524288,
+          "maxTokens": 262144,
           "cost": {
             "input": 0.8,
             "output": 3.1,
@@ -62526,5 +62526,5 @@
   },
   "sourceMinVersion": "2026.7.0",
   "sourceGeneratedAt": 1797100164172,
-  "supplementDigest": "58f420b56b82de9c9549b1f2a0388a137ee64f0c5d48b4a4389570484daeb64f"
+  "supplementDigest": "ba790fbed4a1f1dad059a1c34369f549bc5870fc409c37119091100bc0c5d447"
 }

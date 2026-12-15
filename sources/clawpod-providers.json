@@ -16935,6 +16935,24 @@
       },
       "source": "https://api.kilo.ai/api/openrouter/models",
       "note": "Kilo's public model API (this source) currently reports max_completion_tokens 943718 for this model; 524288 is the Kilo Gateway max output confirmed by the user on 2026-11-24, with the context window 1048576 as upstream publishes. Do not revert this cap to the API value. No Kilo page publishing 524288 was found. MiniMax publishes no maximum output (https://platform.minimax.io/docs/guides/models-intro). This changes the row from main's 1000000 / 512000 (the values published until e774e35). Reviewed 2026-11-24."
+    },
+    {
+      "provider": "openrouter",
+      "model": "minimax/minimax-m4",
+      "set": {
+        "maxTokens": 262144
+      },
+      "source": "https://platform.minimax.io/docs/guides/text-models-matrix",
+      "note": "MiniMax Compare Models lists MiniMax-M4 output as Default 128K / Max 256K (262,144). The router reports 524,288, which MiniMax rejects (\"does not support max tokens > 262144\"). Reviewed 2026-12-15."
+    },
+    {
+      "provider": "kilocode",
+      "model": "minimax/minimax-m4",
+      "set": {
+        "maxTokens": 262144
+      },
+      "source": "https://platform.minimax.io/docs/guides/text-models-matrix",
+      "note": "MiniMax Compare Models lists MiniMax-M4 output as Default 128K / Max 256K (262,144). The router reports 524,288, which MiniMax rejects (\"does not support max tokens > 262144\"). Reviewed 2026-12-15."
     }
   ],
   "knownGaps": [
