@@ -16953,6 +16953,28 @@
       },
       "source": "https://platform.minimax.io/docs/guides/text-models-matrix",
       "note": "MiniMax Compare Models lists MiniMax-M4 output as Default 128K / Max 256K (262,144). The router reports 524,288, which MiniMax rejects (\"does not support max tokens > 262144\"). Reviewed 2026-12-15."
+    },
+    {
+      "provider": "*",
+      "model": "gpt-6-3*",
+      "set": {
+        "compat": {
+          "cachesInstructions": false
+        }
+      },
+      "source": "https://developers.openai.com/api/docs/guides/prompt-caching",
+      "note": "GPT-6.3 is a model starting with GPT-6.2: 'Models starting with GPT-6.2, including Astra and Sol, append these instructions after input, beyond eligible cache breakpoints.' The upstream openai/gpt-6.3-astra row already carries false. Consumers: Agent Responses serializers that send instructions (openai-codex-responses, OpenAI WebSocket); other APIs carry no instructions and are unchanged."
+    },
+    {
+      "provider": "*",
+      "model": "openai-gpt-63*",
+      "set": {
+        "compat": {
+          "cachesInstructions": false
+        }
+      },
+      "source": "https://developers.openai.com/api/docs/guides/prompt-caching",
+      "note": "Same GPT-6.3 family under Venice ids without the dot (openai-gpt-63-*)."
     }
   ],
   "knownGaps": [

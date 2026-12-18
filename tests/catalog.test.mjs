@@ -1523,7 +1523,7 @@ test("committed compat rules patch the reviewed request keys and leave the other
   assert.equal(out.baseten.models[0].maxTokens, 262144);
 });
 
-test("the GPT-6.2 family rules mark every GPT-6.2 row and no other GPT", () => {
+test("the GPT-6.2 and GPT-6.3 family rules mark every such row and no other GPT", () => {
   const { overrides } = read(path.join(root, "sources/clawpod-providers.json"));
   const family = overrides.filter((o) => o.set.compat && "cachesInstructions" in o.set.compat);
   assert.deepEqual(
@@ -1531,6 +1531,8 @@ test("the GPT-6.2 family rules mark every GPT-6.2 row and no other GPT", () => {
     [
       ["*", "gpt-6-2*", { compat: { cachesInstructions: false } }],
       ["*", "openai-gpt-62*", { compat: { cachesInstructions: false } }],
+      ["*", "gpt-6-3*", { compat: { cachesInstructions: false } }],
+      ["*", "openai-gpt-63*", { compat: { cachesInstructions: false } }],
     ],
   );
   const hit = (p, id) => family.some((o) => ruleMatches(o, p, id));
@@ -1541,6 +1543,10 @@ test("the GPT-6.2 family rules mark every GPT-6.2 row and no other GPT", () => {
     ["amazon-bedrock", "global.openai.gpt-6.2-sol"],
     ["amazon-bedrock-mantle", "openai.gpt-6.2-astra"],
     ["venice", "openai-gpt-62-sol-pro"],
+    ["openai-codex", "gpt-6.3-astra"],
+    ["codex", "gpt-6.3-astra"],
+    ["openrouter", "openai/gpt-6.3-astra:batch"],
+    ["venice", "openai-gpt-63-astra"],
   ]) {
     assert.ok(hit(p, id), `${p}/${id}`);
   }
@@ -1556,7 +1562,7 @@ test("the GPT-6.2 family rules mark every GPT-6.2 row and no other GPT", () => {
   const marked = Object.entries(artifact.providers).flatMap(([p, v]) =>
     v.models.filter((m) => hit(p, m.id)).map((m) => [`${p}/${m.id}`, m.compat?.cachesInstructions]),
   );
-  assert.ok(marked.length >= 36, `${marked.length} rows`);
+  assert.ok(marked.length >= 47, `${marked.length} rows`);
   for (const [ref, value] of marked) assert.equal(value, false, ref);
 });
 

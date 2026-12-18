@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": 1797531893260,
+  "generatedAt": 1797597344381,
   "minVersion": "2026.4.11",
   "sourceCommit": "c51d9f954decdaa2b7e33c8d7a773bd475d220e9",
   "providers": {
@@ -15256,6 +15256,7 @@
             "cacheWrite": 10
           },
           "compat": {
+            "cachesInstructions": false,
             "thinkingLevels": [
               "low",
               "medium",
@@ -15284,6 +15285,7 @@
             "cacheWrite": 20
           },
           "compat": {
+            "cachesInstructions": false,
             "thinkingLevels": [
               "low",
               "medium",
@@ -24359,6 +24361,7 @@
             ]
           },
           "compat": {
+            "cachesInstructions": false,
             "thinkingLevels": [
               "low",
               "medium",
@@ -34638,6 +34641,7 @@
             ]
           },
           "compat": {
+            "cachesInstructions": false,
             "thinkingLevels": [
               "low",
               "medium",
@@ -41015,6 +41019,7 @@
             ]
           },
           "compat": {
+            "cachesInstructions": false,
             "thinkingLevels": [
               "low",
               "medium",
@@ -41064,6 +41069,7 @@
             ]
           },
           "compat": {
+            "cachesInstructions": false,
             "thinkingLevels": [
               "low",
               "medium",
@@ -52837,6 +52843,7 @@
             "cacheWrite": 10
           },
           "compat": {
+            "cachesInstructions": false,
             "thinkingLevels": [
               "low",
               "medium",
@@ -52864,6 +52871,7 @@
             "cacheWrite": 5
           },
           "compat": {
+            "cachesInstructions": false,
             "thinkingLevels": [
               "low",
               "medium",
@@ -62560,6 +62568,7 @@
           "contextWindow": 272000,
           "maxTokens": 128000,
           "compat": {
+            "cachesInstructions": false,
             "thinkingLevels": [
               "low",
               "medium",
@@ -63063,6 +63072,7 @@
           "contextWindow": 272000,
           "maxTokens": 128000,
           "compat": {
+            "cachesInstructions": false,
             "thinkingLevels": [
               "low",
               "medium",
@@ -63465,5 +63475,5 @@
   },
   "sourceMinVersion": "2026.7.0",
   "sourceGeneratedAt": 1797531876253,
-  "supplementDigest": "ba790fbed4a1f1dad059a1c34369f549bc5870fc409c37119091100bc0c5d447"
+  "supplementDigest": "2ef28270e1cca6992bf9bce9944814fed90ec808ef587186b438072f72cc4c58"
 }
