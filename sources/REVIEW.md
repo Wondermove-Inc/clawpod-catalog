@@ -1257,3 +1257,22 @@ RND 에이전트(`openrouter/minimax/minimax-m4`)가 매 턴 "Minimax midstream 
 - 다른 중계 행은 이미 262,144 이하라 그대로 두었다: vercel-ai-gateway·tencent-tokenhub·tencent-tokenplan 262,144, venice 131,072.
 - 생성 결과(main `4577c2b` 게시본 대비): 두 행의 `maxTokens`만 바뀐다. `generatedAt`·`supplementDigest`를 뺀 다른 값은 같다. audit의 open 항목 수도 같다.
 - `npm test`의 "I3h rules reach exactly their target rows" 실패는 main에서도 똑같이 나며, 이번 변경과 무관하다.
+
+# 2026-12-18 GPT-6.3 계열 `cachesInstructions: false`
+
+RND 에이전트(`openai-codex/gpt-6.3-astra`, ChatGPT 구독)가 호출마다 약 23,000 토큰을 캐시하지 못했다(같은 날 `openai/gpt-6.2-sol` 에이전트는 호출당 새 입력 수백 토큰). Agent는 `compat.cachesInstructions: false`인 행이면 시스템 프롬프트를 `instructions` 대신 첫 `input` 항목(developer)으로 보내 캐시에 들게 한다. 이 칸은 GPT-6.2 계열 규칙(I3f)에만 있었고, GPT-6.3 행은 상류 `openai/gpt-6.3-astra` 하나만 `false`였다. `MAINTAINING.md` 9장 "OpenAI 새 GPT 계열 발표 시" 절차대로 계열 규칙을 더한다.
+
+| 대상 | 처리 | 공식 근거 |
+| --- | --- | --- |
+| `overrides` `provider: "*"`, `gpt-6-3*` | `compat.cachesInstructions: false` | https://developers.openai.com/api/docs/guides/prompt-caching ("Models starting with GPT-6.2, including Astra and Sol, append these instructions after input, beyond eligible cache breakpoints." 6.3은 6.2부터의 모델) |
+| `overrides` `provider: "*"`, `openai-gpt-63*` | 같음(Venice 점 없는 ID) | 같음 |
+
+걸리는 행 11(상류 `openai/gpt-6.3-astra`는 이미 `false`, 나머지 10이 바뀜): `openai-codex`·`codex` 각 1, `openai/gpt-6.3-astra-healthcare`, `openrouter` 2(`:batch` 포함), `kilocode` 2, `vercel-ai-gateway` 2, `venice` 1.
+
+## 판단과 한계
+
+- 공식 문장은 "GPT-6.2부터"라 6.3을 이름으로 적지 않는다. 6.3은 6.2 이후 모델이고, 상류 OpenAI 행도 같은 값이며, RND 측정(호출마다 시스템 프롬프트 크기만큼 캐시 안 됨)과도 맞는다.
+- 키 단위 패치라 상류 compat(단계·`codeMode` 등)는 그대로다. Agent에서 이 값을 쓰는 곳은 `instructions`를 보내는 Responses 직렬화(openai-codex-responses, OpenAI WebSocket)뿐이고, 다른 API(Chat Completions 등) 경로는 바뀌지 않는다.
+- 생성 결과(main `2782b5d` 게시본과 같은 원본, publish run 50124953518): 위 10행의 `compat.cachesInstructions`만 바뀐다. `generatedAt`·`supplementDigest`를 뺀 다른 값은 같다. 모델 수 2,420, audit open 75로 같다.
+- 테스트 "the GPT-6.2 family rules…"를 GPT-6.3까지 넓혔다(규칙 목록 4개, 대상 행 최소 47, 실제 49).
+- 다음 GPT 계열(6.4 등)이 나오면 같은 절차로 규칙을 더한다. `*` 끝은 "6.2 이상"이 아니라 접두사다.
