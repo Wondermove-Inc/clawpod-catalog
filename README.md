@@ -181,7 +181,7 @@ Publisher ingress schema와 consumer acceptance schema는 동일하지 않습니
 
 ### 1-3. 빈칸 보고 (이슈 Catalog gaps)
 
-- 게시할 때마다 전수 검사(`scripts/audit-catalog.mjs`, `npm run audit`와 같은 검사)를 실행하고, 그 결과를 workflow 요약에 붙입니다. 검사 항목은 필수 값 누락(이름·reasoning·한도·가격), 의심 값(가격 0, Claude 캐시 쓰기 0 등), Effort 누락·형식, 대체 모델 연결, 전송 필드 유출입니다.
+- 게시할 때마다 전수 검사(`scripts/audit-catalog.mjs`, `npm run audit`와 같은 검사)를 실행하고, 그 결과를 workflow 요약에 붙입니다. 검사 항목은 필수 값 누락(이름·reasoning·한도·가격), 의심 값(가격 0, Claude 캐시 쓰기 0 등), Effort 누락·형식, 대체 모델 연결, 전송 필드 유출, GPT-6.2 이상 행의 `cachesInstructions` 빠짐입니다.
 - 결과는 **open**(처리 대상)과 **known**(의도되거나 검토 완료)으로 나뉩니다. known에는 구독형 가격, 라우터 별칭, 수동 파일 `knownGaps`에 사유가 기록된 항목, `overrides`에서 `"cost": null`로 확정한 가격이 들어갑니다.
 - main 게시 실행(dry-run 제외)은 GitHub 이슈 **"Catalog gaps"** 하나를 계속 갱신합니다(이전 제목 "Thinking effort gaps"). open이 0이면 이슈를 닫고, 닫힌 뒤 새 open이 생기면 같은 제목의 새 이슈를 만듭니다. workflow output은 `catalog_gaps`(open 수)와 `thinking_missing`(Effort 빈칸 전체 수)입니다.
 - 이 단계는 `continue-on-error`라 이슈 API가 실패해도 catalog 커밋은 진행됩니다. 이를 위해 `publish` job에 `issues: write` 권한이 있습니다.

@@ -1,5 +1,6 @@
 // Full audit of the published catalog: structure, required model data, suspicious
-// values, thinking profiles, lifecycle links and transport/credential leaks.
+// values, thinking profiles, lifecycle links, transport/credential leaks and the GPT-6.2+
+// cachesInstructions flag.
 // Usage: node scripts/audit-catalog.mjs [models/v1/catalog.json] [--json]
 //
 // Each finding is classified as `known` (an intended or already-reviewed state, see
@@ -32,9 +33,11 @@ const INPUTS = new Set(["text", "image", "video", "document"]);
 const RANK = new Map(THINKING_LEVELS.map((level, i) => [level, i]));
 
 // OpenAI GPT version from a model id ("gpt-6.3-astra", "openai/gpt-7", Venice "openai-gpt-63-astra").
+// The minor is one or two digits, so a dated snapshot ("gpt-6-2026-01-15") reads as 6.0.
+// Venice ids pack a one-digit major and minor ("63"); other Venice shapes read as N.0 or none.
 function gptVersion(id) {
   const key = modelKey(id);
-  const m = /^openai-gpt-(\d)(\d)?(?:-|$)/.exec(key) ?? /^gpt-(\d+)(?:-(\d+))?(?:-|$)/.exec(key);
+  const m = /^openai-gpt-(\d)(\d)?(?:-|$)/.exec(key) ?? /^gpt-(\d+)(?:-(\d{1,2}))?(?:-|$)/.exec(key);
   return m ? { major: Number(m[1]), minor: Number(m[2] ?? 0) } : undefined;
 }
 
