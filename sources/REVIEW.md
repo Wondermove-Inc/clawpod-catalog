@@ -1276,3 +1276,19 @@ RND 에이전트(`openai-codex/gpt-6.3-astra`, ChatGPT 구독)가 호출마다 �
 - 생성 결과(main `2782b5d` 게시본과 같은 원본, publish run 50124953518): 위 10행의 `compat.cachesInstructions`만 바뀐다. `generatedAt`·`supplementDigest`를 뺀 다른 값은 같다. 모델 수 2,420, audit open 75로 같다.
 - 테스트 "the GPT-6.2 family rules…"를 GPT-6.3까지 넓혔다(규칙 목록 4개, 대상 행 최소 47, 실제 49).
 - 다음 GPT 계열(6.4 등)이 나오면 같은 절차로 규칙을 더한다. `*` 끝은 "6.2 이상"이 아니라 접두사다.
+
+# 2026-12-18 audit: GPT-6.2 이상 행의 `cachesInstructions` 빠짐 검사
+
+같은 날 GPT-6.3 계열 규칙(위 절)을 넣었다. 이 규칙의 절차는 이미 `MAINTAINING.md` 9장("OpenAI 새 GPT 계열 발표 시")에 있었지만, 2026-12-12 GPT-6.3 Astra 행을 넣을 때 빠졌다. 9장은 재확인 목록이라 모델을 넣는 순간에 보는 자리가 아니었다. 다음 계열(6.4, 7 등)에서 다시 빠지지 않게 두 겹으로 막는다.
+
+| 대상 | 처리 |
+| --- | --- |
+| `scripts/audit-catalog.mjs` | 검사 "compat: GPT-6.2+ cachesInstructions not false": 활성 행 중 정규화 ID가 OpenAI GPT 버전 6.2 이상(`gpt-<major>[-<minor>]`, Venice `openai-gpt-<major><minor>`)인데 `compat.cachesInstructions`가 `false`가 아니면 open. 모델 이름 목록이 아니라 버전 숫자로 판정한다. 테스트로 막지 않고 audit에 둔 이유: 상류에 새 계열이 생긴 날 매일 게시가 멈추지 않고 이슈 Catalog gaps에 할 일로만 올라간다 |
+| `MAINTAINING.md` 6장 "어느 칸에 쓰나" | 새 행: OpenAI GPT 새 계열이 들어오면 `overrides`에 계열 규칙. 9장 행에 audit 검사를 적었다 |
+| `CLAUDE.md` "꼭 지킬 것" | 같은 규칙 한 줄 |
+
+## 판단과 한계
+
+- 검증: 오늘 아침 고치기 전 게시본(`2782b5d`)에 돌리면 그날 고친 10행이 정확히 open으로 나온다. 지금 main(`aba8cc6`)에서는 새 검사 결과가 0행이라, open 수는 이전 검사와 같다(77, 그 사이 상류 +18행 때문에 75에서 바뀜).
+- 판정 근거는 OpenAI 문서의 "Models starting with GPT-6.2"다. OpenAI가 새 계열에서 이 동작을 바꾸면 검사 조건(`gptVersion`)을 고친다.
+- `gpt-4o`, `gpt-oss-*`처럼 숫자 버전이 아닌 이름은 걸리지 않는다. 퇴역 행(`deprecated`·`disabled`)은 검사하지 않는다.
