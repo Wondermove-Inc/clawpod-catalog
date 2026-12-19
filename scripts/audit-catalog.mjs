@@ -1,5 +1,6 @@
 // Full audit of the published catalog: structure, required model data, suspicious
-// values, thinking profiles, lifecycle links and transport/credential leaks.
+// values, thinking profiles, lifecycle links, transport/credential leaks and the GPT-6.2+
+// cachesInstructions flag.
 // Usage: node scripts/audit-catalog.mjs [models/v1/catalog.json] [--json]
 //
 // Each finding is classified as `known` (an intended or already-reviewed state, see
@@ -7,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { isKnownGap, isRouterAlias, ruleMatches, THINKING_LEVELS } from "./thinking.mjs";
+import { isKnownGap, isRouterAlias, modelKey, ruleMatches, THINKING_LEVELS } from "./thinking.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Subscription / plan providers: no per-token USD price exists, so cost stays omitted.
@@ -30,6 +31,15 @@ export const SUBSCRIPTION_PROVIDERS = new Set([
 const FORBIDDEN_KEYS = new Set(["baseUrl", "headers", "apiKey", "auth", "authHeader"]);
 const INPUTS = new Set(["text", "image", "video", "document"]);
 const RANK = new Map(THINKING_LEVELS.map((level, i) => [level, i]));
+
+// OpenAI GPT version from a model id ("gpt-6.3-astra", "openai/gpt-7", Venice "openai-gpt-63-astra").
+// The minor is one or two digits, so a dated snapshot ("gpt-6-2026-01-15") reads as 6.0.
+// Venice ids pack a one-digit major and minor ("63"); other Venice shapes read as N.0 or none.
+function gptVersion(id) {
+  const key = modelKey(id);
+  const m = /^openai-gpt-(\d)(\d)?(?:-|$)/.exec(key) ?? /^gpt-(\d+)(?:-(\d{1,2}))?(?:-|$)/.exec(key);
+  return m ? { major: Number(m[1]), minor: Number(m[2] ?? 0) } : undefined;
+}
 
 export function auditCatalog(catalog, supplement = {}) {
   const findings = [];
@@ -109,6 +119,13 @@ export function auditCatalog(catalog, supplement = {}) {
         if (def !== undefined && Array.isArray(lv) && !lv.includes(def)) add("thinking: default not in levels", ref, `${def}`);
       }
       if (m.reasoning === false && (lv || def) && !m.compat?.thinkingRequired) add("thinking: profile on reasoning:false", ref);
+      // "Models starting with GPT-6.2 ... append these instructions after input" (OpenAI prompt
+      // caching guide): the Agent caches the system prompt only for rows marked false
+      // (MAINTAINING.md 6장). A new GPT family needs its overrides rule.
+      const gpt = gptVersion(m.id);
+      if (gpt && (gpt.major > 6 || (gpt.major === 6 && gpt.minor >= 2)) && m.compat?.cachesInstructions !== false) {
+        add("compat: GPT-6.2+ cachesInstructions not false", ref);
+      }
       if (m.reasoning === true && !(lv?.length && def)) {
         add("thinking: missing levels/default", ref, "", known("thinking", provider, m.id));
       }

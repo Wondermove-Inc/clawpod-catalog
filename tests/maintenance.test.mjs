@@ -93,3 +93,43 @@ test("the audit separates known (intended or reviewed) findings from open ones",
   assert.ok(!openPart.includes("openai-codex/gpt"));
   assert.match(knownPart, /- `openai-codex\/gpt`/);
 });
+
+test("the audit flags GPT-6.2 and later rows without cachesInstructions false", () => {
+  const row = (id, extra = {}) => ({ id, name: id, input: ["text"], reasoning: false, contextWindow: 9, maxTokens: 9, ...extra });
+  const flagged = { compat: { cachesInstructions: false } };
+  const catalog = {
+    schemaVersion: 1,
+    generatedAt: 1,
+    sourceGeneratedAt: 1,
+    supplementDigest: "x",
+    minVersion: "1",
+    providers: {
+      "openai-codex": { api: "a", models: [row("gpt-6.3-astra"), row("gpt-6.2-sol", flagged)] },
+      gw: {
+        api: "a",
+        models: [
+          row("openai/gpt-6.4-astra"),
+          row("openai/gpt-7"),
+          row("openai/gpt-6.1-sol"),
+          row("openai/gpt-6-astra"),
+          row("openai/gpt-5.6-sol"),
+          row("openai/gpt-4o"),
+          row("openai/gpt-oss-120b"),
+          row("openai/gpt-6-2026-01-15"),
+          { id: "openai/gpt-6.3-old", status: "deprecated" },
+        ],
+      },
+      venice: { api: "a", models: [row("openai-gpt-63-astra"), row("openai-gpt-61-sol"), row("openai-gpt-62-sol", flagged)] },
+    },
+  };
+  const check = "compat: GPT-6.2+ cachesInstructions not false";
+  const refs = auditCatalog(catalog)
+    .filter((f) => f.check === check)
+    .map((f) => [f.ref, f.known]);
+  assert.deepEqual(refs, [
+    ["openai-codex/gpt-6.3-astra", false],
+    ["gw/openai/gpt-6.4-astra", false],
+    ["gw/openai/gpt-7", false],
+    ["venice/openai-gpt-63-astra", false],
+  ]);
+});
