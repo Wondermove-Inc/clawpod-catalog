@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": 1797899509496,
+  "generatedAt": 1797963990557,
   "minVersion": "2026.4.11",
-  "sourceCommit": "133db40e7f22f59c5f20866d1ba516dcdbb60dea",
+  "sourceCommit": "25425b501c3ddac42836d6defa38ee45095b0498",
   "providers": {
     "abliteration": {
       "api": "openai-completions",
@@ -4696,7 +4696,7 @@
           ],
           "reasoning": true,
           "contextWindow": 524288,
-          "maxTokens": 524288,
+          "maxTokens": 262144,
           "cost": {
             "input": 0.45,
             "output": 1.2,
@@ -5590,7 +5590,7 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
+          "contextWindow": 1048576,
           "maxTokens": 384000,
           "cost": {
             "input": 0.3,
@@ -5668,7 +5668,7 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
+          "contextWindow": 1048576,
           "maxTokens": 384000,
           "cost": {
             "input": 0.15,
@@ -5694,7 +5694,7 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
+          "contextWindow": 1048576,
           "maxTokens": 384000,
           "cost": {
             "input": 1.2,
@@ -5928,7 +5928,7 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
+          "contextWindow": 1048576,
           "maxTokens": 384000,
           "cost": {
             "input": 0.15,
@@ -6125,9 +6125,9 @@
           "contextWindow": 1048576,
           "maxTokens": 131072,
           "cost": {
-            "input": 0.15,
-            "output": 0.5,
-            "cacheRead": 0.03,
+            "input": 0.375,
+            "output": 1.25,
+            "cacheRead": 0.075,
             "cacheWrite": 0
           },
           "compat": {
@@ -8196,7 +8196,7 @@
           "maxTokens": 65536,
           "cost": {
             "input": 1.5,
-            "output": 9,
+            "output": 7.5,
             "cacheRead": 0.15,
             "cacheWrite": 0
           },
@@ -10302,6 +10302,35 @@
         {
           "id": "anthropic/claude-opus-5.5",
           "name": "Claude Opus 5.5",
+          "input": [
+            "text",
+            "image",
+            "document"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
+            "cacheWrite": 5
+          },
+          "compat": {
+            "forceAdaptiveThinking": true,
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "medium"
+          }
+        },
+        {
+          "id": "anthropic/claude-opus-5.6",
+          "name": "Anthropic: Claude Opus 5.6 (new)",
           "input": [
             "text",
             "image",
@@ -12545,8 +12574,8 @@
           "contextWindow": 131072,
           "maxTokens": 4096,
           "cost": {
-            "input": 0.22,
-            "output": 0.22,
+            "input": 0.05,
+            "output": 0.08,
             "cacheRead": 0.025,
             "cacheWrite": 0
           }
@@ -12561,8 +12590,8 @@
           "contextWindow": 131072,
           "maxTokens": 32768,
           "cost": {
-            "input": 0.72,
-            "output": 0.72,
+            "input": 0.59,
+            "output": 0.79,
             "cacheRead": 0.295,
             "cacheWrite": 0
           }
@@ -12578,8 +12607,8 @@
           "contextWindow": 524288,
           "maxTokens": 32768,
           "cost": {
-            "input": 0.24,
-            "output": 0.97,
+            "input": 0.35,
+            "output": 1,
             "cacheRead": 0.17,
             "cacheWrite": 0
           }
@@ -12594,6 +12623,40 @@
           "reasoning": false,
           "contextWindow": 327680,
           "maxTokens": 16384,
+          "cost": {
+            "input": 0.1,
+            "output": 0.3,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "meta/llama-4-maverick",
+          "name": "Meta: Llama 4 Maverick 17B Instruct",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": false,
+          "contextWindow": 128000,
+          "maxTokens": 8192,
+          "cost": {
+            "input": 0.24,
+            "output": 0.97,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "meta/llama-4-scout",
+          "name": "Meta: Llama 4 Scout 17B Instruct",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": false,
+          "contextWindow": 128000,
+          "maxTokens": 8192,
           "cost": {
             "input": 0.17,
             "output": 0.66,
@@ -13677,6 +13740,8 @@
             "cacheRead": 0.012,
             "cacheWrite": 0
           },
+          "status": "deprecated",
+          "statusReason": "kilocode no longer lists this model in its public model inventory.",
           "compat": {
             "thinkingLevels": [
               "off",
@@ -16006,6 +16071,33 @@
             "output": 0.5,
             "cacheRead": 0.03,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
+          "id": "particle-ai/particle-1:free",
+          "name": "Particle AI: Particle-1 (free)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 131072,
+          "cost": {
+            "input": 0,
+            "output": 0
           },
           "compat": {
             "thinkingLevels": [
@@ -19163,23 +19255,73 @@
           }
         },
         {
-          "id": "kimi-for-coding",
-          "name": "Kimi Code",
+          "id": "k3.2-flash",
+          "name": "Kimi K3.2 Flash",
           "input": [
             "text",
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 262144,
-          "maxTokens": 32768,
+          "contextWindow": 1048576,
+          "maxTokens": 131072,
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.006,
+            "cacheWrite": 0.3
+          },
           "compat": {
-            "thinkingLevels": [
-              "off",
+            "defaultThinkingLevel": "high",
+            "supportedReasoningEfforts": [
               "low",
               "high",
               "max"
             ],
-            "defaultThinkingLevel": "max"
+            "thinkingRequired": true
+          },
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": "max",
+            "medium": "high",
+            "minimal": "low",
+            "off": null,
+            "xhigh": "max"
+          }
+        },
+        {
+          "id": "kimi-for-coding",
+          "name": "Kimi K2.8 Preview",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 32768,
+          "compat": {
+            "adaptiveThinking": true,
+            "defaultThinkingLevel": "max",
+            "supportedReasoningEfforts": [
+              "low",
+              "high",
+              "max"
+            ],
+            "thinkingRequired": true,
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ]
+          },
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": "max",
+            "medium": "high",
+            "minimal": "low",
+            "off": null,
+            "xhigh": "max"
           }
         },
         {
@@ -24732,6 +24874,69 @@
           }
         },
         {
+          "id": "gpt-6.2-cyber",
+          "name": "GPT-6.2 Cyber",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1050000,
+          "contextTokens": 272000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 40,
+            "output": 200,
+            "cacheRead": 2,
+            "cacheWrite": 50,
+            "tieredPricing": [
+              {
+                "cacheRead": 2,
+                "cacheWrite": 50,
+                "input": 40,
+                "output": 200,
+                "range": [
+                  0,
+                  272001
+                ]
+              },
+              {
+                "cacheRead": 4,
+                "cacheWrite": 100,
+                "input": 80,
+                "output": 300,
+                "range": [
+                  272001
+                ]
+              }
+            ]
+          },
+          "compat": {
+            "supportedReasoningEfforts": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "supportsReasoningEffort": true,
+            "supportsTemperature": false,
+            "cachesInstructions": false,
+            "thinkingLevels": [
+              "low"
+            ],
+            "thinkingLevelLabels": {
+              "low": "on"
+            }
+          },
+          "thinkingLevelMap": {
+            "max": "max",
+            "minimal": "low",
+            "off": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
           "id": "gpt-6.2-sol",
           "name": "GPT-6.2 Sol",
           "input": [
@@ -29804,6 +30009,32 @@
           }
         },
         {
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen4 35B-A3B",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 262144,
+          "cost": {
+            "input": 0.06,
+            "output": 0.36,
+            "cacheRead": 0.003,
+            "cacheWrite": 0.075
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "xhigh"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
           "id": "qwen4-max",
           "name": "Qwen4 Max",
           "input": [
@@ -29963,6 +30194,614 @@
           }
         }
       ]
+    },
+    "stencil": {
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "anthropic/claude-fable-5-2",
+          "name": "Claude Fable 5.2",
+          "api": "anthropic-messages",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.2,
+            "cacheWrite": 10
+          },
+          "compat": {
+            "codeMode": "preferred",
+            "forceAdaptiveThinking": true,
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
+          },
+          "thinkingLevelMap": {
+            "max": "max",
+            "minimal": "low",
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "id": "anthropic/claude-haiku-5-5",
+          "name": "Claude Haiku 5.5",
+          "api": "anthropic-messages",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 0.1,
+            "output": 0.5,
+            "cacheRead": 0.01,
+            "cacheWrite": 0.125
+          },
+          "compat": {
+            "codeMode": "capable",
+            "forceAdaptiveThinking": true,
+            "thinkingLevels": [
+              "off",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "medium"
+          },
+          "thinkingLevelMap": {
+            "max": "max",
+            "minimal": "low",
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "id": "anthropic/claude-opus-5-5",
+          "name": "Claude Opus 5.5",
+          "api": "anthropic-messages",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
+            "cacheWrite": 5
+          },
+          "compat": {
+            "codeMode": "preferred",
+            "forceAdaptiveThinking": true,
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "medium"
+          },
+          "thinkingLevelMap": {
+            "max": "max",
+            "minimal": "low",
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "id": "anthropic/claude-sonnet-5-5",
+          "name": "Claude Sonnet 5.5",
+          "api": "anthropic-messages",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 2.5
+          },
+          "compat": {
+            "codeMode": "preferred",
+            "forceAdaptiveThinking": true,
+            "thinkingLevels": [
+              "off",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
+          },
+          "thinkingLevelMap": {
+            "max": "max",
+            "minimal": "low",
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "id": "deepseek/deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 384000,
+          "cost": {
+            "input": 0.15,
+            "output": 0.6,
+            "cacheRead": 0.003,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "codeMode": "capable",
+            "supportedReasoningEfforts": [
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "supportsReasoningEffort": true,
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
+          "id": "google/gemini-4-carbon",
+          "name": "Gemini 4 Carbon",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
+            "cacheWrite": 4
+          },
+          "compat": {
+            "codeMode": "preferred",
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "defaultThinkingLevel": "medium"
+          },
+          "thinkingLevelMap": {
+            "minimal": null
+          }
+        },
+        {
+          "id": "google/gemini-4-helium",
+          "name": "Gemini 4 Helium",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 1.5,
+            "output": 7.5,
+            "cacheRead": 0.075,
+            "cacheWrite": 1.5
+          },
+          "compat": {
+            "codeMode": "preferred"
+          },
+          "thinkingLevelMap": {
+            "minimal": null
+          }
+        },
+        {
+          "id": "google/gemini-4-hydrogen",
+          "name": "Gemini 4 Hydrogen",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 1.5,
+            "output": 7.5,
+            "cacheRead": 0.075,
+            "cacheWrite": 1.5
+          },
+          "compat": {
+            "codeMode": "preferred",
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "defaultThinkingLevel": "high"
+          },
+          "thinkingLevelMap": {
+            "minimal": null
+          }
+        },
+        {
+          "id": "google/gemini-4-neon",
+          "name": "Gemini 4 Neon",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 3,
+            "output": 15,
+            "cacheRead": 0.15,
+            "cacheWrite": 3
+          },
+          "compat": {
+            "codeMode": "preferred",
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "defaultThinkingLevel": "high"
+          },
+          "thinkingLevelMap": {
+            "minimal": null
+          }
+        },
+        {
+          "id": "meta/muse-glimmer-1.5",
+          "name": "Muse Glimmer 1.5",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 131072,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "supportedReasoningEfforts": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "supportsReasoningEffort": true,
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "defaultThinkingLevel": "high"
+          },
+          "thinkingLevelMap": {
+            "minimal": null
+          }
+        },
+        {
+          "id": "openai/gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "api": "openai-responses",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1050000,
+          "contextTokens": 272000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 10,
+            "output": 50,
+            "cacheRead": 1,
+            "cacheWrite": 12.5
+          },
+          "compat": {
+            "codeMode": "preferred",
+            "supportedReasoningEfforts": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "supportsReasoningEffort": true,
+            "supportsTemperature": false,
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "medium"
+          },
+          "thinkingLevelMap": {
+            "max": "max",
+            "minimal": "low",
+            "off": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "id": "openai/gpt-6-luna",
+          "name": "GPT-6 Luna",
+          "api": "openai-responses",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1050000,
+          "contextTokens": 272000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 0.1,
+            "output": 0.5,
+            "cacheRead": 0.01,
+            "cacheWrite": 0.125
+          },
+          "compat": {
+            "codeMode": "preferred",
+            "supportedReasoningEfforts": [
+              "none",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "supportsReasoningEffort": true,
+            "supportsTemperature": false,
+            "thinkingLevels": [
+              "off",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "medium"
+          },
+          "thinkingLevelMap": {
+            "max": "max",
+            "minimal": "low",
+            "off": "none",
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "id": "openai/gpt-6.1-terra",
+          "name": "GPT-6.1 Terra",
+          "api": "openai-responses",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1050000,
+          "contextTokens": 272000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 1,
+            "output": 5,
+            "cacheRead": 0.05,
+            "cacheWrite": 1.25
+          },
+          "compat": {
+            "defaultThinkingLevel": "medium",
+            "supportedReasoningEfforts": [
+              "none",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "supportsReasoningEffort": true,
+            "supportsTemperature": false,
+            "thinkingLevels": [
+              "off",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          },
+          "thinkingLevelMap": {
+            "max": "max",
+            "minimal": "low",
+            "off": "none",
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "id": "openai/gpt-6.2-astra",
+          "name": "GPT-6.2 Astra",
+          "api": "openai-responses",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1050000,
+          "contextTokens": 272000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.4,
+            "cacheWrite": 10
+          },
+          "compat": {
+            "codeMode": "preferred",
+            "defaultThinkingLevel": "medium",
+            "supportedReasoningEfforts": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "supportsReasoningEffort": true,
+            "supportsTemperature": false,
+            "cachesInstructions": false,
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          },
+          "thinkingLevelMap": {
+            "max": "max",
+            "minimal": "low",
+            "off": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "id": "openai/gpt-6.2-sol",
+          "name": "GPT-6.2 Sol",
+          "api": "openai-responses",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1050000,
+          "contextTokens": 272000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 2.5
+          },
+          "compat": {
+            "codeMode": "preferred",
+            "defaultThinkingLevel": "medium",
+            "supportedReasoningEfforts": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "supportsReasoningEffort": true,
+            "supportsTemperature": false,
+            "cachesInstructions": false,
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          },
+          "thinkingLevelMap": {
+            "max": "max",
+            "minimal": "low",
+            "off": null,
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "id": "openai/gpt-6.3-astra",
+          "name": "GPT-6.3 Astra",
+          "api": "openai-responses",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1050000,
+          "contextTokens": 272000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.4,
+            "cacheWrite": 10
+          },
+          "compat": {
+            "defaultThinkingLevel": "medium",
+            "supportedReasoningEfforts": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "supportsReasoningEffort": true,
+            "supportsTemperature": false,
+            "supportsTopP": false,
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "cachesInstructions": false
+          },
+          "thinkingLevelMap": {
+            "max": "max",
+            "minimal": null,
+            "off": null,
+            "xhigh": "xhigh"
+          }
+        }
+      ],
+      "defaultModel": "deepseek/deepseek-v4.1-flash"
     },
     "stepfun": {
       "api": "openai-completions",
@@ -44983,24 +45822,6 @@
           }
         },
         {
-          "id": "glm-5.3",
-          "name": "GLM-5.3",
-          "input": [
-            "text"
-          ],
-          "reasoning": true,
-          "contextWindow": 1000000,
-          "maxTokens": 131072,
-          "compat": {
-            "thinkingLevels": [
-              "low",
-              "high",
-              "max"
-            ],
-            "defaultThinkingLevel": "max"
-          }
-        },
-        {
           "id": "glm-5.3-flash",
           "name": "GLM-5.3-Flash",
           "input": [
@@ -46461,9 +47282,9 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.034,
-            "output": 0.46,
-            "cacheRead": 0.009
+            "input": 0.15,
+            "output": 0.6,
+            "cacheRead": 0.003
           },
           "compat": {
             "thinkingLevels": [
@@ -47251,8 +48072,8 @@
           "contextWindow": 1048576,
           "maxTokens": 131072,
           "cost": {
-            "input": 0.5,
-            "output": 1.5,
+            "input": 0.467,
+            "output": 1.412,
             "cacheRead": 0.015
           },
           "compat": {
@@ -48858,9 +49679,9 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.69296,
-            "output": 1.5522,
-            "cacheRead": 0.21
+            "input": 0.802754,
+            "output": 1.5581,
+            "cacheRead": 0.2
           },
           "compat": {
             "thinkingLevels": [
@@ -49004,11 +49825,11 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 943718,
+          "maxTokens": 393216,
           "cost": {
-            "input": 0.034,
-            "output": 0.46,
-            "cacheRead": 0.009
+            "input": 0.15,
+            "output": 0.6,
+            "cacheRead": 0.003
           },
           "compat": {
             "thinkingLevels": [
@@ -49032,7 +49853,7 @@
           "maxTokens": 943718,
           "cost": {
             "input": 0.045,
-            "output": 0.196,
+            "output": 0.134,
             "cacheRead": 0.002
           },
           "compat": {
@@ -50214,10 +51035,11 @@
           ],
           "reasoning": false,
           "contextWindow": 131072,
-          "maxTokens": 16384,
+          "maxTokens": 117964,
           "cost": {
             "input": 0.08,
-            "output": 0.16
+            "output": 0.45,
+            "cacheRead": 0.04
           }
         },
         {
@@ -50229,10 +51051,11 @@
           ],
           "reasoning": false,
           "contextWindow": 131072,
-          "maxTokens": 16384,
+          "maxTokens": 117964,
           "cost": {
-            "input": 0.05,
-            "output": 0.1
+            "input": 0.04,
+            "output": 0.05,
+            "cacheRead": 0.02
           }
         },
         {
@@ -50246,9 +51069,9 @@
           "contextWindow": 262144,
           "maxTokens": 235929,
           "cost": {
-            "input": 0.06375,
-            "output": 0.19125,
-            "cacheRead": 0.031875
+            "input": 0.075,
+            "output": 0.225,
+            "cacheRead": 0.0375
           },
           "compat": {
             "thinkingLevels": [
@@ -50467,31 +51290,6 @@
               "high"
             ],
             "defaultThinkingLevel": "high"
-          }
-        },
-        {
-          "id": "inclusionai/ling-3.0-flash",
-          "name": "inclusionAI: Ling 3.0 Flash",
-          "input": [
-            "text"
-          ],
-          "reasoning": true,
-          "contextWindow": 262144,
-          "maxTokens": 32768,
-          "cost": {
-            "input": 0.021,
-            "output": 0.063,
-            "cacheRead": 0.0042
-          },
-          "compat": {
-            "thinkingLevels": [
-              "off",
-              "low"
-            ],
-            "defaultThinkingLevel": "low",
-            "thinkingLevelLabels": {
-              "low": "on"
-            }
           }
         },
         {
@@ -51946,56 +52744,6 @@
               "off",
               "low"
             ],
-            "thinkingLevelLabels": {
-              "low": "on"
-            }
-          }
-        },
-        {
-          "id": "nousresearch/hermes-4-405b",
-          "name": "Nous: Hermes 4 405B",
-          "input": [
-            "text"
-          ],
-          "reasoning": true,
-          "contextWindow": 131072,
-          "maxTokens": 117964,
-          "cost": {
-            "input": 1,
-            "output": 3,
-            "cacheRead": 0.2
-          },
-          "compat": {
-            "thinkingLevels": [
-              "off",
-              "low"
-            ],
-            "defaultThinkingLevel": "off",
-            "thinkingLevelLabels": {
-              "low": "on"
-            }
-          }
-        },
-        {
-          "id": "nvidia/nemotron-3-nano-30b-a3b",
-          "name": "NVIDIA: Nemotron 3 Nano 30B A3B",
-          "input": [
-            "text"
-          ],
-          "reasoning": true,
-          "contextWindow": 262144,
-          "maxTokens": 235929,
-          "cost": {
-            "input": 0.06,
-            "output": 0.24,
-            "cacheRead": 0.012
-          },
-          "compat": {
-            "thinkingLevels": [
-              "off",
-              "low"
-            ],
-            "defaultThinkingLevel": "low",
             "thinkingLevelLabels": {
               "low": "on"
             }
@@ -54569,6 +55317,33 @@
             "input": 0.07,
             "output": 0.5,
             "cacheRead": 0.03
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
+          "id": "particle-ai/particle-1:free",
+          "name": "Particle AI: Particle-1 (free)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 943718,
+          "cost": {
+            "input": 0,
+            "output": 0
           },
           "compat": {
             "thinkingLevels": [
@@ -57243,12 +58018,12 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 200000,
-          "maxTokens": 128000,
+          "contextWindow": 202752,
+          "maxTokens": 65535,
           "cost": {
-            "input": 0.966,
-            "output": 3.036,
-            "cacheRead": 0.1794
+            "input": 1.25,
+            "output": 4,
+            "cacheRead": 0.2
           },
           "compat": {
             "thinkingLevels": [
@@ -64985,6 +65760,6 @@
     }
   },
   "sourceMinVersion": "2026.7.0",
-  "sourceGeneratedAt": 1797899485271,
+  "sourceGeneratedAt": 1797963942731,
   "supplementDigest": "2ef28270e1cca6992bf9bce9944814fed90ec808ef587186b438072f72cc4c58"
 }
