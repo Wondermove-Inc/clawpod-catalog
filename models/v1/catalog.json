@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": 1798050380594,
+  "generatedAt": 1798136719612,
   "minVersion": "2026.4.11",
-  "sourceCommit": "7eb29921ca6d26a050c1c34be3edd0afeebdeba3",
+  "sourceCommit": "9deb3f7877704ba703d37c1a56fba178899c2a34",
   "providers": {
     "abliteration": {
       "api": "openai-completions",
@@ -20,7 +20,7 @@
           "cost": {
             "input": 1,
             "output": 3,
-            "cacheRead": 0.09999999999999999,
+            "cacheRead": 0.1,
             "cacheWrite": 0
           },
           "compat": {
@@ -100,7 +100,45 @@
           "cost": {
             "input": 1,
             "output": 2,
-            "cacheRead": 0.09999999999999999,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "maxTokensField": "max_tokens",
+            "reasoningEffortMap": {
+              "high": "high",
+              "low": "low",
+              "max": "max",
+              "off": "none"
+            },
+            "supportedReasoningEfforts": [
+              "none",
+              "low",
+              "high",
+              "max"
+            ],
+            "supportsLongCacheRetention": false,
+            "supportsReasoningEffort": true,
+            "supportsStore": false,
+            "supportsUsageInStreaming": true,
+            "thinkingFormat": "openai",
+            "promptCacheKeyMode": "enabled"
+          }
+        },
+        {
+          "id": "abliterated-model-large-flash-v2",
+          "name": "Abliterated Large Flash v2",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 262144,
+          "cost": {
+            "input": 1,
+            "output": 2,
+            "cacheRead": 0.1,
             "cacheWrite": 0
           },
           "compat": {
@@ -149,6 +187,44 @@
               "off": "low"
             },
             "supportedReasoningEfforts": [
+              "low",
+              "high",
+              "max"
+            ],
+            "supportsLongCacheRetention": false,
+            "supportsReasoningEffort": true,
+            "supportsStore": false,
+            "supportsUsageInStreaming": true,
+            "thinkingFormat": "openai",
+            "promptCacheKeyMode": "enabled"
+          }
+        },
+        {
+          "id": "arlen-1",
+          "name": "Arlen-1",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 1048576,
+          "cost": {
+            "input": 3,
+            "output": 10,
+            "cacheRead": 0.3,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "maxTokensField": "max_tokens",
+            "reasoningEffortMap": {
+              "high": "high",
+              "low": "low",
+              "max": "max",
+              "off": "none"
+            },
+            "supportedReasoningEfforts": [
+              "none",
               "low",
               "high",
               "max"
@@ -2297,9 +2373,9 @@
           "contextWindow": 1048576,
           "maxTokens": 65535,
           "cost": {
-            "input": 1.85,
-            "output": 9.5,
-            "cacheRead": 0.14004499999999998,
+            "input": 2.3,
+            "output": 12,
+            "cacheRead": 0.17410999999999996,
             "cacheWrite": 0
           },
           "compat": {
@@ -2322,9 +2398,9 @@
           "contextWindow": 262144,
           "maxTokens": 65536,
           "cost": {
-            "input": 0.06,
-            "output": 1.5,
-            "cacheRead": 0.03,
+            "input": 0.1,
+            "output": 2,
+            "cacheRead": 0.05,
             "cacheWrite": 0
           },
           "compat": {
@@ -2654,9 +2730,9 @@
           "contextWindow": 1048576,
           "maxTokens": 65535,
           "cost": {
-            "input": 1.25,
-            "output": 3.95,
-            "cacheRead": 0.12499999999999997,
+            "input": 1.35,
+            "output": 4.25,
+            "cacheRead": 0.13499999999999998,
             "cacheWrite": 0
           },
           "compat": {
@@ -3297,9 +3373,9 @@
           "contextWindow": 1048576,
           "maxTokens": 262144,
           "cost": {
-            "input": 0.21559999999999999,
-            "output": 0.6468,
-            "cacheRead": 0.006859999608,
+            "input": 0.2156,
+            "output": 0.6467999999999999,
+            "cacheRead": 0.0068599996080000005,
             "cacheWrite": 0
           },
           "compat": {
@@ -3401,9 +3477,9 @@
           "contextWindow": 1048576,
           "maxTokens": 384000,
           "cost": {
-            "input": 0.098,
+            "input": 0.09799999999999999,
             "output": 0.294,
-            "cacheRead": 0.00294,
+            "cacheRead": 0.0029399999999999995,
             "cacheWrite": 0
           },
           "compat": {
@@ -3427,9 +3503,9 @@
           "contextWindow": 1048576,
           "maxTokens": 384000,
           "cost": {
-            "input": 0.098,
+            "input": 0.09799999999999999,
             "output": 0.294,
-            "cacheRead": 0.00294,
+            "cacheRead": 0.0029399999999999995,
             "cacheWrite": 0
           },
           "compat": {
@@ -4456,9 +4532,9 @@
           "contextWindow": 262144,
           "maxTokens": 131072,
           "cost": {
-            "input": 0.15000000000000002,
+            "input": 0.15,
             "output": 1.875,
-            "cacheRead": 0.037500000000000006,
+            "cacheRead": 0.0375,
             "cacheWrite": 0
           },
           "compat": {
@@ -4633,6 +4709,30 @@
           }
         },
         {
+          "id": "tencent/Hy4.1-flash",
+          "name": "Hy4.1 flash",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 0.055999999999999994,
+            "output": 0.2248,
+            "cacheRead": 0.00239999984,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "high"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
           "id": "thinkingmachines/Inkling-2-Mini",
           "name": "Inkling 2 Mini",
           "input": [
@@ -4678,36 +4778,6 @@
           },
           "compat": {
             "thinkingLevels": [
-              "minimal",
-              "low",
-              "medium",
-              "high",
-              "max"
-            ],
-            "defaultThinkingLevel": "high"
-          }
-        },
-        {
-          "id": "thinkingmachines/Inkling-Small",
-          "name": "Inkling Small",
-          "input": [
-            "text",
-            "image"
-          ],
-          "reasoning": true,
-          "contextWindow": 524288,
-          "maxTokens": 262144,
-          "cost": {
-            "input": 0.45,
-            "output": 1.2,
-            "cacheRead": 0.099999999,
-            "cacheWrite": 0
-          },
-          "status": "deprecated",
-          "statusReason": "deepinfra no longer lists this model in its public model inventory.",
-          "compat": {
-            "thinkingLevels": [
-              "off",
               "minimal",
               "low",
               "medium",
@@ -4863,9 +4933,9 @@
           "contextWindow": 1048576,
           "maxTokens": 1048576,
           "cost": {
-            "input": 0.5624999999999999,
-            "output": 1.7999999999999998,
-            "cacheRead": 0.10500000187499998,
+            "input": 0.5625,
+            "output": 1.8,
+            "cacheRead": 0.105000001875,
             "cacheWrite": 0
           },
           "compat": {
@@ -4918,6 +4988,31 @@
             "input": 0.15,
             "output": 0.5,
             "cacheRead": 0.03,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
+          "id": "zai-org/GLM-5.4",
+          "name": "GLM-5.4",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 131072,
+          "cost": {
+            "input": 1.1900000000000002,
+            "output": 3.7399999999999998,
+            "cacheRead": 0.22100000510000004,
             "cacheWrite": 0
           },
           "compat": {
@@ -5539,7 +5634,7 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 262144,
+          "contextWindow": 1048573,
           "maxTokens": 262144,
           "cost": {
             "input": 1.5,
@@ -6678,7 +6773,7 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 262144,
+          "contextWindow": 1048573,
           "maxTokens": 262144,
           "cost": {
             "input": 0.75,
@@ -9084,11 +9179,11 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 393216,
+          "maxTokens": 943718,
           "cost": {
-            "input": 0.55,
-            "output": 1.4,
-            "cacheRead": 0.077,
+            "input": 0.21,
+            "output": 1.1,
+            "cacheRead": 0.0021,
             "cacheWrite": 0
           },
           "compat": {
@@ -9108,7 +9203,7 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 1048600,
+          "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
             "input": 1.32,
@@ -9133,7 +9228,7 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
+          "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
             "input": 0.13,
@@ -9161,7 +9256,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 1000000,
+          "maxTokens": 943718,
           "cost": {
             "input": 4,
             "output": 20,
@@ -9187,7 +9282,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 1048576,
+          "maxTokens": 65536,
           "cost": {
             "input": 1.5,
             "output": 7.5,
@@ -9215,7 +9310,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 1048576,
+          "maxTokens": 65536,
           "cost": {
             "input": 1.5,
             "output": 7.5,
@@ -9243,7 +9338,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 1000000,
+          "maxTokens": 943718,
           "cost": {
             "input": 3,
             "output": 15,
@@ -9270,7 +9365,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 1000000,
+          "maxTokens": 943718,
           "cost": {
             "input": 4,
             "output": 20,
@@ -9294,8 +9389,8 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
-          "maxTokens": 131072,
+          "contextWindow": 1048576,
+          "maxTokens": 943718,
           "cost": {
             "input": 3,
             "output": 15,
@@ -9346,8 +9441,8 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
-          "maxTokens": 262144,
+          "contextWindow": 1048576,
+          "maxTokens": 1048575,
           "cost": {
             "input": 2,
             "output": 10,
@@ -9561,7 +9656,7 @@
           ],
           "reasoning": true,
           "contextWindow": 500000,
-          "maxTokens": 500000,
+          "maxTokens": 450000,
           "cost": {
             "input": 2,
             "output": 6,
@@ -9586,8 +9681,8 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
-          "maxTokens": 131000,
+          "contextWindow": 1048576,
+          "maxTokens": 943718,
           "cost": {
             "input": 0.15,
             "output": 0.5,
@@ -9637,7 +9732,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 262144,
+          "maxTokens": 943718,
           "cost": {
             "input": 1.4,
             "output": 4.4,
@@ -10746,8 +10841,8 @@
             "text"
           ],
           "reasoning": false,
-          "contextWindow": 128000,
-          "maxTokens": 16000,
+          "contextWindow": 163840,
+          "maxTokens": 16384,
           "cost": {
             "input": 0.2574,
             "output": 1.0287,
@@ -10880,7 +10975,7 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 128000,
+          "contextWindow": 163840,
           "maxTokens": 8000,
           "cost": {
             "input": 0.62,
@@ -10932,7 +11027,7 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 128000,
+          "contextWindow": 163842,
           "maxTokens": 8000,
           "cost": {
             "input": 0.62,
@@ -10957,7 +11052,7 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
+          "contextWindow": 1048576,
           "maxTokens": 384000,
           "cost": {
             "input": 0.13,
@@ -10981,7 +11076,7 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
+          "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
             "input": 0.13,
@@ -11008,7 +11103,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 1048576,
+          "maxTokens": 262144,
           "cost": {
             "input": 0.2156,
             "output": 0.6468,
@@ -11032,8 +11127,8 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 1048600,
-          "maxTokens": 1048600,
+          "contextWindow": 1048576,
+          "maxTokens": 393216,
           "cost": {
             "input": 1.32,
             "output": 3.96,
@@ -11056,7 +11151,7 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 1048600,
+          "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
             "input": 1.32,
@@ -11083,7 +11178,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 32768,
+          "maxTokens": 384000,
           "cost": {
             "input": 0.3,
             "output": 1.2,
@@ -11109,7 +11204,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 262144,
+          "maxTokens": 384000,
           "cost": {
             "input": 0.3,
             "output": 1.2,
@@ -11189,9 +11284,9 @@
           "contextWindow": 1048576,
           "maxTokens": 384000,
           "cost": {
-            "input": 0.3,
-            "output": 1.2,
-            "cacheRead": 0.006,
+            "input": 0.21,
+            "output": 1.1,
+            "cacheRead": 0.0021,
             "cacheWrite": 0
           },
           "compat": {
@@ -11213,7 +11308,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 262144,
+          "maxTokens": 384000,
           "cost": {
             "input": 0.25,
             "output": 1,
@@ -11239,7 +11334,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 262144,
+          "maxTokens": 1048576,
           "cost": {
             "input": 0.5,
             "output": 2,
@@ -11291,11 +11386,11 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 393216,
+          "maxTokens": 384000,
           "cost": {
-            "input": 0.55,
-            "output": 1.4,
-            "cacheRead": 0.077,
+            "input": 0.21,
+            "output": 1.1,
+            "cacheRead": 0.0021,
             "cacheWrite": 0
           },
           "compat": {
@@ -11369,7 +11464,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 1048576,
+          "maxTokens": 131072,
           "cost": {
             "input": 3,
             "output": 15,
@@ -11716,7 +11811,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 1000000,
+          "maxTokens": 943718,
           "cost": {
             "input": 4,
             "output": 20,
@@ -11742,7 +11837,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 1000000,
+          "maxTokens": 943718,
           "cost": {
             "input": 4,
             "output": 20,
@@ -11768,7 +11863,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 1000000,
+          "maxTokens": 943718,
           "cost": {
             "input": 1.5,
             "output": 7.5,
@@ -11795,7 +11890,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 1000000,
+          "maxTokens": 943718,
           "cost": {
             "input": 3,
             "output": 15,
@@ -11840,7 +11935,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 1048576,
+          "maxTokens": 65536,
           "cost": {
             "input": 1.5,
             "output": 7.5,
@@ -11867,7 +11962,7 @@
             "document"
           ],
           "reasoning": true,
-          "contextWindow": 131072,
+          "contextWindow": 65536,
           "maxTokens": 32768,
           "cost": {
             "input": 1.5,
@@ -12006,7 +12101,7 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 256000,
+          "contextWindow": 262144,
           "maxTokens": 131072,
           "cost": {
             "input": 0.14,
@@ -12454,7 +12549,7 @@
           ],
           "reasoning": true,
           "contextWindow": 128000,
-          "maxTokens": 8200,
+          "maxTokens": 8192,
           "cost": {
             "input": 0.05,
             "output": 0.7,
@@ -12574,9 +12669,9 @@
           "contextWindow": 131072,
           "maxTokens": 4096,
           "cost": {
-            "input": 0.05,
-            "output": 0.08,
-            "cacheRead": 0.025,
+            "input": 0.02,
+            "output": 0.04,
+            "cacheRead": 0,
             "cacheWrite": 0
           }
         },
@@ -12588,7 +12683,7 @@
           ],
           "reasoning": false,
           "contextWindow": 131072,
-          "maxTokens": 32768,
+          "maxTokens": 128000,
           "cost": {
             "input": 0.59,
             "output": 0.79,
@@ -12621,8 +12716,8 @@
             "image"
           ],
           "reasoning": false,
-          "contextWindow": 327680,
-          "maxTokens": 16384,
+          "contextWindow": 1310720,
+          "maxTokens": 8192,
           "cost": {
             "input": 0.1,
             "output": 0.3,
@@ -12655,7 +12750,7 @@
             "image"
           ],
           "reasoning": false,
-          "contextWindow": 128000,
+          "contextWindow": 131072,
           "maxTokens": 8192,
           "cost": {
             "input": 0.17,
@@ -12674,12 +12769,12 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 1048576,
+          "maxTokens": 524288,
           "cost": {
             "input": 0.1,
             "output": 0.5,
             "cacheRead": 0.004,
-            "cacheWrite": 0.125
+            "cacheWrite": 0
           },
           "compat": {
             "thinkingLevels": [
@@ -12703,7 +12798,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 1048576,
+          "maxTokens": 524288,
           "cost": {
             "input": 0.07,
             "output": 0.35,
@@ -12786,7 +12881,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 1048576,
+          "maxTokens": 131072,
           "cost": {
             "input": 1.25,
             "output": 4.25,
@@ -12814,7 +12909,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 1048576,
+          "maxTokens": 131072,
           "cost": {
             "input": 1.25,
             "output": 4.25,
@@ -12842,7 +12937,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 1048576,
+          "maxTokens": 131072,
           "cost": {
             "input": 1.25,
             "output": 4.25,
@@ -12871,7 +12966,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 1048576,
+          "maxTokens": 131072,
           "cost": {
             "input": 1.25,
             "output": 4.25,
@@ -12898,7 +12993,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 1048576,
+          "maxTokens": 131072,
           "cost": {
             "input": 4,
             "output": 20,
@@ -12949,7 +13044,7 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
+          "contextWindow": 65536,
           "maxTokens": 8192,
           "cost": {
             "input": 0.3,
@@ -13000,8 +13095,8 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
-          "maxTokens": 1000000,
+          "contextWindow": 1048576,
+          "maxTokens": 524288,
           "cost": {
             "input": 0.3,
             "output": 1.2,
@@ -13024,7 +13119,7 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
+          "contextWindow": 1048576,
           "maxTokens": 524288,
           "cost": {
             "input": 0.15,
@@ -13233,7 +13328,7 @@
           ],
           "reasoning": false,
           "contextWindow": 262144,
-          "maxTokens": 256000,
+          "maxTokens": 209715,
           "cost": {
             "input": 0.5,
             "output": 1.5,
@@ -13276,7 +13371,7 @@
           ],
           "reasoning": true,
           "contextWindow": 262144,
-          "maxTokens": 256000,
+          "maxTokens": 209715,
           "cost": {
             "input": 1.5,
             "output": 7.5,
@@ -13299,7 +13394,7 @@
           ],
           "reasoning": false,
           "contextWindow": 131072,
-          "maxTokens": 131072,
+          "maxTokens": 128000,
           "cost": {
             "input": 0.029,
             "output": 0.03,
@@ -13424,7 +13519,7 @@
           ],
           "reasoning": true,
           "contextWindow": 256000,
-          "maxTokens": 256000,
+          "maxTokens": 235929,
           "cost": {
             "input": 0.6,
             "output": 3,
@@ -13450,8 +13545,8 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 262000,
-          "maxTokens": 262000,
+          "contextWindow": 262144,
+          "maxTokens": 262144,
           "cost": {
             "input": 0.95,
             "output": 4,
@@ -13530,8 +13625,8 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
-          "maxTokens": 131072,
+          "contextWindow": 1048576,
+          "maxTokens": 1048576,
           "cost": {
             "input": 3,
             "output": 15,
@@ -13606,8 +13701,8 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
-          "maxTokens": 262144,
+          "contextWindow": 1048576,
+          "maxTokens": 1048575,
           "cost": {
             "input": 2,
             "output": 10,
@@ -13701,7 +13796,7 @@
         },
         {
           "id": "nex-agi/nex-ic",
-          "name": "Nex AGI: Nex-IC (new)",
+          "name": "Nex AGI: Nex-IC",
           "input": [
             "text",
             "image"
@@ -13758,7 +13853,7 @@
           ],
           "reasoning": true,
           "contextWindow": 256000,
-          "maxTokens": 32000,
+          "maxTokens": 16384,
           "cost": {
             "input": 0.15,
             "output": 0.65,
@@ -13781,8 +13876,8 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
-          "maxTokens": 65000,
+          "contextWindow": 262144,
+          "maxTokens": 128000,
           "cost": {
             "input": 0.6,
             "output": 2.4,
@@ -13854,7 +13949,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 65536,
+          "maxTokens": 65000,
           "cost": {
             "input": 0,
             "output": 0
@@ -13879,7 +13974,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 1048576,
+          "maxTokens": 1048575,
           "cost": {
             "input": 0.2,
             "output": 0.5,
@@ -15899,7 +15994,7 @@
           ],
           "reasoning": true,
           "contextWindow": 131072,
-          "maxTokens": 8192,
+          "maxTokens": 32768,
           "cost": {
             "input": 0.03,
             "output": 0.14,
@@ -15946,8 +16041,8 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 128000,
-          "maxTokens": 16000,
+          "contextWindow": 131072,
+          "maxTokens": 65536,
           "cost": {
             "input": 0.07,
             "output": 0.2,
@@ -16425,7 +16520,7 @@
           ],
           "reasoning": true,
           "contextWindow": 128000,
-          "maxTokens": 8192,
+          "maxTokens": 16384,
           "cost": {
             "input": 0.15,
             "output": 0.6,
@@ -16499,7 +16594,7 @@
           ],
           "reasoning": false,
           "contextWindow": 256000,
-          "maxTokens": 256000,
+          "maxTokens": 235929,
           "cost": {
             "input": 0.5,
             "output": 1.2,
@@ -16549,7 +16644,7 @@
           ],
           "reasoning": false,
           "contextWindow": 262144,
-          "maxTokens": 16384,
+          "maxTokens": 32768,
           "cost": {
             "input": 0.15,
             "output": 0.6,
@@ -16610,7 +16705,7 @@
           ],
           "reasoning": true,
           "contextWindow": 262144,
-          "maxTokens": 81920,
+          "maxTokens": 65536,
           "cost": {
             "input": 0.26,
             "output": 2.6,
@@ -16666,7 +16761,7 @@
           "contextWindow": 262144,
           "maxTokens": 65536,
           "cost": {
-            "input": 0.15,
+            "input": 0.14,
             "output": 1,
             "cacheRead": 0.05,
             "cacheWrite": 0
@@ -16691,7 +16786,7 @@
           ],
           "reasoning": true,
           "contextWindow": 262144,
-          "maxTokens": 81920,
+          "maxTokens": 65536,
           "cost": {
             "input": 0.45,
             "output": 3,
@@ -16855,7 +16950,7 @@
           ],
           "reasoning": true,
           "contextWindow": 256000,
-          "maxTokens": 256000,
+          "maxTokens": 235929,
           "cost": {
             "input": 0.6,
             "output": 3.6,
@@ -17093,7 +17188,7 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 262144,
+          "contextWindow": 1000000,
           "maxTokens": 262144,
           "cost": {
             "input": 0.5,
@@ -17302,8 +17397,8 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 262144,
-          "maxTokens": 262144,
+          "contextWindow": 1048576,
+          "maxTokens": 235929,
           "cost": {
             "input": 0.029,
             "output": 0.175,
@@ -17329,7 +17424,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 384000,
+          "maxTokens": 131072,
           "cost": {
             "input": 1.5,
             "output": 4.5,
@@ -17480,7 +17575,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 1000000,
+          "maxTokens": 128000,
           "cost": {
             "input": 2,
             "output": 6,
@@ -17505,7 +17600,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 1000000,
+          "maxTokens": 128000,
           "cost": {
             "input": 5,
             "output": 30,
@@ -17531,7 +17626,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 1000000,
+          "maxTokens": 128000,
           "cost": {
             "input": 5,
             "output": 30,
@@ -17557,7 +17652,7 @@
           ],
           "reasoning": true,
           "contextWindow": 256000,
-          "maxTokens": 256000,
+          "maxTokens": 65536,
           "cost": {
             "input": 1.9,
             "output": 6,
@@ -17580,6 +17675,24 @@
           ],
           "reasoning": false,
           "contextWindow": 1000000
+        },
+        {
+          "id": "scaledown/toolcall-fast",
+          "name": "ScaleDown: Toolcall Fast",
+          "input": [
+            "text"
+          ],
+          "reasoning": false,
+          "contextWindow": 100000,
+          "maxTokens": 90000,
+          "cost": {
+            "input": 0.04,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "status": "deprecated",
+          "statusReason": "kilocode no longer lists this model in its public model inventory."
         },
         {
           "id": "scaledown/toolcall:free",
@@ -17664,7 +17777,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 1000000,
+          "maxTokens": 64000,
           "cost": {
             "input": 1,
             "output": 2.7,
@@ -17708,7 +17821,7 @@
           ],
           "reasoning": true,
           "contextWindow": 4194304,
-          "maxTokens": 4194304,
+          "maxTokens": 32768,
           "cost": {
             "input": 0.05,
             "output": 0.25,
@@ -17752,7 +17865,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 131072,
+          "maxTokens": 65536,
           "cost": {
             "input": 0.834,
             "output": 2.501,
@@ -17775,7 +17888,7 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1024000,
+          "contextWindow": 262144,
           "maxTokens": 64000,
           "cost": {
             "input": 0.07,
@@ -17804,6 +17917,30 @@
             "input": 0.834,
             "output": 2.501,
             "cacheRead": 0.042,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "high"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
+          "id": "tencent/hy4.1-flash",
+          "name": "Tencent: Hy4.1 flash (new)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1024000,
+          "maxTokens": 64000,
+          "cost": {
+            "input": 0.07,
+            "output": 0.281,
+            "cacheRead": 0.003,
             "cacheWrite": 0
           },
           "compat": {
@@ -17851,7 +17988,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 1000000,
+          "maxTokens": 65536,
           "cost": {
             "input": 0.15,
             "output": 0.5,
@@ -17907,7 +18044,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 131072,
+          "maxTokens": 262144,
           "cost": {
             "input": 0.3,
             "output": 1,
@@ -17960,24 +18097,13 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
-          "maxTokens": 1000000,
+          "contextWindow": 524288,
+          "maxTokens": 262144,
           "cost": {
             "input": 0.45,
             "output": 1.2,
             "cacheRead": 0.1,
             "cacheWrite": 0
-          },
-          "compat": {
-            "thinkingLevels": [
-              "off",
-              "minimal",
-              "low",
-              "medium",
-              "high",
-              "max"
-            ],
-            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -18230,7 +18356,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1000000,
-          "maxTokens": 1000000,
+          "maxTokens": 30000,
           "cost": {
             "input": 1.25,
             "output": 2.5,
@@ -18522,8 +18648,8 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 200000,
-          "maxTokens": 96000,
+          "contextWindow": 202752,
+          "maxTokens": 131072,
           "cost": {
             "input": 0.6,
             "output": 2.2,
@@ -18575,8 +18701,8 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 200000,
-          "maxTokens": 120000,
+          "contextWindow": 202752,
+          "maxTokens": 131072,
           "cost": {
             "input": 0.6,
             "output": 2.2,
@@ -18601,8 +18727,8 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 200000,
-          "maxTokens": 131000,
+          "contextWindow": 131072,
+          "maxTokens": 131072,
           "cost": {
             "input": 0.07,
             "output": 0.4,
@@ -18654,7 +18780,7 @@
           ],
           "reasoning": true,
           "contextWindow": 202800,
-          "maxTokens": 131100,
+          "maxTokens": 131072,
           "cost": {
             "input": 1,
             "output": 3.2,
@@ -18705,8 +18831,8 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 202800,
-          "maxTokens": 64000,
+          "contextWindow": 204800,
+          "maxTokens": 131072,
           "cost": {
             "input": 1.4,
             "output": 4.4,
@@ -18757,8 +18883,8 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
-          "maxTokens": 128000,
+          "contextWindow": 1024000,
+          "maxTokens": 943718,
           "cost": {
             "input": 1.4,
             "output": 4.4,
@@ -18805,8 +18931,8 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
-          "maxTokens": 1000000,
+          "contextWindow": 1048576,
+          "maxTokens": 131072,
           "cost": {
             "input": 1.4,
             "output": 4.4,
@@ -18854,8 +18980,8 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1000000,
-          "maxTokens": 131000,
+          "contextWindow": 1048576,
+          "maxTokens": 131072,
           "cost": {
             "input": 0.15,
             "output": 0.5,
@@ -19003,7 +19129,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 262144,
+          "maxTokens": 131072,
           "cost": {
             "input": 1.4,
             "output": 4.4,
@@ -23599,6 +23725,23 @@
               "high"
             ],
             "defaultThinkingLevel": "high"
+          }
+        },
+        {
+          "id": "nemotron-3.5-super",
+          "name": "Nemotron 3.5 Super VL 120B A12B",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 8192,
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "medium"
+            ]
           }
         }
       ]
@@ -30777,6 +30920,32 @@
       "api": "openai-completions",
       "models": [
         {
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 384000,
+          "cost": {
+            "input": 0.15,
+            "output": 0.6,
+            "cacheRead": 0.003,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
           "id": "step-1o-turbo-vision",
           "name": "Step-1o Turbo Vision",
           "input": [
@@ -30959,6 +31128,26 @@
     "stepfun-plan": {
       "api": "openai-completions",
       "models": [
+        {
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 384000,
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
         {
           "id": "step-3.5-flash",
           "name": "Step 3.5 Flash",
@@ -33402,6 +33591,23 @@
           }
         },
         {
+          "id": "arlen-1",
+          "name": "Arlen",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 131072,
+          "cost": {
+            "input": 1.875,
+            "output": 6.25,
+            "cacheRead": 0.1875,
+            "cacheWrite": 0
+          }
+        },
+        {
           "id": "claude-fable-5",
           "name": "Claude Fable 5 (via Venice)",
           "input": [
@@ -34761,7 +34967,8 @@
           "id": "hy4",
           "name": "Hy4",
           "input": [
-            "text"
+            "text",
+            "image"
           ],
           "reasoning": true,
           "contextWindow": 1048576,
@@ -37064,6 +37271,30 @@
               "max"
             ],
             "defaultThinkingLevel": "max"
+          }
+        },
+        {
+          "id": "z-ai-glm-5-4",
+          "name": "GLM 5.4",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 131072,
+          "cost": {
+            "input": 1.4,
+            "output": 4.4,
+            "cacheRead": 0.26,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ]
           }
         },
         {
@@ -44009,7 +44240,7 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1024000,
+          "contextWindow": 262144,
           "maxTokens": 64000,
           "cost": {
             "input": 0.07,
@@ -44038,6 +44269,30 @@
             "input": 0.834,
             "output": 2.501,
             "cacheRead": 0.042,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "high"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
+          "id": "tencent/hy4.1-flash",
+          "name": "Tencent Hy4.1 Flash",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1024000,
+          "maxTokens": 64000,
+          "cost": {
+            "input": 0.07,
+            "output": 0.281,
+            "cacheRead": 0.003,
             "cacheWrite": 0
           },
           "compat": {
@@ -44119,17 +44374,6 @@
             "output": 1.2,
             "cacheRead": 0.1,
             "cacheWrite": 0
-          },
-          "compat": {
-            "thinkingLevels": [
-              "off",
-              "minimal",
-              "low",
-              "medium",
-              "high",
-              "max"
-            ],
-            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -44175,6 +44419,18 @@
             "cacheRead": 0.03,
             "cacheWrite": 0
           }
+        },
+        {
+          "id": "vercel/auto",
+          "name": "Auto",
+          "input": [
+            "text",
+            "image",
+            "document"
+          ],
+          "reasoning": true,
+          "contextWindow": 872000,
+          "maxTokens": 128000
         },
         {
           "id": "xiaomi/mimo-v2.6-flash",
@@ -47310,9 +47566,9 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.02,
-            "output": 0.1,
-            "cacheRead": 0.018
+            "input": 0.012,
+            "output": 0.12,
+            "cacheRead": 0.01
           },
           "compat": {
             "thinkingLevels": [
@@ -47333,11 +47589,11 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 393216,
+          "maxTokens": 65536,
           "cost": {
-            "input": 0.55,
-            "output": 1.4,
-            "cacheRead": 0.077
+            "input": 0.21,
+            "output": 1.1,
+            "cacheRead": 0.0021
           },
           "compat": {
             "thinkingLevels": [
@@ -47558,9 +47814,9 @@
           "contextWindow": 1048576,
           "maxTokens": 65535,
           "cost": {
-            "input": 1.85,
-            "output": 9.5,
-            "cacheRead": 0.140045
+            "input": 2.3,
+            "output": 12,
+            "cacheRead": 0.17411
           },
           "compat": {
             "thinkingLevels": [
@@ -49741,7 +49997,7 @@
           "cost": {
             "input": 0.2156,
             "output": 0.6468,
-            "cacheRead": 0.00686
+            "cacheRead": 0.0069
           },
           "compat": {
             "thinkingLevels": [
@@ -49763,8 +50019,8 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.78599,
-            "output": 1.5652,
+            "input": 0.87894,
+            "output": 1.5146,
             "cacheRead": 0.2
           },
           "compat": {
@@ -49838,7 +50094,7 @@
           "cost": {
             "input": 0.098,
             "output": 0.294,
-            "cacheRead": 0.00294
+            "cacheRead": 0.0029
           },
           "compat": {
             "thinkingLevels": [
@@ -49884,11 +50140,11 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 943718,
+          "maxTokens": 65536,
           "cost": {
-            "input": 0.3,
-            "output": 1.2,
-            "cacheRead": 0.006
+            "input": 0.21,
+            "output": 1.1,
+            "cacheRead": 0.0021
           },
           "compat": {
             "thinkingLevels": [
@@ -49909,11 +50165,11 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 943718,
+          "maxTokens": 262144,
           "cost": {
-            "input": 0.02,
-            "output": 0.1,
-            "cacheRead": 0.018
+            "input": 0.012,
+            "output": 0.12,
+            "cacheRead": 0.01
           },
           "compat": {
             "thinkingLevels": [
@@ -49936,8 +50192,8 @@
           "contextWindow": 1048576,
           "maxTokens": 943718,
           "cost": {
-            "input": 0.024,
-            "output": 0.088,
+            "input": 0.025,
+            "output": 0.15,
             "cacheRead": 0.001
           },
           "compat": {
@@ -49959,11 +50215,11 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 393216,
+          "maxTokens": 65536,
           "cost": {
-            "input": 0.55,
-            "output": 1.4,
-            "cacheRead": 0.077
+            "input": 0.21,
+            "output": 1.1,
+            "cacheRead": 0.0021
           },
           "compat": {
             "thinkingLevels": [
@@ -51666,11 +51922,10 @@
           ],
           "reasoning": false,
           "contextWindow": 131072,
-          "maxTokens": 117964,
+          "maxTokens": 16384,
           "cost": {
-            "input": 0.05,
-            "output": 0.08,
-            "cacheRead": 0.025
+            "input": 0.02,
+            "output": 0.04
           }
         },
         {
@@ -51757,12 +52012,11 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 943718,
+          "maxTokens": 524288,
           "cost": {
             "input": 0.1,
             "output": 0.5,
-            "cacheRead": 0.004,
-            "cacheWrite": 0.125
+            "cacheRead": 0.004
           },
           "compat": {
             "thinkingLevels": [
@@ -52150,7 +52404,7 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 1048576,
+          "contextWindow": 1000000,
           "maxTokens": 262144,
           "cost": {
             "input": 0.8,
@@ -52680,9 +52934,9 @@
           "contextWindow": 1048576,
           "maxTokens": 65535,
           "cost": {
-            "input": 1.85,
-            "output": 9.5,
-            "cacheRead": 0.140045
+            "input": 2.3,
+            "output": 12,
+            "cacheRead": 0.17411
           },
           "compat": {
             "thinkingLevels": [
@@ -56079,9 +56333,9 @@
           ],
           "reasoning": true,
           "contextWindow": 262144,
-          "maxTokens": 235929,
+          "maxTokens": 81920,
           "cost": {
-            "input": 0.15,
+            "input": 0.14,
             "output": 1,
             "cacheRead": 0.05
           },
@@ -57263,12 +57517,35 @@
             "image"
           ],
           "reasoning": true,
+          "contextWindow": 524288,
+          "maxTokens": 471859,
+          "cost": {
+            "input": 0.035,
+            "output": 0.1405,
+            "cacheRead": 0.0015
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "high"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
+          "id": "tencent/hy4.1-flash",
+          "name": "Tencent: Hy4.1 flash",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
           "contextWindow": 1048576,
           "maxTokens": 65536,
           "cost": {
-            "input": 0.07,
-            "output": 0.281,
-            "cacheRead": 0.003
+            "input": 0.035,
+            "output": 0.1405,
+            "cacheRead": 0.0015
           },
           "compat": {
             "thinkingLevels": [
@@ -57360,9 +57637,9 @@
           "contextWindow": 1048576,
           "maxTokens": 65536,
           "cost": {
-            "input": 0.06,
-            "output": 0.24,
-            "cacheRead": 0.012
+            "input": 0.02475,
+            "output": 0.099,
+            "cacheRead": 0.01176
           },
           "compat": {
             "thinkingLevels": [
@@ -57446,33 +57723,6 @@
           },
           "compat": {
             "thinkingLevels": [
-              "minimal",
-              "low",
-              "medium",
-              "high",
-              "max"
-            ],
-            "defaultThinkingLevel": "high"
-          }
-        },
-        {
-          "id": "thinkingmachines/inkling-small",
-          "name": "Thinking Machines: Inkling Small",
-          "input": [
-            "text",
-            "image"
-          ],
-          "reasoning": true,
-          "contextWindow": 524288,
-          "maxTokens": 262144,
-          "cost": {
-            "input": 0.45,
-            "output": 1.2,
-            "cacheRead": 0.1
-          },
-          "compat": {
-            "thinkingLevels": [
-              "off",
               "minimal",
               "low",
               "medium",
@@ -58125,12 +58375,12 @@
             "text"
           ],
           "reasoning": true,
-          "contextWindow": 202752,
-          "maxTokens": 65535,
+          "contextWindow": 200000,
+          "maxTokens": 128000,
           "cost": {
-            "input": 1.25,
-            "output": 4,
-            "cacheRead": 0.2
+            "input": 0.966,
+            "output": 3.036,
+            "cacheRead": 0.1794
           },
           "compat": {
             "thinkingLevels": [
@@ -65867,6 +66117,6 @@
     }
   },
   "sourceMinVersion": "2026.7.0",
-  "sourceGeneratedAt": 1798050356544,
+  "sourceGeneratedAt": 1798136697615,
   "supplementDigest": "2ef28270e1cca6992bf9bce9944814fed90ec808ef587186b438072f72cc4c58"
 }
