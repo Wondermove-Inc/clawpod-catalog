@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": 1798223126688,
+  "generatedAt": 1798309451098,
   "minVersion": "2026.4.11",
-  "sourceCommit": "c57b331125f0c8860eb3431a38126a8e4d456633",
+  "sourceCommit": "359012a8d32ce1ed3c7d435ed86cb6e188864de3",
   "providers": {
     "abliteration": {
       "api": "openai-completions",
@@ -2169,8 +2169,12 @@
           "reasoning": true,
           "contextWindow": 131072,
           "maxTokens": 65536,
-          "status": "deprecated",
-          "statusReason": "chutes no longer lists this model in its public model inventory.",
+          "cost": {
+            "input": 0.26,
+            "output": 0.42,
+            "cacheRead": 0.13,
+            "cacheWrite": 0
+          },
           "compat": {
             "thinkingLevels": [
               "off",
@@ -2490,6 +2494,31 @@
           }
         },
         {
+          "id": "moonshotai/Kimi-K3.1-Pro-TEE",
+          "name": "Kimi K3.1 Pro TEE",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 65535,
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.19999999999999996,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
           "id": "orcarouter/Qwen3.8-27B-Uncensored-TEE",
           "name": "Qwen3.8 27B Uncensored TEE",
           "input": [
@@ -2769,6 +2798,30 @@
             "thinkingLevelLabels": {
               "low": "on"
             }
+          }
+        },
+        {
+          "id": "tencent/Hy4.1-Flash-TEE",
+          "name": "Hy4.1 Flash TEE",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 0.15,
+            "output": 0.6,
+            "cacheRead": 0.014999999999999996,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "high"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -3864,6 +3917,33 @@
           "reasoning": true,
           "contextWindow": 262144,
           "maxTokens": 32768,
+          "cost": {
+            "input": 0.3,
+            "output": 0.9,
+            "cacheRead": 0.06,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low"
+            ],
+            "defaultThinkingLevel": "low",
+            "thinkingLevelLabels": {
+              "low": "on"
+            }
+          }
+        },
+        {
+          "id": "inclusionAI/Ling-3.3-flash",
+          "name": "Ling 3.3 Flash",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 262144,
           "cost": {
             "input": 0.3,
             "output": 0.9,
@@ -12159,7 +12239,7 @@
         },
         {
           "id": "google/gemini-helium",
-          "name": "Google: Gemini Helium (new)",
+          "name": "Google: Gemini Helium",
           "input": [
             "text",
             "image",
@@ -13963,6 +14043,31 @@
             "output": 20,
             "cacheRead": 0.4,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
+          "id": "moonshotai/kimi-k3.2-flash",
+          "name": "MoonshotAI: Kimi K3.2 Flash (new)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 1048576,
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.006,
+            "cacheWrite": 0.3
           },
           "compat": {
             "thinkingLevels": [
@@ -16441,7 +16546,7 @@
         },
         {
           "id": "prime-intellect/intellect-4",
-          "name": "Prime Intellect: INTELLECT-4 (new)",
+          "name": "Prime Intellect: INTELLECT-4",
           "input": [
             "text"
           ],
@@ -16799,7 +16904,7 @@
           ],
           "reasoning": false,
           "contextWindow": 256000,
-          "maxTokens": 256000,
+          "maxTokens": 235929,
           "cost": {
             "input": 0.5,
             "output": 1.2,
@@ -16993,9 +17098,9 @@
           "contextWindow": 262144,
           "maxTokens": 65536,
           "cost": {
-            "input": 0.45,
-            "output": 3,
-            "cacheRead": 0.22,
+            "input": 0.5,
+            "output": 3.6,
+            "cacheRead": 0.3,
             "cacheWrite": 0
           },
           "compat": {
@@ -17132,7 +17237,7 @@
           "cost": {
             "input": 0.3,
             "output": 1.8,
-            "cacheRead": 0,
+            "cacheRead": 0.03,
             "cacheWrite": 0.375
           },
           "compat": {
@@ -17240,7 +17345,7 @@
           "cost": {
             "input": 0.1875,
             "output": 1.125,
-            "cacheRead": 0,
+            "cacheRead": 0.01875,
             "cacheWrite": 0.234375
           },
           "compat": {
@@ -18144,6 +18249,30 @@
             "input": 0.07,
             "output": 0.281,
             "cacheRead": 0.003,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "high"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
+          "id": "tencent/hy4.1-flash:tee",
+          "name": "Tencent: Hy4.1 flash (TEE)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 0.15,
+            "output": 0.6,
+            "cacheRead": 0.015,
             "cacheWrite": 0
           },
           "compat": {
@@ -35350,6 +35479,32 @@
           }
         },
         {
+          "id": "kimi-k3-2-flash",
+          "name": "Kimi K3.2 Flash",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 131072,
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.006,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
+        },
+        {
           "id": "kimi-k3-fast-api",
           "name": "Kimi K3 Fast",
           "input": [
@@ -48037,11 +48192,11 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 943718,
+          "maxTokens": 65535,
           "cost": {
-            "input": 4,
-            "output": 20,
-            "cacheRead": 0.4
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.2
           },
           "compat": {
             "thinkingLevels": [
@@ -48531,8 +48686,8 @@
           "contextWindow": 1048576,
           "maxTokens": 131072,
           "cost": {
-            "input": 0.485,
-            "output": 1.466,
+            "input": 0.5,
+            "output": 1.286,
             "cacheRead": 0.015
           },
           "compat": {
@@ -50267,9 +50422,9 @@
           "contextWindow": 1048576,
           "maxTokens": 943718,
           "cost": {
-            "input": 0.04,
-            "output": 0.3,
-            "cacheRead": 0.0111
+            "input": 0.045,
+            "output": 0.25,
+            "cacheRead": 0.0025
           },
           "compat": {
             "thinkingLevels": [
@@ -50367,8 +50522,8 @@
           "contextWindow": 1048576,
           "maxTokens": 943718,
           "cost": {
-            "input": 0.025,
-            "output": 0.15,
+            "input": 0.026,
+            "output": 0.151,
             "cacheRead": 0.001
           },
           "compat": {
@@ -51607,9 +51762,9 @@
           "contextWindow": 262144,
           "maxTokens": 235929,
           "cost": {
-            "input": 0.075,
-            "output": 0.225,
-            "cacheRead": 0.0375
+            "input": 0.05625,
+            "output": 0.16875,
+            "cacheRead": 0.028125
           },
           "compat": {
             "thinkingLevels": [
@@ -51685,7 +51840,7 @@
           "maxTokens": 16384,
           "cost": {
             "input": 0.069,
-            "output": 0.115,
+            "output": 0.116,
             "cacheRead": 0.034
           },
           "compat": {
@@ -52855,6 +53010,21 @@
           }
         },
         {
+          "id": "mistralai/mistral-nemo:tee",
+          "name": "Mistral: Mistral Nemo (TEE)",
+          "input": [
+            "text"
+          ],
+          "reasoning": false,
+          "contextWindow": 131072,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 0.03,
+            "output": 0.03,
+            "cacheRead": 0.015
+          }
+        },
+        {
           "id": "mistralai/mistral-small-24b-instruct-2501",
           "name": "Mistral: Mistral Small 3",
           "input": [
@@ -53180,11 +53350,11 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 943718,
+          "maxTokens": 65535,
           "cost": {
-            "input": 4,
-            "output": 20,
-            "cacheRead": 0.4
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.2
           },
           "compat": {
             "thinkingLevels": [
@@ -56298,9 +56468,23 @@
           "contextWindow": 262144,
           "maxTokens": 235929,
           "cost": {
+            "input": 0.09,
+            "output": 0.3
+          }
+        },
+        {
+          "id": "qwen/qwen3-30b-a3b-instruct-2507:tee",
+          "name": "Qwen: Qwen3 30B A3B Instruct 2507 (TEE)",
+          "input": [
+            "text"
+          ],
+          "reasoning": false,
+          "contextWindow": 262144,
+          "maxTokens": 65536,
+          "cost": {
             "input": 0.1,
-            "output": 0.3,
-            "cacheRead": 0.1
+            "output": 0.32,
+            "cacheRead": 0.05
           }
         },
         {
@@ -56388,6 +56572,21 @@
           }
         },
         {
+          "id": "qwen/qwen3-coder-next:tee",
+          "name": "Qwen: Qwen3 Coder Next (TEE)",
+          "input": [
+            "text"
+          ],
+          "reasoning": false,
+          "contextWindow": 262144,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 0.11,
+            "output": 0.8,
+            "cacheRead": 0.0495
+          }
+        },
+        {
           "id": "qwen/qwen3-next-80b-a3b-instruct",
           "name": "Qwen: Qwen3 Next 80B A3B Instruct",
           "input": [
@@ -56430,6 +56629,22 @@
           "cost": {
             "input": 0.15,
             "output": 0.6
+          }
+        },
+        {
+          "id": "qwen/qwen3-vl-30b-a3b-instruct:tee",
+          "name": "Qwen: Qwen3 VL 30B A3B Instruct (TEE)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": false,
+          "contextWindow": 262144,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 0.17,
+            "output": 0.65,
+            "cacheRead": 0.085
           }
         },
         {
@@ -56559,11 +56774,11 @@
           ],
           "reasoning": true,
           "contextWindow": 262144,
-          "maxTokens": 81920,
+          "maxTokens": 235929,
           "cost": {
-            "input": 0.45,
-            "output": 3,
-            "cacheRead": 0.22
+            "input": 0.5,
+            "output": 3.6,
+            "cacheRead": 0.3
           },
           "compat": {
             "thinkingLevels": [
@@ -57749,6 +57964,29 @@
             "input": 0.035,
             "output": 0.1405,
             "cacheRead": 0.0015
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "high"
+            ],
+            "defaultThinkingLevel": "high"
+          }
+        },
+        {
+          "id": "tencent/hy4.1-flash:tee",
+          "name": "Tencent: Hy4.1 flash (TEE)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 65536,
+          "cost": {
+            "input": 0.15,
+            "output": 0.6,
+            "cacheRead": 0.015
           },
           "compat": {
             "thinkingLevels": [
@@ -66320,6 +66558,6 @@
     }
   },
   "sourceMinVersion": "2026.7.0",
-  "sourceGeneratedAt": 1798223102053,
+  "sourceGeneratedAt": 1798309425364,
   "supplementDigest": "2ef28270e1cca6992bf9bce9944814fed90ec808ef587186b438072f72cc4c58"
 }
