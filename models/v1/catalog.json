@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": 1798678528855,
+  "generatedAt": 1798679055767,
   "minVersion": "2026.4.11",
-  "sourceCommit": "50066e67369a0b84cb77ac4896a8be076fe19251",
+  "sourceCommit": "66fdb91b99b6d0aa3831ac2185b23afe9c037329",
   "providers": {
     "abliteration": {
       "api": "openai-completions",
@@ -11379,8 +11379,8 @@
             "text"
           ],
           "reasoning": false,
-          "contextWindow": 128000,
-          "maxTokens": 16000,
+          "contextWindow": 163840,
+          "maxTokens": 16384,
           "cost": {
             "input": 0.2574,
             "output": 1.0287,
@@ -11692,7 +11692,7 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 393216,
+          "maxTokens": 384000,
           "cost": {
             "input": 1.32,
             "output": 3.96,
@@ -12643,7 +12643,7 @@
           "cost": {
             "input": 0.14,
             "output": 0.4,
-            "cacheRead": 0.031,
+            "cacheRead": 0.044,
             "cacheWrite": 0
           },
           "compat": {
@@ -17063,9 +17063,9 @@
           "contextWindow": 262144,
           "maxTokens": 16384,
           "cost": {
-            "input": 0.09,
-            "output": 0.3,
-            "cacheRead": 0,
+            "input": 0.1,
+            "output": 0.32,
+            "cacheRead": 0.05,
             "cacheWrite": 0
           }
         },
@@ -17365,7 +17365,7 @@
           ],
           "reasoning": true,
           "contextWindow": 262144,
-          "maxTokens": 65536,
+          "maxTokens": 131072,
           "cost": {
             "input": 0.14,
             "output": 1,
@@ -18003,8 +18003,8 @@
             "image"
           ],
           "reasoning": true,
-          "contextWindow": 262144,
-          "maxTokens": 262144,
+          "contextWindow": 1048576,
+          "maxTokens": 235929,
           "cost": {
             "input": 0.029,
             "output": 0.175,
@@ -22973,9 +22973,9 @@
           "contextWindow": 1000000,
           "maxTokens": 64000,
           "cost": {
-            "input": 0.417,
-            "output": 1.2505,
-            "cacheRead": 0.021,
+            "input": 0.834,
+            "output": 2.501,
+            "cacheRead": 0.042,
             "cacheWrite": 0
           },
           "compat": {
@@ -49032,8 +49032,8 @@
           "contextWindow": 1048576,
           "maxTokens": 131072,
           "cost": {
-            "input": 0.496,
-            "output": 1.451,
+            "input": 0.458,
+            "output": 1.338,
             "cacheRead": 0.015
           },
           "compat": {
@@ -50743,7 +50743,7 @@
           "cost": {
             "input": 0.05,
             "output": 0.24,
-            "cacheRead": 0.018
+            "cacheRead": 0.024
           },
           "compat": {
             "thinkingLevels": [
@@ -51989,10 +51989,11 @@
           ],
           "reasoning": false,
           "contextWindow": 131072,
-          "maxTokens": 16384,
+          "maxTokens": 117964,
           "cost": {
-            "input": 0.05,
-            "output": 0.1
+            "input": 0.04,
+            "output": 0.05,
+            "cacheRead": 0.02
           }
         },
         {
@@ -56124,7 +56125,8 @@
           "maxTokens": 117964,
           "cost": {
             "input": 0.0296,
-            "output": 0.136
+            "output": 0.136,
+            "cacheRead": 0.0148
           },
           "compat": {
             "thinkingLevels": [
@@ -56192,7 +56194,8 @@
           "maxTokens": 117964,
           "cost": {
             "input": 0.024,
-            "output": 0.112
+            "output": 0.112,
+            "cacheRead": 0.012
           },
           "compat": {
             "thinkingLevels": [
@@ -57459,9 +57462,9 @@
           "contextWindow": 262144,
           "maxTokens": 235929,
           "cost": {
-            "input": 0.16,
-            "output": 2,
-            "cacheRead": 0.04
+            "input": 0.12,
+            "output": 1.5,
+            "cacheRead": 0.03
           },
           "compat": {
             "thinkingLevels": [
@@ -66827,6 +66830,6 @@
     }
   },
   "sourceMinVersion": "2026.7.0",
-  "sourceGeneratedAt": 1798655151709,
+  "sourceGeneratedAt": 1798679031273,
   "supplementDigest": "f970e28df894e6f0524d69743b2bddd9d7d3f83b9dfb3aee030b04afaa04acfa"
 }
