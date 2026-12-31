@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { auditCatalog, gapReport } from "../scripts/audit-catalog.mjs";
 import { codexIdsFromPage, findCandidates } from "../scripts/find-model-candidates.mjs";
 
@@ -132,4 +135,17 @@ test("the audit flags GPT-6.2 and later rows without cachesInstructions false", 
     ["gw/openai/gpt-7", false],
     ["venice/openai-gpt-63-astra", false],
   ]);
+});
+
+test("every test that reads the committed catalog is a published catalog test", () => {
+  // The publish workflow gates on test:code, which skips this prefix; an unprefixed one
+  // would let a new upstream model stop publishing.
+  const dir = path.dirname(fileURLToPath(import.meta.url));
+  const reads = ["path.join(root,", '"models/v1/catalog.json")'].join(" ");
+  for (const file of fs.readdirSync(dir)) {
+    const blocks = fs.readFileSync(path.join(dir, file), "utf8").split(/^(?=test\()/m);
+    for (const block of blocks.filter((b) => b.includes(reads))) {
+      assert.match(block, /^test\("published catalog: /, `${file}: ${block.slice(0, 80)}`);
+    }
+  }
 });

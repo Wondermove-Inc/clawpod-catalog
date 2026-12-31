@@ -1294,3 +1294,23 @@ RND 에이전트(`openai-codex/gpt-6.3-astra`, ChatGPT 구독)가 호출마다 �
 - `gpt-4o`, `gpt-oss-*`처럼 숫자 버전이 아닌 이름은 걸리지 않는다. 퇴역 행(`deprecated`·`disabled`)은 검사하지 않는다.
 - 버전 숫자가 없는 별칭(`~openai/gpt-*-latest`, `openai/chat-latest`)은 검사하지 못한다. `openai/chat-latest`는 `openai-responses` 활성 행인데 값이 없고, 가리키는 모델을 확인하지 못했다(이 변경 전부터의 빈칸).
 - 날짜 붙은 스냅샷(`gpt-6-2026-01-15`)은 6.0으로 읽는다(작은 버전은 한두 자리). Venice는 한 자리 주·부 버전(`63`)만 읽는다.
+
+# 2026-12-31 Kimi K3.2 Flash Effort와 게시본 검사 분리
+
+2026-12-28 게시에서 새 모델 `moonshot/kimi-k3.2-flash`가 `moonshot` `kimi-k3*` 규칙에 걸렸다. 테스트 "I3h rules reach exactly their target rows"의 고정 목록에 없는 행이라 12-29·12-30 예약 게시가 테스트 단계에서 멈췄다. 물려받은 단계(low/high/max)도 공식 값과 달랐다.
+
+| 대상 | 처리 | 공식 근거 |
+| --- | --- | --- |
+| `thinking` `moonshot` `kimi-k3.2-flash*`, `*` `kimi-k3-2-flash*` | low/medium/high/xhigh/max, 기본 max. 각 `kimi-k3*` 규칙 앞에 둠 | https://platform.kimi.ai/docs/api/models-overview (K3 표의 kimi-k3.2-flash 열), https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart ("always has thinking mode enabled", "five levels … default max") |
+| `thinking` `venice` `kimi-k3-2-flash*` | low/medium/high/max, 기본 max | https://api.venice.ai/api/v1/models?type=text (`reasoningEffortOptions`) |
+| 게시 workflow | 게시본을 읽는 테스트 12개의 이름을 `published catalog: `로 시작하게 하고, 게시는 `test:code`만 막는다. `test:published`는 새 게시본을 만든 뒤 돌려 이슈 Catalog gaps에 올린다 | - |
+
+바뀌는 행 8: `moonshot`, `openrouter`, `kilocode`, `vercel-ai-gateway`, `tencent-tokenhub`, `volcengine`(`kimi-k3-2-flash-261221`), `volcengine-plan`, `venice`. 게시된 가격(0.30/1.20/0.006/0.30)과 최대 출력(1,048,576)은 공식 값과 같아 그대로다(https://platform.kimi.ai/docs/pricing/chat).
+
+## 판단과 한계
+
+- 게시본 테스트는 이미 나간 파일을 검사한다. 실패로 게시를 막아도 문제 행은 그대로 남고 다른 갱신만 멈춘다. 같은 이유로 11-26, 12-15에도 목록을 손으로 고쳤다. PR 테스트(`npm test`)는 전부 그대로 돈다.
+- `moonshot` 규칙에 `map`을 넣지 않았다. `kimi-k3` 규칙의 `map`은 상류의 `low`·`high` `null`을 푸는 값인데, K3.2 Flash 상류 행에는 `thinkingLevelMap`이 없다.
+- `volcengine`·`volcengine-plan`·`tencent-tokenhub`는 제조사 값을 따랐고, 각 호스트 문서는 확인하지 않았다.
+- `kimi/k3.2-flash`(Kimi Code)는 단계가 비어 있고 이번에 다루지 않았다(audit open).
+- audit open 95→99. 규칙 없이 같은 원본으로 만든 대조본도 99라, 늘어난 4개는 이틀 밀린 상류 행이다.

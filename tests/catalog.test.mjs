@@ -579,7 +579,7 @@ test("missing or malformed supplement fails without changing output", async (t) 
   assert.equal(fs.readFileSync(output, "utf8"), before);
 });
 
-test("committed artifact includes every manual model and fits the publication contract", () => {
+test("published catalog: committed artifact includes every manual model and fits the publication contract", () => {
   const supplement = validateSupplement(read(path.join(root, "sources/clawpod-providers.json")));
   const artifact = read(path.join(root, "models/v1/catalog.json"));
   assert.equal(artifact.schemaVersion, 1);
@@ -606,7 +606,7 @@ test("committed artifact includes every manual model and fits the publication co
   assert.ok(Buffer.byteLength(serializeCatalog(artifact)) <= MAX_PUBLISHED_BYTES);
 });
 
-test("committed artifact gives the Codex harness the same rows as ChatGPT sign-in Codex", () => {
+test("published catalog: committed artifact gives the Codex harness the same rows as ChatGPT sign-in Codex", () => {
   const artifact = read(path.join(root, "models/v1/catalog.json"));
   const codex = artifact.providers.codex;
   const twin = new Map(artifact.providers["openai-codex"].models.map((m) => [m.id, m]));
@@ -1065,7 +1065,7 @@ test("reviewed OpenCode Zen and Go rows publish the Pi 1.5.2 values and the mode
   for (const id of ["glm-5.2", "mimo-v2.5", "mimo-v2.5-pro"]) assert.equal(get("opencode-go", id), undefined, id);
 });
 
-test("OpenCode effort rules name one row each and follow the model APIs where they state a ladder", () => {
+test("published catalog: OpenCode effort rules name one row each and follow the model APIs where they state a ladder", () => {
   const supplement = read(path.join(root, "sources/clawpod-providers.json"));
   const isOpencode = (r) => r.provider === "opencode" || r.provider === "opencode-go";
   const rules = supplement.thinking.filter(isOpencode);
@@ -1200,7 +1200,7 @@ test("reviewed BytePlus and Volcano Engine rows publish the Agent table values a
   for (const p of ["byteplus-plan", "volcengine-plan"]) assert.equal(supplement.providers[p], undefined, p);
 });
 
-test("BytePlus and Volcano Engine effort rules name one row each and leave the upstream rows alone", () => {
+test("published catalog: BytePlus and Volcano Engine effort rules name one row each and leave the upstream rows alone", () => {
   const supplement = read(path.join(root, "sources/clawpod-providers.json"));
   const isVolc = (r) => r.provider === "byteplus" || r.provider === "volcengine";
   const rules = supplement.thinking.filter(isVolc);
@@ -1278,7 +1278,7 @@ test("reviewed Together row publishes the Agent table values and the Agent's cur
   for (const p of ["qianfan", "moonshot"]) assert.equal(supplement.providers[p], undefined, p);
 });
 
-test("Together effort rule names one row and leaves the upstream Together rows alone", () => {
+test("published catalog: Together effort rule names one row and leaves the upstream Together rows alone", () => {
   const supplement = read(path.join(root, "sources/clawpod-providers.json"));
   const isTogether = (r) => r.provider === "together";
   const rules = supplement.thinking.filter(isTogether);
@@ -1523,7 +1523,7 @@ test("committed compat rules patch the reviewed request keys and leave the other
   assert.equal(out.baseten.models[0].maxTokens, 262144);
 });
 
-test("the GPT-6.2 and GPT-6.3 family rules mark every such row and no other GPT", () => {
+test("published catalog: the GPT-6.2 and GPT-6.3 family rules mark every such row and no other GPT", () => {
   const { overrides } = read(path.join(root, "sources/clawpod-providers.json"));
   const family = overrides.filter((o) => o.set.compat && "cachesInstructions" in o.set.compat);
   assert.deepEqual(
@@ -1566,7 +1566,7 @@ test("the GPT-6.2 and GPT-6.3 family rules mark every such row and no other GPT"
   for (const [ref, value] of marked) assert.equal(value, false, ref);
 });
 
-test("China MiniMax keys copy the global MiniMax rows without a price", () => {
+test("published catalog: China MiniMax keys copy the global MiniMax rows without a price", () => {
   const s = read(path.join(root, "sources/clawpod-providers.json"));
   const noCost = ({ cost: _cost, ...m }) => m;
   const preview = s.providers["minimax-portal"].models.find((m) => m.id === "MiniMax-M3.1-Flash-Preview");
@@ -1591,7 +1591,7 @@ test("China MiniMax keys copy the global MiniMax rows without a price", () => {
 // NVIDIA retired ids the Agent also resolves as nested ids: fact fields only, from the inner row (I3h).
 const NVIDIA_INNER = { "moonshotai/kimi-k3": ["moonshot", "kimi-k3"], "z-ai/glm-5.2": ["zai", "glm-5.2"] };
 
-test("NVIDIA kimi-k3 and glm-5.2 retired rows copy the inner rows' facts and no request compat", () => {
+test("published catalog: NVIDIA kimi-k3 and glm-5.2 retired rows copy the inner rows' facts and no request compat", () => {
   const artifact = read(path.join(root, "models/v1/catalog.json"));
   const get = (p, id) => artifact.providers[p].models.find((m) => m.id === id);
   const facts = (m) => ({
@@ -1613,7 +1613,7 @@ test("NVIDIA kimi-k3 and glm-5.2 retired rows copy the inner rows' facts and no 
   }
 });
 
-test("retired Agent ids stay as retired rows with the Agent values and no price", () => {
+test("published catalog: retired Agent ids stay as retired rows with the Agent values and no price", () => {
   const s = read(path.join(root, "sources/clawpod-providers.json"));
   const artifact = read(path.join(root, "models/v1/catalog.json"));
   const ids = (p) => s.providers[p].models.map((m) => m.id);
@@ -1717,7 +1717,7 @@ test("committed non-chat rules drop the reviewed realtime rows", () => {
   assert.deepEqual(ids("vercel-ai-gateway").filter((id) => !manualVercel.has(id)), ["openai/gpt-6.2-sol"]);
 });
 
-test("I3h rules reach exactly their target rows", () => {
+test("published catalog: I3h rules reach exactly their target rows", () => {
   const s = read(path.join(root, "sources/clawpod-providers.json"));
   const artifact = read(path.join(root, "models/v1/catalog.json"));
   const rows = Object.entries(artifact.providers).flatMap(([p, v]) => v.models.map((m) => [p, m]));
@@ -1790,7 +1790,7 @@ test("I3h rules reach exactly their target rows", () => {
   assert.equal(get("mistral", "mistral-medium-latest").maxTokens, 16384);
 });
 
-test("I5 rules give the reviewed rows their official levels and keep today's requests", () => {
+test("published catalog: I5 rules give the reviewed rows their official levels and keep today's requests", () => {
   const s = read(path.join(root, "sources/clawpod-providers.json"));
   const artifact = read(path.join(root, "models/v1/catalog.json"));
   const get = (p, id) => artifact.providers[p].models.find((m) => m.id === id);
@@ -1886,7 +1886,7 @@ function agentModelId(provider, id) {
   return id;
 }
 
-test("rows the ClawPoD Agent reads under another id agree on the values it uses", () => {
+test("published catalog: rows the ClawPoD Agent reads under another id agree on the values it uses", () => {
   const artifact = read(path.join(root, "models/v1/catalog.json"));
   const pairs = [];
   for (const [provider, entry] of Object.entries(artifact.providers)) {

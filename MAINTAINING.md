@@ -35,7 +35,8 @@
    5. `thinking`: Effort 채우기. 출처 순서는 수동 규칙 → OpenClaw 행에 이미 있는 값 → OpenRouter → models.dev 순입니다.
    6. 검증: 스키마, 필수 provider, 4MiB 한도, 시각 역행
    7. 바뀌었으면 bot이 `main`에 커밋합니다.
-   8. "Report catalog gaps" 단계가 전수 검사(`scripts/audit-catalog.mjs`)의 결과로 이슈 **Catalog gaps**를 갱신합니다(아래 3장). 이 단계가 실패해도 커밋은 진행됩니다.
+   8. "Check the published catalog" 단계가 새 게시본에 `npm run test:published`를 돌립니다. 실패해도 게시는 계속되고, 결과가 이슈 맨 위에 붙습니다(8장). dry-run에서는 새 파일을 쓰지 않으므로 저장소에 있는 게시본을 검사합니다.
+   9. "Report catalog gaps" 단계가 전수 검사(`scripts/audit-catalog.mjs`)의 결과로 이슈 **Catalog gaps**를 갱신합니다(아래 3장). 이 단계가 실패해도 커밋은 진행됩니다.
 
 **자동으로 들어오는 것과 아닌 것**
 
@@ -60,7 +61,7 @@
 | `scripts/audit-catalog.mjs` | **전수 검사** (`npm run audit`)와 이슈 Catalog gaps 보고서(`gapReport`) |
 | `scripts/find-model-candidates.mjs` | **수동 provider 신모델 후보 찾기** (`npm run candidates`) |
 | `scripts/generate-openclaw-catalog.sh` | OpenClaw 생성기 실행(크기 제한 패치 포함) |
-| `tests/*.test.mjs` | `npm test` |
+| `tests/*.test.mjs` | `npm test`(전부, PR·main push). `npm run test:code`는 코드·수동 파일 검사로 게시를 막고, `npm run test:published`는 이름이 `published catalog: `로 시작하는 검사로 게시본을 읽어 이슈로만 알립니다 |
 
 ## 3. 정기 작업 (권장: 주 1회 + 신모델 발표 시)
 
@@ -253,6 +254,7 @@ npm run audit
 | `Generate OpenClaw catalog` 실패, `response exceeds` / `bundle … exceeds client limit` | OpenClaw 생성기 내부 크기 제한 | `scripts/generate-openclaw-catalog.sh`의 `raise_limit`에 해당 상수를 추가합니다. 우리 최종본 한도(4MiB)는 publisher가 따로 검사합니다 |
 | `Generate OpenClaw catalog` 실패, OpenClaw 내부 에러(예: `models.dev catalog missing … for provider kimi-for-coding`) | OpenClaw 코드와 외부 출처가 어긋남 | 보통 OpenClaw가 곧 고칩니다. 급하면 수동 실행 때 `openclaw_ref` 입력으로 정상이던 OpenClaw commit을 지정합니다 |
 | `Fetch OpenRouter` / `Fetch models.dev` 실패 | 외부 장애, 부분 응답 | 그 회차만 실패하고 기존 catalog가 유지됩니다. 다음 회차에 자동 복구됩니다 |
+| 이슈 Catalog gaps 맨 위에 "Published catalog checks failed", 또는 관계없는 PR에서 `published catalog: …` 테스트 실패 | 상류에 새 모델이 들어와 기존 접두사 규칙에 걸렸거나 고정 목록과 달라짐(예: 2026-12-28 `moonshot/kimi-k3.2-flash`). 게시는 계속됨 | 목록에 이름만 더하지 말고, 먼저 공식 문서로 그 모델의 값이 규칙과 같은지 확인합니다. 다르면 더 좁은 규칙을 접두사 규칙 앞에 넣고, 같으면 테스트 목록을 고칩니다 |
 | `Report catalog gaps` 실패 | GitHub API 오류 | 커밋에는 영향이 없습니다(`continue-on-error`). 다음 회차에 다시 갱신됩니다 |
 | 예약 실행이 계속 성공인데 catalog가 안 바뀜 | 모든 출처가 그대로 | 정상입니다. 원본이 같으면 `nothing to do`로 끝납니다 |
 

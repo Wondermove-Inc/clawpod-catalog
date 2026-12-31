@@ -453,3 +453,24 @@ test("committed rules: Google API Gemini 4 rows stop at high, Gemini API Gemma 4
   assert.deepEqual(profile(out, "openrouter", "google/gemini-4-hydrogen").levels, ["low", "medium", "high", "xhigh"]);
   assert.deepEqual(profile(out, "openrouter", "google/gemma-4-31b-it").levels, ["off", "low"]);
 });
+
+test("committed rules: Kimi K3.2 Flash keeps its own ladder instead of the K3 prefix rules", async () => {
+  const fs = await import("node:fs");
+  const { thinking } = JSON.parse(
+    fs.readFileSync(new URL("../sources/clawpod-providers.json", import.meta.url), "utf8"),
+  );
+  const providers = {
+    moonshot: { models: [row("kimi-k3.2-flash"), row("kimi-k3.1-pro")] },
+    openrouter: { models: [row("moonshotai/kimi-k3.2-flash"), row("moonshotai/kimi-k3")] },
+    venice: { models: [row("kimi-k3-2-flash"), row("kimi-k3")] },
+  };
+  const out = applyThinking(providers, { rules: thinking });
+  const levels = (p, id) => profile(out, p, id).levels;
+  const five = ["low", "medium", "high", "xhigh", "max"];
+  assert.deepEqual(levels("moonshot", "kimi-k3.2-flash"), five);
+  assert.deepEqual(levels("openrouter", "moonshotai/kimi-k3.2-flash"), five);
+  assert.deepEqual(levels("venice", "kimi-k3-2-flash"), ["low", "medium", "high", "max"]);
+  assert.deepEqual(levels("moonshot", "kimi-k3.1-pro"), ["low", "high", "max"]);
+  assert.deepEqual(levels("openrouter", "moonshotai/kimi-k3"), ["low", "high", "max"]);
+  assert.deepEqual(levels("venice", "kimi-k3"), ["off", "low", "high", "max"]);
+});
