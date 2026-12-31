@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": 1798679055767,
+  "generatedAt": 1798679762932,
   "minVersion": "2026.4.11",
   "sourceCommit": "66fdb91b99b6d0aa3831ac2185b23afe9c037329",
   "providers": {
@@ -160,7 +160,14 @@
             "supportsStore": false,
             "supportsUsageInStreaming": true,
             "thinkingFormat": "openai",
-            "promptCacheKeyMode": "enabled"
+            "promptCacheKeyMode": "enabled",
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -234,7 +241,14 @@
             "supportsStore": false,
             "supportsUsageInStreaming": true,
             "thinkingFormat": "openai",
-            "promptCacheKeyMode": "enabled"
+            "promptCacheKeyMode": "enabled",
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
           }
         }
       ],
@@ -1505,7 +1519,8 @@
               "high",
               "xhigh",
               "max"
-            ]
+            ],
+            "defaultThinkingLevel": "max"
           }
         },
         {
@@ -2081,6 +2096,15 @@
             "output": 5.05,
             "cacheRead": 0.05440000000000005,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low"
+            ],
+            "defaultThinkingLevel": "low",
+            "thinkingLevelLabels": {
+              "low": "on"
+            }
           }
         },
         {
@@ -2860,7 +2884,8 @@
               "low",
               "high",
               "xhigh"
-            ]
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -2910,6 +2935,7 @@
               "off",
               "low"
             ],
+            "defaultThinkingLevel": "low",
             "thinkingLevelLabels": {
               "low": "on"
             }
@@ -2961,9 +2987,9 @@
               "low",
               "medium",
               "high",
-              "xhigh",
               "max"
-            ]
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -3133,7 +3159,8 @@
               "low",
               "high",
               "max"
-            ]
+            ],
+            "defaultThinkingLevel": "max"
           }
         }
       ],
@@ -3416,6 +3443,10 @@
           "reasoning": true,
           "contextWindow": 256000,
           "maxTokens": 64000,
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
           "compat": {
             "thinkingLevels": [
               "off",
@@ -4431,6 +4462,7 @@
               "off",
               "low"
             ],
+            "defaultThinkingLevel": "low",
             "thinkingLevelLabels": {
               "low": "on"
             }
@@ -5069,6 +5101,7 @@
               "off",
               "low"
             ],
+            "defaultThinkingLevel": "off",
             "thinkingLevelLabels": {
               "low": "on"
             }
@@ -5780,6 +5813,14 @@
             "output": 4.4,
             "cacheRead": 0.26,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
           }
         },
         {
@@ -5797,6 +5838,13 @@
             "output": 0.281,
             "cacheRead": 0.003,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "high"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -5814,6 +5862,13 @@
             "output": 0.281,
             "cacheRead": 0.003,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "high"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -5831,6 +5886,15 @@
             "output": 0.5,
             "cacheRead": 0.015,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -5848,6 +5912,15 @@
             "output": 1,
             "cacheRead": 0.03,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -5991,6 +6064,16 @@
             "output": 3.1,
             "cacheRead": 0.05,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
           }
         },
         {
@@ -6033,6 +6116,14 @@
             "output": 2.4,
             "cacheRead": 0.12,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "medium",
+              "high"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -6050,6 +6141,14 @@
             "output": 0.5,
             "cacheRead": 0.04,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "medium",
+              "high"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -6066,6 +6165,16 @@
             "output": 0.2,
             "cacheRead": 0.01,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low"
+            ],
+            "defaultThinkingLevel": "low",
+            "thinkingLevelLabels": {
+              "low": "on"
+            }
           }
         },
         {
@@ -6133,6 +6242,15 @@
             "output": 4.5,
             "cacheRead": 0.075,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "xhigh"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -6184,6 +6302,15 @@
             "output": 1,
             "cacheRead": 0.03,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -10174,6 +10301,10 @@
           "reasoning": true,
           "contextWindow": 262144,
           "maxTokens": 235929,
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
           "compat": {
             "thinkingLevels": [
               "low"
@@ -12460,6 +12591,15 @@
             "output": 30,
             "cacheRead": 0.3,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -14370,6 +14510,7 @@
               "off",
               "low"
             ],
+            "defaultThinkingLevel": "low",
             "thinkingLevelLabels": {
               "low": "on"
             }
@@ -16602,9 +16743,7 @@
           "maxTokens": 65536,
           "cost": {
             "input": 0.07,
-            "output": 0.2,
-            "cacheRead": 0.09,
-            "cacheWrite": 0
+            "output": 0.2
           },
           "compat": {
             "thinkingLevels": [
@@ -16824,6 +16963,10 @@
           "reasoning": true,
           "contextWindow": 1048576,
           "maxTokens": 131072,
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
           "compat": {
             "thinkingLevels": [
               "low",
@@ -18092,6 +18235,10 @@
           "reasoning": true,
           "contextWindow": 262144,
           "maxTokens": 235929,
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
           "compat": {
             "thinkingLevels": [
               "low"
@@ -18136,7 +18283,21 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 131072
+          "maxTokens": 131072,
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
         },
         {
           "id": "rekaai/reka-edge",
@@ -18306,7 +18467,11 @@
           ],
           "reasoning": false,
           "contextWindow": 1000000,
-          "maxTokens": 900000
+          "maxTokens": 900000,
+          "cost": {
+            "input": 0,
+            "output": 0
+          }
         },
         {
           "id": "stealth/glyph-cluster",
@@ -18413,6 +18578,14 @@
             "output": 0.25,
             "cacheRead": 0.005,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -18458,6 +18631,14 @@
             "output": 0.58,
             "cacheRead": 0.035,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -18733,6 +18914,17 @@
             "output": 1.2,
             "cacheRead": 0.1,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -18771,7 +18963,20 @@
           ],
           "reasoning": true,
           "contextWindow": 524288,
-          "maxTokens": 131072
+          "maxTokens": 131072,
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low",
+              "medium",
+              "high"
+            ],
+            "defaultThinkingLevel": "off"
+          }
         },
         {
           "id": "upstage/solar-pro-4-contributor",
@@ -19994,7 +20199,12 @@
               "high",
               "max"
             ],
-            "thinkingRequired": true
+            "thinkingRequired": true,
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ]
           },
           "thinkingLevelMap": {
             "high": "high",
@@ -21197,7 +21407,8 @@
               "low",
               "high",
               "max"
-            ]
+            ],
+            "defaultThinkingLevel": "max"
           },
           "thinkingLevelMap": {
             "high": "high",
@@ -22960,6 +23171,14 @@
             "output": 0.58,
             "cacheRead": 0.035,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -23477,6 +23696,7 @@
               "off",
               "low"
             ],
+            "defaultThinkingLevel": "low",
             "thinkingLevelLabels": {
               "low": "on"
             }
@@ -23884,11 +24104,12 @@
           "maxTokens": 131072,
           "compat": {
             "thinkingLevels": [
-              "low",
-              "medium",
-              "high",
-              "max"
-            ]
+              "low"
+            ],
+            "defaultThinkingLevel": "low",
+            "thinkingLevelLabels": {
+              "low": "on"
+            }
           }
         },
         {
@@ -24423,8 +24644,10 @@
           "compat": {
             "thinkingLevels": [
               "off",
-              "medium"
-            ]
+              "medium",
+              "high"
+            ],
+            "defaultThinkingLevel": "high"
           }
         }
       ]
@@ -25708,6 +25931,7 @@
             ]
           },
           "compat": {
+            "defaultThinkingLevel": "medium",
             "supportedReasoningEfforts": [
               "low",
               "medium",
@@ -25719,16 +25943,17 @@
             "supportsTemperature": false,
             "cachesInstructions": false,
             "thinkingLevels": [
-              "low"
-            ],
-            "thinkingLevelLabels": {
-              "low": "on"
-            }
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
           },
           "thinkingLevelMap": {
             "max": "max",
             "minimal": "low",
-            "off": null,
+            "off": "low",
             "xhigh": "xhigh"
           }
         },
@@ -31218,7 +31443,14 @@
             "cacheWrite": 1.5
           },
           "compat": {
-            "codeMode": "preferred"
+            "codeMode": "preferred",
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "defaultThinkingLevel": "high"
           },
           "thinkingLevelMap": {
             "minimal": null
@@ -32294,7 +32526,8 @@
               "off",
               "low",
               "high"
-            ]
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -32820,7 +33053,8 @@
               "high",
               "xhigh",
               "max"
-            ]
+            ],
+            "defaultThinkingLevel": "max"
           }
         },
         {
@@ -33149,7 +33383,8 @@
               "none",
               "high"
             ]
-          }
+          },
+          "status": "disabled"
         },
         {
           "id": "hy3-202608",
@@ -33165,7 +33400,8 @@
             "output": 0.598865,
             "cacheRead": 0.037429,
             "cacheWrite": 0
-          }
+          },
+          "status": "disabled"
         },
         {
           "id": "hy4",
@@ -33539,6 +33775,16 @@
             "output": 5.968602,
             "cacheRead": 0.089529,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
           }
         },
         {
@@ -34306,6 +34552,15 @@
             "output": 3,
             "cacheRead": 0.03,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low"
+            ],
+            "defaultThinkingLevel": "low",
+            "thinkingLevelLabels": {
+              "low": "on"
+            }
           }
         },
         {
@@ -36193,7 +36448,8 @@
               "low",
               "medium",
               "high"
-            ]
+            ],
+            "defaultThinkingLevel": "low"
           }
         },
         {
@@ -36243,7 +36499,8 @@
               "low",
               "high",
               "max"
-            ]
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -37656,6 +37913,16 @@
             "output": 0.3,
             "cacheRead": 0,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low"
+            ],
+            "defaultThinkingLevel": "low",
+            "thinkingLevelLabels": {
+              "low": "on"
+            }
           }
         },
         {
@@ -38038,7 +38305,8 @@
               "low",
               "high",
               "max"
-            ]
+            ],
+            "defaultThinkingLevel": "max"
           }
         },
         {
@@ -40538,6 +40806,15 @@
             "output": 30,
             "cacheRead": 0.3,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -40807,6 +41084,15 @@
             "output": 3.5,
             "cacheRead": 0,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low",
+              "medium",
+              "high"
+            ],
+            "defaultThinkingLevel": "off"
           }
         },
         {
@@ -44092,7 +44378,11 @@
           ],
           "reasoning": true,
           "contextWindow": 262144,
-          "maxTokens": 262144
+          "maxTokens": 262144,
+          "cost": {
+            "input": 0,
+            "output": 0
+          }
         },
         {
           "id": "reflection/beam",
@@ -44122,7 +44412,21 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 131072
+          "maxTokens": 131072,
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "max"
+          }
         },
         {
           "id": "sakana/fugu-max",
@@ -44266,7 +44570,11 @@
             "text"
           ],
           "reasoning": false,
-          "contextWindow": 1000000
+          "contextWindow": 1000000,
+          "cost": {
+            "input": 0,
+            "output": 0
+          }
         },
         {
           "id": "spacexai/grok-4.20-multi-agent",
@@ -44833,6 +45141,14 @@
             "output": 0.25,
             "cacheRead": 0.005,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -44877,6 +45193,14 @@
             "output": 0.58,
             "cacheRead": 0.035,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high"
+            ],
+            "defaultThinkingLevel": "off"
           }
         },
         {
@@ -45045,6 +45369,17 @@
             "output": 1.2,
             "cacheRead": 0.1,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -45089,6 +45424,17 @@
             "output": 0.6,
             "cacheRead": 0.03,
             "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "defaultThinkingLevel": "off"
           }
         },
         {
@@ -45724,7 +46070,8 @@
               "low",
               "high",
               "max"
-            ]
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -46260,7 +46607,8 @@
               "low",
               "high",
               "max"
-            ]
+            ],
+            "defaultThinkingLevel": "high"
           }
         },
         {
@@ -46463,7 +46811,8 @@
               "low",
               "high",
               "max"
-            ]
+            ],
+            "defaultThinkingLevel": "max"
           }
         },
         {
@@ -46572,7 +46921,16 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 262144
+          "maxTokens": 262144,
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
+          }
         },
         {
           "id": "deepseek-v4-flash",
@@ -46763,7 +47121,16 @@
           ],
           "reasoning": true,
           "contextWindow": 1048576,
-          "maxTokens": 262144
+          "maxTokens": 262144,
+          "compat": {
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "max"
+            ],
+            "defaultThinkingLevel": "high"
+          }
         },
         {
           "id": "doubao-seed-evolving",
@@ -52188,11 +52555,7 @@
           ],
           "reasoning": false,
           "contextWindow": 1048576,
-          "maxTokens": 65536,
-          "cost": {
-            "input": 0,
-            "output": 0
-          }
+          "maxTokens": 65536
         },
         {
           "id": "gryphe/mythomax-l2-13b",
@@ -53723,6 +54086,7 @@
               "off",
               "low"
             ],
+            "defaultThinkingLevel": "low",
             "thinkingLevelLabels": {
               "low": "on"
             }
@@ -55871,12 +56235,13 @@
           "compat": {
             "cachesInstructions": false,
             "thinkingLevels": [
-              "off",
-              "low"
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
             ],
-            "thinkingLevelLabels": {
-              "low": "on"
-            }
+            "defaultThinkingLevel": "medium"
           }
         },
         {
@@ -66831,5 +67196,5 @@
   },
   "sourceMinVersion": "2026.7.0",
   "sourceGeneratedAt": 1798679031273,
-  "supplementDigest": "f970e28df894e6f0524d69743b2bddd9d7d3f83b9dfb3aee030b04afaa04acfa"
+  "supplementDigest": "4be71a431f35ff13651f34529b1926b9ae0fbc9d6122dfe01ed8f5f78cb7e6a8"
 }

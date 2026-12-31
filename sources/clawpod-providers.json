@@ -10750,6 +10750,650 @@
       "note": "GPT-6.3 Astra: reasoning.effort low, medium, high, xhigh or max (no none), so a call with no level sends low, like GPT-6.2 Astra. Codex also offers Persistent reasoning, a separate mode (reasoning.experimental.persistent.deadline \"24h\", effort left unset) that OpenClaw 2026.12.10 exposes as the thinking level persistent. Default medium: API reference reasoning.effort default, same as GPT-6.2 Astra."
     },
     {
+      "provider": "chutes",
+      "model": "Qwen/Qwen4-35B-A3B-TEE",
+      "levels": [
+        "off",
+        "low",
+        "high",
+        "xhigh"
+      ],
+      "default": "high",
+      "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "note": "Same weights: Chutes model API gives hugging_face_id Qwen/Qwen4-35B-A3B (NVFP4 quant, TEE hosting). Card: \"By default, Qwen4 operates in thinking mode reasoning_effort=high\"; levels xhigh/high/low/off. Chutes documents no own effort list. Reviewed 2026-12-31."
+    },
+    {
+      "provider": "chutes",
+      "model": "zai-org/GLM-5.4-TEE",
+      "levels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "default": "max",
+      "source": "https://docs.z.ai/api-reference/llm/chat-completion",
+      "note": "Same weights: Chutes model API gives hugging_face_id zai-org/GLM-5.4 (W4A8 quant, TEE hosting). Z.ai: reasoning_effort default max, GLM-5.4 only low/high/max; thinking cannot be disabled (https://docs.z.ai/guides/capabilities/thinking-mode). The GLM-5.4 chat template also falls back to max. Reviewed 2026-12-31."
+    },
+    {
+      "provider": "mistral",
+      "model": "zai-glm-5-4",
+      "levels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "default": "max",
+      "source": "https://docs.z.ai/api-reference/llm/chat-completion",
+      "note": "Mistral hosts Z.ai GLM-5.4 (https://docs.mistral.ai/models/zai-glm-5-4) and links it to its reasoning guide, but that guide lists levels only for zai-glm-5-3 and -5-3-flash, so levels and default come from Z.ai: default max, GLM-5.4 only low/high/max, thinking cannot be disabled. Reviewed 2026-12-31."
+    },
+    {
+      "provider": "venice",
+      "model": "z-ai-glm-5-4",
+      "levels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "default": "max",
+      "source": "https://api.venice.ai/api/v1/models?type=text",
+      "note": "Venice model metadata: reasoningEffortOptions low/high/max, defaultReasoningEffort max. Reviewed 2026-12-31."
+    },
+    {
+      "provider": "venice",
+      "model": "obliteratus-kimi-k3-1-pro",
+      "levels": [
+        "off",
+        "low",
+        "high",
+        "max"
+      ],
+      "default": "high",
+      "source": "https://api.venice.ai/api/v1/models?type=text",
+      "note": "Community modification of Kimi K3.1 Pro. Venice model metadata: reasoningEffortOptions none/low/high/max, defaultReasoningEffort high (kimi-k3-1-pro on Venice is max). Reviewed 2026-12-31."
+    },
+    {
+      "provider": "venice",
+      "model": "qwen-4-35b-a3b",
+      "levels": [
+        "off",
+        "low"
+      ],
+      "default": "low",
+      "labels": {
+        "low": "on"
+      },
+      "source": "https://api.venice.ai/api/v1/models?type=text",
+      "note": "Venice: supportsReasoning true, supportsReasoningEffort false; model page \"Reasoning effort: Not adjustable\" (https://docs.venice.ai/models/qwen-4-35b-a3b.md), so not the low/high/xhigh ladder. Switch: reasoning.enabled false / venice_parameters.disable_thinking (default false) on supported models (https://docs.venice.ai/guides/features/reasoning-models.md). That guide names Qwen 3.5 35B A3B but not this model; off relies on the Qwen card, where thinking is on by default and can be disabled. Reviewed 2026-12-31."
+    },
+    {
+      "provider": "kimi",
+      "model": "k3.2-flash",
+      "levels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "default": "high",
+      "source": "https://www.kimi.com/code/docs/en/kimi-code/models.html",
+      "note": "Kimi Code: k3.2-flash reasoning_effort low/high/max (default high), thinking cannot be disabled (HTTP 400). Differs from the Moonshot platform (five levels, default max). Reviewed 2026-12-31."
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "model": "tencent/hy3",
+      "levels": [
+        "off",
+        "low",
+        "high"
+      ],
+      "default": "off",
+      "source": "https://vercel.com/ai-gateway/models/tencent/hy3",
+      "note": "Vercel model page: reasoning_effort accepts no_think, low, high; \"Tencent Hy3 defaults to no_think\". Its model API lists effort none/low/high. Differs from Tencent TokenHub (default high). Reviewed 2026-12-31."
+    },
+    {
+      "provider": "abliteration",
+      "model": "abliterated-model-large-flash-v2",
+      "levels": [
+        "off",
+        "low",
+        "high",
+        "max"
+      ],
+      "default": "high",
+      "source": "https://docs.abliteration.ai/capabilities/thinking.md",
+      "note": "Abliteration reasoning table: default high; modes Off, low, high, max; `none` turns reasoning off. medium and xhigh map to high, minimal to low."
+    },
+    {
+      "provider": "abliteration",
+      "model": "arlen-1",
+      "levels": [
+        "off",
+        "low",
+        "high",
+        "max"
+      ],
+      "default": "high",
+      "source": "https://docs.abliteration.ai/capabilities/thinking.md",
+      "note": "Abliteration reasoning table: default high; modes Off, low, high, max; `none` turns reasoning off. medium maps to high, xhigh to max, minimal to low."
+    },
+    {
+      "provider": "venice",
+      "model": "nvidia-nemotron-3-5-lightning-30b-a3b",
+      "levels": [
+        "off",
+        "low",
+        "medium",
+        "high"
+      ],
+      "default": "low",
+      "source": "https://api.venice.ai/api/v1/models?type=text",
+      "note": "Venice model API: reasoningEffortOptions none/low/medium/high, defaultReasoningEffort low. The NVIDIA card has on/off only; Venice's own list wins for Venice. Must sit before the * nvidia-nemotron-3-5-lightning* rule."
+    },
+    {
+      "provider": "baseten",
+      "model": "reflection/Beam-1.0",
+      "levels": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default": "max",
+      "source": "https://docs.baseten.co/inference/model-apis/reasoning.md",
+      "note": "Baseten table: Beam supports minimal, low, medium, high, xhigh, max (default); `none` leaves reasoning on, so no off. The HF chat template also has minimal (8) to max (512, default). Reflection's own API refuses minimal."
+    },
+    {
+      "provider": "chutes",
+      "model": "Amazon-FMR/Ergo-TEE",
+      "levels": [
+        "low"
+      ],
+      "default": "low",
+      "labels": {
+        "low": "on"
+      },
+      "source": "https://huggingface.co/Amazon-FMR/Ergo",
+      "note": "Card: 'Fixed reasoning effort: Amazon Ergo always reasons'. Chutes serves the same weights (API root Amazon-FMR/Ergo) in a TEE."
+    },
+    {
+      "provider": "venice",
+      "model": "amazon-ergo-1-0",
+      "levels": [
+        "low"
+      ],
+      "default": "low",
+      "labels": {
+        "low": "on"
+      },
+      "source": "https://huggingface.co/Amazon-FMR/Ergo",
+      "note": "Card: 'Fixed reasoning effort: Amazon Ergo always reasons'. Venice names Amazon-FMR/Ergo as modelSource and lists supportsReasoningEffort false."
+    },
+    {
+      "provider": "ollama-cloud",
+      "model": "ergo",
+      "levels": [
+        "low"
+      ],
+      "default": "low",
+      "labels": {
+        "low": "on"
+      },
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      "note": "AWS card: always reasons at a fixed effort level; low to max are accepted but don't change how much it reasons, none returns 400. Ollama's page links this card, and ollama.com/api/show returns no thinking values for ergo. Replaces the upstream low/medium/high/max list."
+    },
+    {
+      "provider": "ollama-cloud",
+      "model": "nemotron-3.5-super",
+      "levels": [
+        "off",
+        "medium",
+        "high"
+      ],
+      "default": "high",
+      "source": "https://docs.ollama.com/capabilities/thinking.md",
+      "note": "POST https://ollama.com/api/show for nemotron-3.5-super returns thinking.values [false, true, 'medium'], default true. true is full thinking, written as high like the NVIDIA card (off / on (medium) / on). Same model as Nemotron 3.5 Super VL 120B per https://ollama.com/library/nemotron-3.5-super. 'high' is our name for true; Ollama documents that an unsupported name falls back to the model default, which is true."
+    },
+    {
+      "provider": "chutes",
+      "model": "sn120/SN120-I-9B-TEE",
+      "levels": [
+        "off",
+        "low"
+      ],
+      "default": "low",
+      "labels": {
+        "low": "on"
+      },
+      "source": "https://huggingface.co/affine-sn120/Affine-I-9B",
+      "note": "Chutes API root is affine-sn120/Affine-I-9B. Its chat_template.jinja closes thinking only when enable_thinking is false, so omitted = on; no effort levels. Card recommends thinking on."
+    },
+    {
+      "provider": "chutes",
+      "model": "thinkingmachines/Inkling-2-Mini-TEE",
+      "levels": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "default": "high",
+      "source": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "note": "The Inkling 2 template maps minimal 0.1, low 0.2, medium 0.7, high 0.9, xhigh 0.99, max 0.99 and defaults to 0.9 (high); xhigh equals max, so only max is listed. No off: the Inkling 2 Mini card says the minimum effort does not fully disable reasoning, and the Tinker docs say effort 0.0 is not a hard no-reasoning constraint."
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "levels": [
+        "off",
+        "low"
+      ],
+      "default": "low",
+      "labels": {
+        "low": "on"
+      },
+      "source": "https://build.nvidia.com/nvidia/nemotron-3.5-bolt-e4b",
+      "note": "NVIDIA API schema on the model page: chat_template_kwargs.enable_thinking boolean, default true. The HF card also says thinking enabled is the default; the raw HF chat template defaults to false, so self-hosted copies can differ. No effort levels."
+    },
+    {
+      "provider": "deepinfra",
+      "model": "salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+      "levels": [
+        "off",
+        "low"
+      ],
+      "default": "off",
+      "labels": {
+        "low": "on"
+      },
+      "source": "https://deepinfra.com/salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+      "note": "DeepInfra page: 'Reasoning is off by default'; set reasoning_effort to turn it on, 'none' turns it off. The model has only an enable_thinking switch (template default false)."
+    },
+    {
+      "provider": "kilocode",
+      "model": "nex-agi/nex-ic",
+      "levels": [
+        "off",
+        "low"
+      ],
+      "default": "low",
+      "labels": {
+        "low": "on"
+      },
+      "source": "https://huggingface.co/nex-agi/Nex-IC",
+      "note": "Card: 'Nex-IC uses thinking mode by default'. Kilo API lists only a toggle (opencode.reasoning_options), so this route is on/off. The card's own reasoning_effort is low/high/max, default high; use that if the route starts to list efforts."
+    },
+    {
+      "provider": "openrouter",
+      "model": "nex-agi/nex-ic",
+      "levels": [
+        "off",
+        "low"
+      ],
+      "default": "low",
+      "labels": {
+        "low": "on"
+      },
+      "source": "https://huggingface.co/nex-agi/Nex-IC",
+      "note": "Card: 'Nex-IC uses thinking mode by default'. OpenRouter API lists reasoning mandatory false and no supported_efforts, so this route is on/off. The card's own reasoning_effort is low/high/max, default high; use that if the route starts to list efforts."
+    },
+    {
+      "provider": "kilocode",
+      "model": "upstage/solar-mini-4-5-free",
+      "levels": [
+        "off",
+        "low",
+        "medium",
+        "high"
+      ],
+      "default": "off",
+      "source": "https://console.upstage.ai/docs/capabilities/generate/reasoning",
+      "note": "Upstage: solar-mini-4-5 omitted = reasoning off; none/minimal off; low to max on. The Kilo model API lists only none, low, medium, high for this free route (opencode.reasoning_options), so xhigh/max are left out."
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "model": "interfaze/interfaze-beta",
+      "levels": [
+        "off",
+        "low",
+        "medium",
+        "high"
+      ],
+      "default": "off",
+      "source": "https://interfaze.ai/docs/api/chat-completion",
+      "note": "Interfaze Chat Completion API: reasoning_effort low, medium, high; default off. https://interfaze.ai/docs/reasoning: 'Reasoning is turned off by default'. The Vercel API lists the same low/medium/high; off means sending no effort. Interfaze's current docs name interfaze-1 and interfaze-1.1-lite, not interfaze-beta; the reasoning section is not split by model."
+    },
+    {
+      "provider": "stencil",
+      "model": "google/gemini-4-helium",
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "default": "high",
+      "source": "https://stencil.so/models",
+      "note": "Stencil's model page data (its script asset models-5iJAXz1w.js) lists Gemini 4 Helium efforts low, medium, high, xhigh; no minimal, which matches the upstream row (minimal null). Stencil states no default: high is Google's default for the same model ('gemini-helium: On (high)', https://ai.google.dev/gemini-api/docs/thinking). Google also takes minimal, but Stencil does not list it. gemini-4-helium is the older id of gemini-helium (OpenClaw provider-model-id-normalize.ts). Reviewed 2026-12-31."
+    },
+    {
+      "provider": "tencent-tokenhub",
+      "model": "hy3",
+      "levels": [
+        "off",
+        "low",
+        "high"
+      ],
+      "default": "high",
+      "source": "https://cloud.tencent.com/document/product/1823/131208",
+      "note": "Tencent TokenHub: hy3 thinking enabled by default; reasoning_effort default high, supports low/high/no_think (no_think -> off). The open weights differ: the Hugging Face card and template default to no_think. Kilo and Novita state no default, so Tencent's API default is used. Reviewed 2026-12-31."
+    },
+    {
+      "provider": "kilocode",
+      "model": "tencent/hy3",
+      "levels": [
+        "off",
+        "low",
+        "high"
+      ],
+      "default": "high",
+      "source": "https://cloud.tencent.com/document/product/1823/131208",
+      "note": "Tencent TokenHub: hy3 thinking enabled by default; reasoning_effort default high, supports low/high/no_think (no_think -> off). The open weights differ: the Hugging Face card and template default to no_think. Kilo and Novita state no default, so Tencent's API default is used. Reviewed 2026-12-31."
+    },
+    {
+      "provider": "novita",
+      "model": "tencent/hy3",
+      "levels": [
+        "off",
+        "low",
+        "high"
+      ],
+      "default": "high",
+      "source": "https://cloud.tencent.com/document/product/1823/131208",
+      "note": "Tencent TokenHub: hy3 thinking enabled by default; reasoning_effort default high, supports low/high/no_think (no_think -> off). The open weights differ: the Hugging Face card and template default to no_think. Kilo and Novita state no default, so Tencent's API default is used. Reviewed 2026-12-31."
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-6.2-cyber*",
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default": "medium",
+      "map": {
+        "off": "low"
+      },
+      "source": "https://github.com/openclaw/openclaw/pull/230555",
+      "note": "Same levels and default as the * rule. A call that passes no level sends low, like GPT-6.2 Sol. OpenAI's model page states only 'Reasoning token support', no levels. OpenClaw's live API test: low, xhigh and max accepted, none and minimal return 400; its profile lists low to max, default medium (also the API reference default). medium and high were not in the stated test. Reviewed 2026-12-31."
+    },
+    {
+      "provider": "*",
+      "model": "glm-5-4-261123",
+      "levels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "default": "max",
+      "source": "https://www.volcengine.com/docs/82379/1449737",
+      "note": "Ark table: default max; none/minimal/low -> low, medium/high -> high, xhigh/max -> max; thinking always on, disabling not supported. Reviewed 2026-12-31."
+    },
+    {
+      "provider": "*",
+      "model": "minimax-m4-highspeed",
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default": "max",
+      "source": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+      "note": "MiniMax Compare Models, MiniMax-M4-Highspeed row: adaptive only, default on; effort low/medium/high/xhigh/max, default max. Tencent TokenHub: thinking cannot be disabled (https://cloud.tencent.com/document/product/1823/132246). Reviewed 2026-12-31."
+    },
+    {
+      "provider": "*",
+      "model": "doubao-seed-2-2-turbo*",
+      "levels": [
+        "off",
+        "low",
+        "high",
+        "max"
+      ],
+      "default": "high",
+      "source": "https://www.volcengine.com/docs/82379/1449737",
+      "note": "Ark table (doubao-seed-2-2-turbo-261215): default high; none/minimal -> off, medium -> high, xhigh -> max. Prefix also covers the Coding Plan id doubao-seed-2.2-turbo; the plan docs give no separate effort table. Reviewed 2026-12-31."
+    },
+    {
+      "provider": "*",
+      "model": "coze-2-2-turbo*",
+      "levels": [
+        "off",
+        "low",
+        "high",
+        "max"
+      ],
+      "default": "high",
+      "source": "https://www.volcengine.com/docs/82379/1449737",
+      "note": "Ark table (coze-2-2-turbo-261215): default high; none/minimal -> off, medium -> high, xhigh -> max. Prefix also covers the Coding Plan id coze-2.2-turbo; the plan docs give no separate effort table. Reviewed 2026-12-31."
+    },
+    {
+      "provider": "*",
+      "model": "fireworks/models/glm-5p4*",
+      "levels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "default": "max",
+      "source": "https://docs.z.ai/guides/capabilities/thinking",
+      "note": "Fireworks-hosted GLM-5.4. Z.ai: thinking cannot be disabled; reasoning_effort low, high, max (default). The HF chat template also falls back to max. Fireworks documents no level list for this model (https://docs.fireworks.ai/api-reference/post-chatcompletions.md), so the vendor contract is applied."
+    },
+    {
+      "provider": "*",
+      "model": "fireworks/models/hy4*",
+      "levels": [
+        "off",
+        "high"
+      ],
+      "default": "high",
+      "source": "https://huggingface.co/tencent/Hy4.1-flash",
+      "note": "Fireworks-hosted Hy4 Flash and Hy4.1 Flash. Both cards: reasoning_effort 'high' (default, thinking enabled) and 'no_think' (direct responses); both repos ship the same chat template, which rejects other values. Fireworks documents no level list for this model (https://docs.fireworks.ai/api-reference/post-chatcompletions.md), so the vendor contract is applied."
+    },
+    {
+      "provider": "*",
+      "model": "fireworks/models/inkling-2-*",
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "default": "high",
+      "source": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "note": "Fireworks-hosted Inkling 2 Mini and Small; both repos ship the same chat template. The Inkling 2 template maps minimal 0.1, low 0.2, medium 0.7, high 0.9, xhigh 0.99, max 0.99 and defaults to 0.9 (high); xhigh equals max, so only max is listed. No off: the Inkling 2 Mini card says the minimum effort does not fully disable reasoning, and the Tinker docs say effort 0.0 is not a hard no-reasoning constraint. Fireworks' effort enum has no minimal, so it is left out. Fireworks documents no level list for this model (https://docs.fireworks.ai/api-reference/post-chatcompletions.md), so the vendor contract is applied."
+    },
+    {
+      "provider": "*",
+      "model": "fireworks/models/ultramarine-1p5-flash",
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "default": "high",
+      "source": "https://huggingface.co/paperinstruments/Ultramarine-1.5-Flash-LoRA",
+      "note": "LoRA adapter on Inkling 2 Small with no chat template of its own, so the base template applies. The card reports gains 'across all reasoning effort levels' but does not list them; levels and default come from the base template. The Inkling 2 template maps minimal 0.1, low 0.2, medium 0.7, high 0.9, xhigh 0.99, max 0.99 and defaults to 0.9 (high); xhigh equals max, so only max is listed. No off: the Inkling 2 Mini card says the minimum effort does not fully disable reasoning, and the Tinker docs say effort 0.0 is not a hard no-reasoning constraint. Fireworks' effort enum has no minimal, so it is left out. Fireworks documents no level list for this model (https://docs.fireworks.ai/api-reference/post-chatcompletions.md), so the vendor contract is applied."
+    },
+    {
+      "provider": "*",
+      "model": "fireworks/models/minimax-m4",
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default": "max",
+      "source": "https://platform.minimax.io/docs/api-reference/text-openai-api",
+      "note": "Fireworks-hosted MiniMax-M4. MiniMax: effort low, medium, high, xhigh, max, default max; thinking cannot be disabled. Fireworks documents no level list for this model (https://docs.fireworks.ai/api-reference/post-chatcompletions.md), so the vendor contract is applied."
+    },
+    {
+      "provider": "*",
+      "model": "fireworks/models/nemotron-3-ultra*",
+      "levels": [
+        "off",
+        "medium",
+        "high"
+      ],
+      "default": "high",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+      "note": "Card: 'Reasoning ON (default)', enable_thinking False = off, medium_effort True = medium, full = high. Fireworks does not document how medium is passed to the template. Fireworks documents no level list for this model (https://docs.fireworks.ai/api-reference/post-chatcompletions.md), so the vendor contract is applied."
+    },
+    {
+      "provider": "*",
+      "model": "fireworks/models/nemotron-3p5-super-vl*",
+      "levels": [
+        "off",
+        "medium",
+        "high"
+      ],
+      "default": "high",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+      "note": "Card: enable_thinking False = off, medium_effort True = medium, full = high; the template defaults to thinking on. Fireworks does not document how medium is passed to the template. Fireworks documents no level list for this model (https://docs.fireworks.ai/api-reference/post-chatcompletions.md), so the vendor contract is applied."
+    },
+    {
+      "provider": "*",
+      "model": "fireworks/models/nemotron-lightning-3p5*",
+      "levels": [
+        "off",
+        "low"
+      ],
+      "default": "low",
+      "labels": {
+        "low": "on"
+      },
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4",
+      "note": "Card: thinking enabled (the default) and thinking disabled via enable_thinking; no effort levels. Fireworks documents no level list for this model (https://docs.fireworks.ai/api-reference/post-chatcompletions.md), so the vendor contract is applied."
+    },
+    {
+      "provider": "*",
+      "model": "fireworks/models/qwen4-max",
+      "levels": [
+        "off",
+        "low",
+        "high",
+        "xhigh"
+      ],
+      "default": "high",
+      "source": "https://docs.qwencloud.com/api-reference/chat/openai-chat",
+      "note": "Fireworks-hosted Qwen4 Max. Qwen Cloud: default high; minimal/low -> low, medium/high -> high, xhigh/max -> xhigh, none disables thinking. Fireworks documents no level list for this model (https://docs.fireworks.ai/api-reference/post-chatcompletions.md), so the vendor contract is applied."
+    },
+    {
+      "provider": "*",
+      "model": "beam-contributor",
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default": "max",
+      "source": "https://developers.reflection.ai/reasoning",
+      "note": "Beam 1.0 always reasons; low to max, example default_effort max (can vary by org). Vercel describes this id as Reflection's Beam model under contributor terms, and the Vercel and Kilo APIs list the same five efforts. Reflection's reasoning page does not name the contributor id."
+    },
+    {
+      "provider": "*",
+      "model": "inkling-small",
+      "levels": [
+        "off",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "default": "high",
+      "source": "https://huggingface.co/thinkingmachines/Inkling-Small",
+      "note": "Chat template: none 0.0, minimal 0.1, low 0.2, medium 0.7, high 0.9, max 0.99, default 0.9 (high). off is listed because the Vercel and Kilo APIs state a toggle and none; Tinker docs call 0.0 'not a hard no-reasoning constraint'. Vercel and Kilo also list xhigh, which is 0.99 (= max) in the Tinker docs. Also matches openrouter inkling-small:batch, which already has these values."
+    },
+    {
+      "provider": "*",
+      "model": "nvidia-nemotron-3-5-lightning*",
+      "levels": [
+        "off",
+        "low"
+      ],
+      "default": "low",
+      "labels": {
+        "low": "on"
+      },
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "note": "Same model as nemotron-3-5-lightning (deepinfra id). Card: thinking enabled (the default), and thinking disabled; no effort levels."
+    },
+    {
+      "provider": "*",
+      "model": "subq-savant-1-4",
+      "levels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "default": "high",
+      "source": "https://docs.subq.ai/markdown/using-the-api/models.md",
+      "note": "SubQ: reasoning on at high effort by default; low, high or max; cannot be turned off (none returns 400). The Vercel and Kilo APIs list the same three."
+    },
+    {
+      "provider": "*",
+      "model": "solar-pro-4",
+      "levels": [
+        "off",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default": "off",
+      "source": "https://console.upstage.ai/docs/capabilities/generate/reasoning",
+      "note": "Upstage: omitted = off; none/minimal turn reasoning off; low to max turn it on. Same ladder as the solar-pro4* rule; minimal is not listed because it equals off."
+    },
+    {
+      "provider": "*",
+      "model": "gemini-4-neon-fast",
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "default": "high",
+      "source": "https://ai.google.dev/gemini-api/docs/thinking",
+      "note": "Gateway id for Gemini 4 Neon on the fast tier: Vercel's model API lists the same $6/$30/$0.30 as pricing.fast of google/gemini-4-neon, same description, served by Vertex. Google thinking table: gemini-4-neon 'On (high)', levels low, medium, high, xhigh; minimal is not supported. Vercel (https://ai-gateway.vercel.sh/v1/models) and Kilo (https://api.kilo.ai/api/openrouter/models) both list effort low, medium, high, xhigh for the -fast id. Reviewed 2026-12-31."
+    },
+    {
+      "provider": "*",
+      "model": "gpt-6-2-cyber*",
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default": "medium",
+      "source": "https://github.com/openclaw/openclaw/pull/230555",
+      "note": "OpenAI's model page states only 'Reasoning token support', no levels. OpenClaw's live API test: low, xhigh and max accepted, none and minimal return 400; its profile lists low to max, default medium (also the API reference default). medium and high were not in the stated test. Reviewed 2026-12-31."
+    },
+    {
       "provider": "*",
       "model": "claude-opus-5-5*",
       "levels": [
@@ -17016,6 +17660,228 @@
       },
       "source": "https://developers.openai.com/api/docs/guides/prompt-caching",
       "note": "Same GPT-6.3 family under Venice ids without the dot (openai-gpt-63-*)."
+    },
+    {
+      "provider": "kilocode",
+      "model": "reflection/beam-contributor",
+      "set": {
+        "cost": {
+          "input": 0,
+          "output": 0
+        }
+      },
+      "source": "https://api.kilo.ai/api/openrouter/models",
+      "note": "Reviewed 2026-12-31: Kilo model API lists isFree:true with prompt/completion 0. Free under contributor terms: Reflection may use prompts and outputs. Recheck if Kilo starts charging."
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "model": "reflection/beam-contributor",
+      "set": {
+        "cost": {
+          "input": 0,
+          "output": 0
+        }
+      },
+      "source": "https://vercel.com/ai-gateway/models/reflection/beam-contributor",
+      "note": "Reviewed 2026-12-31: Vercel model page shows Price Free: 'Beam 1.0 Contributor currently has no usage charge on Vercel AI Gateway'. Model API pricing input/output is 0. No end date stated; recheck."
+    },
+    {
+      "provider": "kilocode",
+      "model": "recursive/flint-v1.1",
+      "set": {
+        "cost": null
+      },
+      "source": "https://api.kilo.ai/api/openrouter/models",
+      "note": "Reviewed 2026-12-31: no official per-token price. Kilo API lists pricing 0 but isFree:false for this slug; the officially free one is recursive/flint-v1.1:free. Same case as recursive/flint-v1.0."
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "model": "recursive/flint-v1.1",
+      "set": {
+        "cost": {
+          "input": 0,
+          "output": 0
+        }
+      },
+      "source": "https://vercel.com/ai-gateway/models/recursive/flint-v1.1",
+      "note": "Reviewed 2026-12-31: Vercel model page shows Price Free: 'Flint v1.1 currently has no usage charge on Vercel AI Gateway'. Model API pricing input/output is 0. No end date stated; recheck."
+    },
+    {
+      "provider": "kilocode",
+      "model": "upstage/solar-mini-4-5-free",
+      "set": {
+        "cost": {
+          "input": 0,
+          "output": 0
+        }
+      },
+      "source": "https://api.kilo.ai/api/openrouter/models",
+      "note": "Reviewed 2026-12-31: Kilo model API lists isFree:true with prompt/completion 0. Recheck if Kilo starts charging."
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "set": {
+        "cost": null
+      },
+      "source": "https://forums.developer.nvidia.com/t/nvidia-nim-faq/300317",
+      "note": "Reviewed 2026-12-31: no official per-token price (free trial / credits). build.nvidia.com hosted endpoints are free for prototyping to NVIDIA Developer Program members. integrate.api.nvidia.com/v1/models lists the model with no pricing."
+    },
+    {
+      "provider": "kilocode",
+      "model": "~recursive/flint-latest:free",
+      "set": {
+        "cost": {
+          "input": 0,
+          "output": 0
+        }
+      },
+      "source": "https://api.kilo.ai/api/openrouter/models",
+      "note": "Reviewed 2026-12-31: Kilo model API lists isFree:true with prompt/completion 0. Alias; alias_target is recursive/flint-v1.1:free. Recheck if Kilo starts charging."
+    },
+    {
+      "provider": "kilocode",
+      "model": "prime-intellect/intellect-4:free",
+      "set": {
+        "cost": {
+          "input": 0,
+          "output": 0
+        }
+      },
+      "source": "https://api.kilo.ai/api/openrouter/models",
+      "note": "Reviewed 2026-12-31: Kilo model API lists isFree:true with prompt/completion 0. Recheck if Kilo starts charging."
+    },
+    {
+      "provider": "kilocode",
+      "model": "recursive/flint-v1.1:free",
+      "set": {
+        "cost": {
+          "input": 0,
+          "output": 0
+        }
+      },
+      "source": "https://api.kilo.ai/api/openrouter/models",
+      "note": "Reviewed 2026-12-31: Kilo model API lists isFree:true with prompt/completion 0. Recheck if Kilo starts charging."
+    },
+    {
+      "provider": "kilocode",
+      "model": "scaledown/toolcall:free",
+      "set": {
+        "cost": {
+          "input": 0,
+          "output": 0
+        }
+      },
+      "source": "https://api.kilo.ai/api/openrouter/models",
+      "note": "Reviewed 2026-12-31: Kilo model API lists isFree:true with prompt/completion 0. Recheck if Kilo starts charging."
+    },
+    {
+      "provider": "kilocode",
+      "model": "scaledown/toolcall",
+      "set": {
+        "cost": null
+      },
+      "source": "https://api.kilo.ai/api/openrouter/models",
+      "note": "Reviewed 2026-12-31: no official per-token price on Kilo. Kilo API lists pricing 0 but isFree:false; the officially free one is scaledown/toolcall:free. ScaleDown's own API charges $0.05 per 1M input and $0 output (https://docs.scaledown.ai/api-reference/toolcall-overview), but Kilo does not state that price."
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "model": "scaledown/toolcall",
+      "set": {
+        "cost": {
+          "input": 0,
+          "output": 0
+        }
+      },
+      "source": "https://vercel.com/ai-gateway/models/scaledown/toolcall",
+      "note": "Reviewed 2026-12-31: Vercel model page shows Price Free: 'Toolcall currently has no usage charge on Vercel AI Gateway'. Model API pricing input/output is 0. ScaleDown's own API charges $0.05 per 1M input, so this may be a launch promo. No end date stated; recheck."
+    },
+    {
+      "provider": "cohere",
+      "model": "north-mini-code-1.0",
+      "set": {
+        "cost": {
+          "input": 0,
+          "output": 0
+        }
+      },
+      "source": "https://cohere.com/pricing",
+      "note": "Reviewed 2026-12-31: Cohere pricing page lists North Mini Code as 'Free' (API key $0, model download $0). Cohere docs offer it on the API 'for evaluation'; keys are rate-limited (https://docs.cohere.com/docs/rate-limits)."
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "set": {
+        "cost": null
+      },
+      "source": "https://forums.developer.nvidia.com/t/nvidia-nim-faq/300317",
+      "note": "Reviewed 2026-12-31: no official per-token price (free trial / credits). build.nvidia.com hosted endpoints are free for prototyping to NVIDIA Developer Program members. integrate.api.nvidia.com/v1/models lists the model with no pricing."
+    },
+    {
+      "provider": "nvidia",
+      "model": "qwen/qwen4-35b-a3b",
+      "set": {
+        "cost": null
+      },
+      "source": "https://forums.developer.nvidia.com/t/nvidia-nim-faq/300317",
+      "note": "Reviewed 2026-12-31: no official per-token price (free trial / credits). build.nvidia.com hosted endpoints are free for prototyping to NVIDIA Developer Program members. integrate.api.nvidia.com/v1/models lists the model with no pricing."
+    },
+    {
+      "provider": "nvidia",
+      "model": "thinkingmachines/inkling-2-mini",
+      "set": {
+        "cost": null
+      },
+      "source": "https://forums.developer.nvidia.com/t/nvidia-nim-faq/300317",
+      "note": "Reviewed 2026-12-31: no official per-token price (free trial / credits). build.nvidia.com hosted endpoints are free for prototyping to NVIDIA Developer Program members. integrate.api.nvidia.com/v1/models lists the model with no pricing."
+    },
+    {
+      "provider": "nvidia",
+      "model": "thinkingmachines/inkling-2-small",
+      "set": {
+        "cost": null
+      },
+      "source": "https://forums.developer.nvidia.com/t/nvidia-nim-faq/300317",
+      "note": "Reviewed 2026-12-31: no official per-token price (free trial / credits). build.nvidia.com hosted endpoints are free for prototyping to NVIDIA Developer Program members. integrate.api.nvidia.com/v1/models lists the model with no pricing."
+    },
+    {
+      "provider": "openrouter",
+      "model": "google/lyria-4",
+      "set": {
+        "cost": null
+      },
+      "source": "https://openrouter.ai/api/v1/models",
+      "note": "Reviewed 2026-12-31: not free. OpenRouter charges $0.10 per request (pricing.request 0.1, 'Full-length songs are priced at $0.10 per song') and lists 0 per token. A per-song price has no cost field, and 0 would show as free."
+    },
+    {
+      "provider": "kilocode",
+      "model": "openai/gpt-oss-safeguard-20b",
+      "set": {
+        "cost": {
+          "input": 0.07,
+          "output": 0.2
+        }
+      },
+      "source": "https://api.kilo.ai/api/openrouter/models/openai/gpt-oss-safeguard-20b/endpoints",
+      "note": "Reviewed 2026-12-31: Kilo's model API mixes two routes (cacheRead 0.09 above input 0.07). Its endpoints API lists Bedrock 0.07/0.20 with no cache price and Groq 0.17/0.36 with cacheRead 0.09; the listed input and output are the Bedrock route's."
+    },
+    {
+      "provider": "tencent-tokenplan",
+      "model": "hy3",
+      "set": {
+        "status": "disabled"
+      },
+      "source": "https://cloud.tencent.com/document/product/1823/130060",
+      "note": "Reviewed 2026-12-31: the Token Plan model table marks Hy3 (hy3, hy3-preview, hy3-202608) as going offline on 2026-12-30."
+    },
+    {
+      "provider": "tencent-tokenplan",
+      "model": "hy3-202608",
+      "set": {
+        "status": "disabled"
+      },
+      "source": "https://cloud.tencent.com/document/product/1823/130060",
+      "note": "Reviewed 2026-12-31: the Token Plan model table marks Hy3 (hy3, hy3-preview, hy3-202608) as going offline on 2026-12-30."
     }
   ],
   "knownGaps": [
@@ -17339,6 +18205,145 @@
       "model": "anthropic.claude-haiku-5-5",
       "check": "cost",
       "reason": "Reviewed 2026-11-24: the bedrock-mantle Haiku 5.5 id is offered in us-gov-west-1 only (https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-haiku-5-5.html); AWS does not publish a GovCloud price for it."
+    },
+    {
+      "provider": "longcat",
+      "model": "LongCat-2.6-Flash-Preview",
+      "check": "thinking",
+      "reason": "Reviewed 2026-12-31: LongCat API docs give thinking enabled/disabled only (budget fixed), but state no default for this model; the docs say \"enabled by default\" for LongCat-2.5 only, and no 2.6 weights or chat template are published on Hugging Face.",
+      "source": "https://longcat.chat/platform/docs/api/model-params"
+    },
+    {
+      "provider": "longcat",
+      "model": "LongCat-2.6-Flash-Preview",
+      "check": "cost",
+      "reason": "Reviewed 2026-12-31: LongCat pay-as-you-go page says it \"currently supports LongCat-2.5\" and lists no price for this preview; no page calls it free.",
+      "source": "https://longcat.chat/platform/docs/api-pay-as-you-go"
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/ultramarine-1-flash",
+      "check": "thinking",
+      "reason": "Reviewed 2026-12-31: Ultramarine 1 Flash is a fine-tune of GLM-5.3-Flash. The public card and the technical report (https://www.paperinstruments.com/blog/ultramarine) list no effort levels or default (only a 'max reasoning' result), the chat template is gated, and Fireworks documents none.",
+      "source": "https://huggingface.co/paperinstruments/Ultramarine-1-Flash"
+    },
+    {
+      "provider": "fireworks",
+      "model": "accounts/fireworks/models/ultramarine-1-flash-us",
+      "check": "thinking",
+      "reason": "Reviewed 2026-12-31: Ultramarine 1 Flash is a fine-tune of GLM-5.3-Flash. The public card and the technical report (https://www.paperinstruments.com/blog/ultramarine) list no effort levels or default (only a 'max reasoning' result), the chat template is gated, and Fireworks documents none. US endpoint of the same model.",
+      "source": "https://huggingface.co/paperinstruments/Ultramarine-1-Flash"
+    },
+    {
+      "provider": "venice",
+      "model": "abliteration-abliterated-model-large-flash-v2",
+      "check": "thinking",
+      "reason": "Reviewed 2026-12-31: Venice's model page says reasoning effort is 'Not adjustable' and the API has supportsReasoningEffort false; Venice does not say whether reasoning can be turned off for it. Abliteration's own API has off/low/high/max, but Venice does not expose it.",
+      "source": "https://docs.venice.ai/models/abliterated-large-flash-v2.md"
+    },
+    {
+      "provider": "venice",
+      "model": "arlen-1",
+      "check": "thinking",
+      "reason": "Reviewed 2026-12-31: Venice's model page says reasoning effort is 'Not adjustable' and the API has supportsReasoningEffort false; Venice does not say whether reasoning can be turned off for it. Abliteration's own API has off/low/high/max, but Venice does not expose it.",
+      "source": "https://docs.venice.ai/models/arlen.md"
+    },
+    {
+      "provider": "kilocode",
+      "model": "quiverai/arrow-2.5",
+      "check": "thinking",
+      "reason": "Reviewed 2026-12-31: QuiverAI's API spec has reasoning_effort low, medium, high, xhigh, but the default is not published ('When omitted, Arrow uses its default'). The Vercel and Kilo APIs list the same four levels and no default.",
+      "source": "https://api.quiver.ai/v1/openapi.json"
+    },
+    {
+      "provider": "kilocode",
+      "model": "quiverai/arrow-2.5-telos",
+      "check": "thinking",
+      "reason": "Reviewed 2026-12-31: QuiverAI's API spec has reasoning_effort low, medium, high, xhigh, but the default is not published ('When omitted, Arrow uses its default'). The Vercel and Kilo APIs list the same four levels and no default.",
+      "source": "https://api.quiver.ai/v1/openapi.json"
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "model": "quiverai/arrow-2.5",
+      "check": "thinking",
+      "reason": "Reviewed 2026-12-31: QuiverAI's API spec has reasoning_effort low, medium, high, xhigh, but the default is not published ('When omitted, Arrow uses its default'). The Vercel and Kilo APIs list the same four levels and no default.",
+      "source": "https://api.quiver.ai/v1/openapi.json"
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "model": "quiverai/arrow-2.5-telos",
+      "check": "thinking",
+      "reason": "Reviewed 2026-12-31: QuiverAI's API spec has reasoning_effort low, medium, high, xhigh, but the default is not published ('When omitted, Arrow uses its default'). The Vercel and Kilo APIs list the same four levels and no default.",
+      "source": "https://api.quiver.ai/v1/openapi.json"
+    },
+    {
+      "provider": "kilocode",
+      "model": "recursive/flint-v1.1",
+      "check": "thinking",
+      "reason": "Reviewed 2026-12-31: Sources disagree and none gives a default. Recursive: Flint 1.1 decides per turn whether to reason and has no supported reasoning toggle or budget. The Vercel and Kilo APIs list efforts low, medium, high.",
+      "source": "https://docs.recursive.com/guides/generation-settings.md"
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "model": "recursive/flint-v1.1",
+      "check": "thinking",
+      "reason": "Reviewed 2026-12-31: Sources disagree and none gives a default. Recursive: Flint 1.1 decides per turn whether to reason and has no supported reasoning toggle or budget. The Vercel and Kilo APIs list efforts low, medium, high.",
+      "source": "https://docs.recursive.com/guides/generation-settings.md"
+    },
+    {
+      "provider": "requesty",
+      "model": "requesty-free",
+      "check": "thinking",
+      "reason": "Reviewed 2026-12-31: router alias: the routed model varies, so there is no fixed thinking ladder. Not listed in Requesty's public model API (https://router.requesty.ai/v1/models)."
+    },
+    {
+      "provider": "together",
+      "model": "elorian-labs/glimpse-1.0",
+      "check": "thinking",
+      "reason": "Reviewed 2026-12-31: Together lists the model but documents no reasoning control for it. Elorian documents presets only for its own platform (high default, xhigh, max; low/minimal/none = low tier), where they select agent and code workflows, so they do not describe Together's endpoint.",
+      "source": "https://docs.together.ai/docs/serverless/models.md"
+    },
+    {
+      "provider": "cohere",
+      "model": "command-a-plus-05-2026",
+      "check": "zero-price",
+      "reason": "Reviewed 2026-12-31: Officially free with an API key: Cohere's pricing list shows Command A+ as 'Free' (API key $0, model download $0). Usage is capped at 1,000 calls a month and production limits need sales. A second card in the same page's data still carries $2.50/$10.00.",
+      "source": "https://cohere.com/pricing"
+    },
+    {
+      "provider": "stencil",
+      "model": "meta/muse-glimmer-1.5",
+      "check": "zero-price",
+      "reason": "Reviewed 2026-12-31: Officially free: Stencil's model page lists Muse Glimmer 1.5 with access Free and price Free ('Included with Core. One is free.').",
+      "source": "https://stencil.so/models"
+    },
+    {
+      "provider": "kilocode",
+      "model": "scaledown/toolcall",
+      "check": "model-data",
+      "reason": "Reviewed 2026-12-31: No maximum output published: the Kilo model API reports 0 and ScaleDown's docs give only the 1M context (https://docs.scaledown.ai/api-reference/toolcall-overview). The model returns one tool call, never text, and rejects stream.",
+      "source": "https://api.kilo.ai/api/openrouter/models"
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "model": "scaledown/toolcall",
+      "check": "model-data",
+      "reason": "Reviewed 2026-12-31: No maximum output published: the Vercel model API reports 0 and ScaleDown's docs give only the 1M context (https://docs.scaledown.ai/api-reference/toolcall-overview). The model returns one tool call, never text, and rejects stream.",
+      "source": "https://vercel.com/ai-gateway/models/scaledown/toolcall"
+    },
+    {
+      "provider": "stepfun",
+      "model": "stepaudio-3-chat",
+      "check": "model-data",
+      "reason": "Reviewed 2026-12-31: StepFun publishes no context window or maximum output for StepAudio 3 Chat (audio models page, pricing, Chat Completions reference and release notice checked). It does work in Chat Completions with text or audio input and text output, so the row stays.",
+      "source": "https://platform.stepfun.ai/docs/en/guides/models/audio"
+    },
+    {
+      "provider": "stepfun-plan",
+      "model": "stepaudio-3-chat",
+      "check": "model-data",
+      "reason": "Reviewed 2026-12-31: StepFun publishes no context window or maximum output for StepAudio 3 Chat (audio models page, pricing, Chat Completions reference and release notice checked). It does work in Chat Completions with text or audio input and text output, so the row stays.",
+      "source": "https://platform.stepfun.ai/docs/en/guides/models/audio"
     }
   ],
   "nonChatModels": [

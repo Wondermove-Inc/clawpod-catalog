@@ -1314,3 +1314,25 @@ RND 에이전트(`openai-codex/gpt-6.3-astra`, ChatGPT 구독)가 호출마다 �
 - `volcengine`·`volcengine-plan`·`tencent-tokenhub`는 제조사 값을 따랐고, 각 호스트 문서는 확인하지 않았다.
 - `kimi/k3.2-flash`(Kimi Code)는 단계가 비어 있고 이번에 다루지 않았다(audit open).
 - audit open 95→99. 규칙 없이 같은 원본으로 만든 대조본도 99라, 늘어난 4개는 이틀 밀린 상류 행이다.
+
+# 2026-12-31 이슈 Catalog gaps 99건 처리
+
+이슈 #49의 open 99건(Effort 73, 가격 18, 가격 0 3, 한도 4, 캐시 가격 1)을 공식 문서로 확인했다. audit open 99 → 0. 규칙마다 `source`와 `note`가 있다.
+
+| 구분 | 수 | 내용 |
+| --- | ---: | --- |
+| `thinking` 규칙 | 49 | 표기만 다른 같은 모델(GLM-5.4 TEE·Mistral·Venice·Volcengine, Fireworks `5p4`식 ID 11행, Gemini 4 Neon Fast 등)과 새 모델(Ergo, Seed 2.2 Turbo, Coze 2.2 Turbo, MiniMax M4 Highspeed, SubQ Savant 1.4, Kimi Code K3.2 Flash 등) |
+| `overrides` 가격 | 19 | 공식 무료 0/0 10행, 토큰 가격 없음 `null` 8행(NVIDIA 체험 5, Kilo 유료 slug인데 가격 미공개 2, 곡당 과금 `openrouter/google/lyria-4`), `kilocode/openai/gpt-oss-safeguard-20b` 0.07/0.20 |
+| `overrides` 상태 | 2 | `tencent-tokenplan` `hy3`·`hy3-202608` disabled(https://cloud.tencent.com/document/product/1823/130060 "Hy3（将于2026年12月30日下线）") |
+| `knownGaps` | 20 | 공식 값 없음: Effort 13(Arrow 2.5 4, Flint v1.1 2, Ultramarine 1 2, Venice Arlen·abliterated v2 2, LongCat 2.6, Glimpse, `requesty-free`), 가격 1(LongCat 2.6), 공식 무료 0 2(Command A+, Stencil Muse Glimmer 1.5), 한도 4(`toolcall` 2, `stepaudio-3-chat` 2) |
+
+## 판단과 한계
+
+- **GPT-6.2 Cyber:** OpenAI 문서는 "Reasoning token support"뿐이다. 빈칸으로 두면 OpenRouter 행이 400 오류가 나는 `off`를 계속 내보내므로, OpenClaw의 실제 API 시험(low·xhigh·max 수락, none·minimal 400)과 프로필을 썼다. medium·high와 기본 medium은 시험 기록에 없다.
+- **Hy3 기본값:** Tencent API는 high, 공개 가중치 템플릿과 Vercel은 no_think다. Kilo·Novita는 기본값을 밝히지 않아 제조사 API 값을 썼다. `*` 규칙은 `opencode-go/hy3`까지 바꾸므로 provider별로 넣었다.
+- **Fireworks 11행:** Fireworks는 모델별 단계 목록을 공개하지 않아 제조사 값을 썼다. Nemotron의 `medium`이 어떻게 전달되는지는 확인하지 못했다.
+- **`kilocode/openai/gpt-oss-safeguard-20b`:** Kilo 모델 API가 두 경로(Bedrock 0.07/0.20, Groq 0.17/0.36·캐시 0.09)를 섞어 캐시 가격이 입력보다 비쌌다. 표시된 입력·출력이 속한 Bedrock 경로로 맞췄다.
+- **`interfaze-beta`, `ultramarine-1p5-flash`, `venice/qwen-4-35b-a3b`의 off:** 제조사 문서가 정확히 이 ID를 이름으로 적지는 않는다(규칙 `note`에 적음).
+- `stepaudio-3-chat`은 Chat Completions로 쓸 수 있어 `nonChatModels`에 넣지 않았다. 한도가 없어 Agent는 이 행을 쓰지 않는다.
+- 조사 중 이미 게시된 값과 공식 문서의 차이 9건을 찾았다. 이번 범위 밖이라 고치지 않고 `MAINTAINING.md` 9장에 적었다.
+- 실제 계정으로 호출하지 않았다.
