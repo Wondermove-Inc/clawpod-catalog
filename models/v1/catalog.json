@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": 1798679762932,
+  "generatedAt": 1798680030763,
   "minVersion": "2026.4.11",
-  "sourceCommit": "66fdb91b99b6d0aa3831ac2185b23afe9c037329",
+  "sourceCommit": "7808d4e5a1b5f158fd25c47f1f180d9e5078bc14",
   "providers": {
     "abliteration": {
       "api": "openai-completions",
@@ -48634,9 +48634,9 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.15,
-            "output": 0.6,
-            "cacheRead": 0.003
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.006
           },
           "compat": {
             "thinkingLevels": [
@@ -51208,9 +51208,9 @@
           "contextWindow": 1048576,
           "maxTokens": 393216,
           "cost": {
-            "input": 0.15,
-            "output": 0.6,
-            "cacheRead": 0.003
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.006
           },
           "compat": {
             "thinkingLevels": [
@@ -53345,9 +53345,9 @@
           "contextWindow": 1048576,
           "maxTokens": 524288,
           "cost": {
-            "input": 0.075,
-            "output": 0.3,
-            "cacheRead": 0.0075
+            "input": 0.15,
+            "output": 0.6,
+            "cacheRead": 0.015
           },
           "compat": {
             "thinkingLevels": [
@@ -67195,6 +67195,6 @@
     }
   },
   "sourceMinVersion": "2026.7.0",
-  "sourceGeneratedAt": 1798679031273,
+  "sourceGeneratedAt": 1798680009057,
   "supplementDigest": "4be71a431f35ff13651f34529b1926b9ae0fbc9d6122dfe01ed8f5f78cb7e6a8"
 }
