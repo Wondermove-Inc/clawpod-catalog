@@ -8664,6 +8664,19 @@
     },
     {
       "provider": "venice",
+      "model": "kimi-k3-2-flash*",
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "default": "max",
+      "source": "https://api.venice.ai/api/v1/models?type=text",
+      "note": "Venice model metadata for kimi-k3-2-flash: reasoningEffortOptions low/medium/high/max (no none, no xhigh), default max."
+    },
+    {
+      "provider": "venice",
       "model": "kimi-k3*",
       "levels": [
         "off",
@@ -10348,6 +10361,20 @@
       "default": "max",
       "source": "https://github.com/Wondermove-Inc/clawpod-catalog/blob/main/sources/REVIEW.md",
       "note": "Not the official ladder: keeps the max-only profile this retired id ran before 2026-11-23 (I3h copy of the then moonshot/kimi-k3 row; that row is low/high/max since I5), so the configured path's request stays the same. Retired row (I3h). Without this rule the * kimi-k3* rule would list low/high/max."
+    },
+    {
+      "provider": "moonshot",
+      "model": "kimi-k3.2-flash*",
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default": "max",
+      "source": "https://platform.kimi.ai/docs/api/models-overview",
+      "note": "Moonshot K3 table, kimi-k3.2-flash column: reasoning_effort low/medium/high/xhigh/max, default max; thinking not supported, always reasons. No map: upstream states no nulls for this row, unlike kimi-k3."
     },
     {
       "provider": "moonshot",
@@ -12593,6 +12620,20 @@
       "default": "max",
       "source": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart",
       "note": "Moonshot: K3 series always thinks ('You can't - K3 always thinks'); thinking param 'Not supported' for K3 series (https://platform.kimi.ai/docs/api/chat); reasoning_effort low|high|max, default max (https://platform.kimi.ai/docs/guide/use-reasoning-effort.md). 1:1 mapping, no off. Covers -highspeed."
+    },
+    {
+      "provider": "*",
+      "model": "kimi-k3-2-flash*",
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default": "max",
+      "source": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+      "note": "Moonshot: 'K3.2 Flash always has thinking mode enabled ... Reasoning effort supports five levels: low, medium, high, xhigh, and max (default max)'. OpenRouter lists the same five and mandatory."
     },
     {
       "provider": "*",
