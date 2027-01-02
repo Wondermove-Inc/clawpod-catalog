@@ -1336,3 +1336,11 @@ RND 에이전트(`openai-codex/gpt-6.3-astra`, ChatGPT 구독)가 호출마다 �
 - `stepaudio-3-chat`은 Chat Completions로 쓸 수 있어 `nonChatModels`에 넣지 않았다. 한도가 없어 Agent는 이 행을 쓰지 않는다.
 - 조사 중 이미 게시된 값과 공식 문서의 차이 9건을 찾았다. 이번 범위 밖이라 고치지 않고 `MAINTAINING.md` 9장에 적었다.
 - 실제 계정으로 호출하지 않았다.
+
+# 2027-01-02 Grok 5 Beta 보류
+
+xAI가 2026-12-31에 Grok 5 Beta(`grok-5-beta`)를 발표했다. 공식 문서가 "API access is limited to selected enterprise teams during the beta. Teams without access won't see the model."이라고 밝혀, 승인제 모델 기준(`MAINTAINING.md` 3장)에 따라 넣지 않았다(사용자 확인).
+
+- 근거: https://docs.grok.com/developers/grok-5-beta.md, 발표 https://x.ai/news/grok-5
+- 이날 OpenClaw xAI 플러그인, OpenRouter, models.dev에도 이 모델은 없었다.
+- 베타 문서의 값과 다시 볼 조건은 `MAINTAINING.md` 9장 "보류 (승인제)" 행에 적었다. 정식 공개 때 ID와 가격이 바뀔 수 있어 그때 다시 확인한다.
